@@ -1,0 +1,1 @@
+-DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=2 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP

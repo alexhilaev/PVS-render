@@ -1,0 +1,6 @@
+*.o
+*.md
+*.dump
+*.png
+__pychache__*
+*.elf

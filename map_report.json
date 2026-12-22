@@ -1,0 +1,25 @@
+{
+  "vertices": 399,
+  "sectors": 82,
+  "segs": 635,
+  "subsectors": 204,
+  "bsp_nodes": 203,
+  "bsp_depth": 17,
+  "linedefs": 431,
+  "rom_map_bytes": 2761702,
+  "rotation_bytes": 2736128,
+  "rotation_points": 1336,
+  "pvs_bytes": 902,
+  "pvs_visible_pairs": 5945,
+  "pvs_possible_pairs": 6724,
+  "spawn": [
+    1088,
+    -3600,
+    90,
+    64
+  ],
+  "warnings": [
+    "STATIC PREVIEW: ignored 19 special/tagged lines, 10 special/tagged sectors, 90 other things and 0 two-sided middle textures; no gameplay simulation",
+    "4 zero-height sectors remain CLOSED; doors/lifts are not animated"
+  ]
+}
