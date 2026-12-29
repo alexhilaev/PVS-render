@@ -1,1 +1,6 @@
-poses=8976 pvs_culled_leaves=3456 fallback_frames=38 hash=a4fba0b5
+Compiled ordering: 10000 random cameras, split ties/neighbours and domain corners PASS
+lod_changed_pose x=3008 y=-4024 angle=256 sector=12
+precompiled_lod_groups=4 far_leaf_renders=32098 changed_poses=488 far_hash=844c1189
+incremental_edge_columns=238864
+compiled_list_frames=36428 leaves=1179276
+poses=9104 pvs_culled_leaves=0 fallback_frames=0 distance_culled=9805 hash=2296b125

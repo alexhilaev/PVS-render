@@ -1,0 +1,4 @@
+Compiled ordering: 10000 random cameras, split ties/neighbours and domain corners PASS
+incremental_edge_columns=181911
+compiled_list_frames=27312 leaves=875184
+poses=9104 pvs_culled_leaves=0 fallback_frames=0 distance_culled=9606 hash=2296b125

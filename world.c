@@ -1,7 +1,7 @@
 #include "portal.h"
 #include "fixed_math.h"
 void world_init(void) { /* All map data stays in ROM. */ }
-int world_validate(void) { return map_info.max_depth<=60 && map_info.sectors && map_info.leaves; }
+int world_validate(void) { return map_precompiled_lod==PRECOMPILED_LOD && (!COMPILED_VIS || map_render_distance==RENDER_DISTANCE) && map_info.max_depth<=60 && map_info.sectors && map_info.leaves; }
 static int side(int x,int y,const MapNode *n) {
  return mul_s16(n->dx,y-n->y)-mul_s16(n->dy,x-n->x)>0;
 }
@@ -47,7 +47,8 @@ static int try_move(Player *p,int32_t x,int32_t y) {
   { const MapSector *f=&map_sectors[l->front],*q=&map_sectors[l->back];
     int floor=f->floor>q->floor?f->floor:q->floor;
     int ceil=f->ceiling<q->ceiling?f->ceiling:q->ceiling;
-    if(ceil-floor<48 || floor-map_sectors[p->sector].floor>24) return 0;
+    if(ceil-floor<48 || (!(l->flags&MAP_COLLISION_LIFT_BYPASS)
+       && floor-map_sectors[p->sector].floor>24)) return 0;
   }
  }
  leaf=world_leaf(nx,ny); sector=map_leaves[leaf].sector;
@@ -59,7 +60,7 @@ void player_move(Player *p,int32_t dx,int32_t dy) {
  unsigned n=(unsigned)((ax>ay?ax:ay)/512)+1,i;
  /* Caller integration caps elapsed time, also reject abusive host inputs. */
  if(n>128) return;
- dx/=(int)n; dy/=(int)n;
+ dx=div_s32_positive(dx,n); dy=div_s32_positive(dy,n);
  for(i=0;i<n;i++) {
   if(!try_move(p,p->x+dx,p->y+dy)) {
    (void)try_move(p,p->x+dx,p->y);

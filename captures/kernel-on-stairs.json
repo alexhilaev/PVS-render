@@ -1,0 +1,151 @@
+{
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=2 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=1 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "d2a3a7f9cd7f783b6379a8b5467a046691196705d1024d505d32dd12f0375c14",
+  "elf_sha256": "d894aeca3620926bc12ec63f0abb78b18e19ef0fefefdb73a795ebeaa1bb7ce6",
+  "samples": [
+    {
+      "start": [
+        36,
+        33921055
+      ],
+      "end": [
+        42,
+        38554565
+      ],
+      "render_master_clocks": 4633510,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        50,
+        46465587
+      ],
+      "end": [
+        56,
+        51099181
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        64,
+        59010287
+      ],
+      "end": [
+        70,
+        63643881
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        78,
+        71554735
+      ],
+      "end": [
+        84,
+        76188245
+      ],
+      "render_master_clocks": 4633510,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        92,
+        84099267
+      ],
+      "end": [
+        98,
+        88732861
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        106,
+        96643967
+      ],
+      "end": [
+        112,
+        101277561
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        120,
+        109188415
+      ],
+      "end": [
+        126,
+        113821925
+      ],
+      "render_master_clocks": 4633510,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        134,
+        121732947
+      ],
+      "end": [
+        140,
+        126366541
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        148,
+        134277647
+      ],
+      "end": [
+        154,
+        138911241
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        162,
+        146822095
+      ],
+      "end": [
+        168,
+        151455605
+      ],
+      "render_master_clocks": 4633510,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        176,
+        159366627
+      ],
+      "end": [
+        182,
+        164000221
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    },
+    {
+      "start": [
+        190,
+        171911327
+      ],
+      "end": [
+        196,
+        176544921
+      ],
+      "render_master_clocks": 4633594,
+      "previous_frame_vblanks": 7
+    }
+  ]
+}

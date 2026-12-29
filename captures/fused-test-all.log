@@ -1,0 +1,60 @@
+make: Entering directory '/home/nrzx/sega/PVS_render'
+make test RENDER_STEP=1 PROFILE_STAGES=0
+make[1]: Entering directory '/home/nrzx/sega/PVS_render'
+cc -DRENDER_STEP=1 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -DRENDER_TEST_REFERENCE=1 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all test.c world.c render.c trig_tables.c map_data.c depth_tables.c -o test-host
+m68k-linux-gnu-gcc -DRENDER_STEP=1 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -m68000 -O2 -Wall -Wextra -Werror -DRENDER_TEST_REFERENCE=1 -static test.c world.c render.c trig_tables.c map_data.c depth_tables.c runtime.s tile_draw.s stair_kernel.S -o test-m68k
+cc -DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=1 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all test_presentation.c presentation.c depth_tables.c -o test-presentation-host
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=1 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -m68000 -O2 -Wall -Wextra -Werror -static test_presentation.c presentation.c depth_tables.c presentation_scale2.S -o test-presentation-m68k
+./test-presentation-host > presentation-host.frames
+qemu-m68k ./test-presentation-m68k > presentation-m68k.frames
+cmp presentation-host.frames presentation-m68k.frames
+cat presentation-host.frames
+2x presentation: all pixels match; source/guards unchanged; hash=e304a05d
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=1 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -m68000 -O2 -Wall -Wextra -Werror -static test_stair_kernel.c depth_tables.c stair_kernel.S -o test-stair-kernel
+qemu-m68k ./test-stair-kernel
+Fused m68k stair/solid kernels: 48000 randomized guarded aperture/span cases PASS
+python3 -I test_compile_map.py
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.784s
+
+OK
+./test-host > host.frames
+qemu-m68k ./test-m68k > m68k.frames
+cmp host.frames m68k.frames
+cat host.frames
+stair_packets=12773 whole_frustum=3806
+incremental_edge_columns=428848
+poses=9104 pvs_culled_leaves=0 fallback_frames=0 distance_culled=20652 hash=d45ce752
+Host ASan/UBSan, visibility/occlusion comparisons and m68k parity: PASS
+make[1]: Leaving directory '/home/nrzx/sega/PVS_render'
+make test RENDER_STEP=2 PROFILE_STAGES=0
+make[1]: Entering directory '/home/nrzx/sega/PVS_render'
+cc -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -DRENDER_TEST_REFERENCE=1 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all test.c world.c render.c trig_tables.c map_data.c depth_tables.c -o test-host
+m68k-linux-gnu-gcc -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -m68000 -O2 -Wall -Wextra -Werror -DRENDER_TEST_REFERENCE=1 -static test.c world.c render.c trig_tables.c map_data.c depth_tables.c runtime.s tile_draw.s stair_kernel.S -o test-m68k
+cc -DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all test_presentation.c presentation.c depth_tables.c -o test-presentation-host
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -m68000 -O2 -Wall -Wextra -Werror -static test_presentation.c presentation.c depth_tables.c presentation_scale2.S -o test-presentation-m68k
+./test-presentation-host > presentation-host.frames
+qemu-m68k ./test-presentation-m68k > presentation-m68k.frames
+cmp presentation-host.frames presentation-m68k.frames
+cat presentation-host.frames
+2x presentation: all pixels match; source/guards unchanged; hash=270fc555
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=1 -DSOLID_KERNEL=1 -m68000 -O2 -Wall -Wextra -Werror -static test_stair_kernel.c depth_tables.c stair_kernel.S -o test-stair-kernel
+qemu-m68k ./test-stair-kernel
+Fused m68k stair/solid kernels: 48000 randomized guarded aperture/span cases PASS
+python3 -I test_compile_map.py
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.666s
+
+OK
+./test-host > host.frames
+qemu-m68k ./test-m68k > m68k.frames
+cmp host.frames m68k.frames
+cat host.frames
+stair_packets=12545 whole_frustum=3740
+incremental_edge_columns=204001
+poses=9104 pvs_culled_leaves=0 fallback_frames=0 distance_culled=20114 hash=2296b125
+Host ASan/UBSan, visibility/occlusion comparisons and m68k parity: PASS
+make[1]: Leaving directory '/home/nrzx/sega/PVS_render'
+make: Leaving directory '/home/nrzx/sega/PVS_render'

@@ -1,0 +1,186 @@
+{
+  "stair_block_bytes": 2630,
+  "stair_block_count": 3,
+  "stair_block_max_surfaces": 17,
+  "stair_block_max_vertices": 14,
+  "stair_runs": [
+    {
+      "axis": 0,
+      "sectors": [
+        52,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "planes": [
+        2752,
+        2784,
+        2816,
+        2848,
+        2880
+      ]
+    },
+    {
+      "axis": 0,
+      "sectors": [
+        34,
+        35,
+        36
+      ],
+      "planes": [
+        2176,
+        2208
+      ]
+    },
+    {
+      "axis": 1,
+      "sectors": [
+        56,
+        57,
+        58,
+        59,
+        62
+      ],
+      "planes": [
+        -3872,
+        -3840,
+        -3808,
+        -3776
+      ]
+    },
+    {
+      "axis": 0,
+      "sectors": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "planes": [
+        288,
+        256,
+        224,
+        192,
+        160
+      ]
+    }
+  ],
+  "stair_packet_roots": [
+    65,
+    84,
+    128
+  ],
+  "stair_packet_bytes": 802,
+  "stair_packet_count": 3,
+  "render_recipe_bytes": 10160,
+  "compiled_floor_steps": 52,
+  "compiled_skip_segments": 29,
+  "vertices": 399,
+  "sectors": 82,
+  "segs": 635,
+  "subsectors": 204,
+  "bsp_nodes": 203,
+  "bsp_depth": 17,
+  "linedefs": 431,
+  "rom_map_bytes": 3600438,
+  "rotation_bytes": 2736128,
+  "rotation_points": 1336,
+  "pvs_bytes": 902,
+  "pvs_visible_pairs": 5945,
+  "pvs_possible_pairs": 6724,
+  "spawn": [
+    1088,
+    -3600,
+    90,
+    64
+  ],
+  "warnings": [
+    "STATIC PREVIEW: ignored 19 special/tagged lines, 10 special/tagged sectors, 90 other things and 0 two-sided middle textures; no gameplay simulation",
+    "0 zero-height sectors remain CLOSED; doors/lifts are not animated",
+    "STATIC BYPASS: opened/lowered 6 mover sectors; lift boundary step limits bypassed; no animation"
+  ],
+  "open_movers": true,
+  "mover_changes": [
+    {
+      "sector": 3,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 12,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 19,
+      "kind": "lift",
+      "before": [
+        96,
+        176
+      ],
+      "after": [
+        -48,
+        176
+      ]
+    },
+    {
+      "sector": 28,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 29,
+      "kind": "lift",
+      "before": [
+        104,
+        176
+      ],
+      "after": [
+        -48,
+        176
+      ]
+    },
+    {
+      "sector": 41,
+      "kind": "door",
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        72
+      ]
+    }
+  ],
+  "render_list_bytes": 825142,
+  "render_list_regions": 11451,
+  "render_list_locator_nodes": 11450,
+  "render_list_locator_depth": 26,
+  "render_list_chunks": 2116
+}

@@ -1,0 +1,247 @@
+python3 -I compile_map.py --wad map01.wad --map MAP01 --render-distance 1024 --precompiled-lod 512 --static-preview --open-movers --output map_data.h --report map_report.json
+{
+  "stair_block_bytes": 2630,
+  "stair_block_count": 3,
+  "stair_block_max_surfaces": 17,
+  "stair_block_max_vertices": 14,
+  "stair_runs": [
+    {
+      "axis": 0,
+      "sectors": [
+        52,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "planes": [
+        2752,
+        2784,
+        2816,
+        2848,
+        2880
+      ]
+    },
+    {
+      "axis": 0,
+      "sectors": [
+        34,
+        35,
+        36
+      ],
+      "planes": [
+        2176,
+        2208
+      ]
+    },
+    {
+      "axis": 1,
+      "sectors": [
+        56,
+        57,
+        58,
+        59,
+        62
+      ],
+      "planes": [
+        -3872,
+        -3840,
+        -3808,
+        -3776
+      ]
+    },
+    {
+      "axis": 0,
+      "sectors": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "planes": [
+        288,
+        256,
+        224,
+        192,
+        160
+      ]
+    }
+  ],
+  "stair_packet_roots": [
+    65,
+    84,
+    128
+  ],
+  "stair_packet_bytes": 802,
+  "stair_packet_count": 3,
+  "render_recipe_bytes": 10160,
+  "compiled_floor_steps": 52,
+  "compiled_skip_segments": 29,
+  "vertices": 399,
+  "sectors": 82,
+  "segs": 635,
+  "subsectors": 204,
+  "bsp_nodes": 203,
+  "bsp_depth": 17,
+  "linedefs": 431,
+  "rom_map_bytes": 3526845,
+  "rotation_bytes": 2736128,
+  "rotation_points": 1336,
+  "pvs_bytes": 902,
+  "pvs_visible_pairs": 5945,
+  "pvs_possible_pairs": 6724,
+  "spawn": [
+    1088,
+    -3600,
+    90,
+    64
+  ],
+  "warnings": [
+    "STATIC PREVIEW: ignored 19 special/tagged lines, 10 special/tagged sectors, 90 other things and 0 two-sided middle textures; no gameplay simulation",
+    "0 zero-height sectors remain CLOSED; doors/lifts are not animated",
+    "STATIC BYPASS: opened/lowered 6 mover sectors; lift boundary step limits bypassed; no animation"
+  ],
+  "open_movers": true,
+  "mover_changes": [
+    {
+      "sector": 3,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 12,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 19,
+      "kind": "lift",
+      "before": [
+        96,
+        176
+      ],
+      "after": [
+        -48,
+        176
+      ]
+    },
+    {
+      "sector": 28,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 29,
+      "kind": "lift",
+      "before": [
+        104,
+        176
+      ],
+      "after": [
+        -48,
+        176
+      ]
+    },
+    {
+      "sector": 41,
+      "kind": "door",
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        72
+      ]
+    }
+  ],
+  "precompiled_lod": 512,
+  "lod_bytes": 13059,
+  "lod_groups": [
+    {
+      "kind": "stairs",
+      "leaves": [
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "kind": "stairs",
+      "leaves": [
+        130,
+        131,
+        132
+      ]
+    },
+    {
+      "kind": "stairs",
+      "leaves": [
+        160,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ]
+    }
+  ],
+  "lod_omitted_segments": 11,
+  "lod_window_segments": 0,
+  "offline_visibility": {
+    "portal_rejected": 0,
+    "occlusion_rejected": 11002
+  },
+  "render_list_bytes": 738490,
+  "render_list_regions": 11451,
+  "render_list_locator_nodes": 11450,
+  "render_list_locator_depth": 26,
+  "render_list_chunks": 9878,
+  "render_list_masks": 6562,
+  "render_list_chunk_width": 8,
+  "render_list_distance": 1024
+}
+printf '#include "map_data.h"\n' > map_data.c
+cc  -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=512 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -DRENDER_TEST_REFERENCE=1 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all test.c world.c render.c stair_block.c trig_tables.c map_data.c depth_tables.c -o test-host
+test.c: In function ‘pose’:
+test.c:33:2: error: ‘render_test_disable_lod’ undeclared (first use in this function)
+   33 |  render_test_disable_lod=1;
+      |  ^~~~~~~~~~~~~~~~~~~~~~~
+test.c:33:2: note: each undeclared identifier is reported only once for each function it appears in
+test.c: In function ‘precompiled_lod_checks’:
+test.c:65:2: error: ‘render_test_disable_lod’ undeclared (first use in this function)
+   65 |  render_test_disable_lod=0;
+      |  ^~~~~~~~~~~~~~~~~~~~~~~
+test.c:76:61: error: ‘render_test_lod_leaves’ undeclared (first use in this function)
+   76 |    Player p={x*256,y*256,0,l->sector}; unsigned long before=render_test_lod_leaves;
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~~
+make: *** [Makefile:64: test-host] Error 1

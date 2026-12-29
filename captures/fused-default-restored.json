@@ -1,0 +1,55 @@
+{
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "de6bfcaf0e538e3bc0a7f69b55891125ec5e702612ff9f4bd724b33f6aff7550",
+  "elf_sha256": "edb8f7e0766fd7e25ab04ea6429b890c35751070175c8391689f1cd302c28e3c",
+  "samples": [
+    {
+      "start": [
+        24,
+        23188725
+      ],
+      "end": [
+        31,
+        28961261
+      ],
+      "render_master_clocks": 5772536,
+      "previous_frame_vblanks": 8
+    },
+    {
+      "start": [
+        32,
+        30357201
+      ],
+      "end": [
+        39,
+        36129667
+      ],
+      "render_master_clocks": 5772466,
+      "previous_frame_vblanks": 8
+    },
+    {
+      "start": [
+        40,
+        37525425
+      ],
+      "end": [
+        47,
+        43297891
+      ],
+      "render_master_clocks": 5772466,
+      "previous_frame_vblanks": 8
+    },
+    {
+      "start": [
+        48,
+        44693873
+      ],
+      "end": [
+        55,
+        50466255
+      ],
+      "render_master_clocks": 5772382,
+      "previous_frame_vblanks": 8
+    }
+  ]
+}

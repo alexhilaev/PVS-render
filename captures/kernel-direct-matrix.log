@@ -1,0 +1,8 @@
+RENDER_STEP=1 SHORT_SPANS=0
+Fused m68k stair/solid kernels: 48000 randomized guarded aperture/span cases PASS
+RENDER_STEP=1 SHORT_SPANS=1
+Fused m68k stair/solid kernels: 48000 randomized guarded aperture/span cases PASS
+RENDER_STEP=2 SHORT_SPANS=0
+Fused m68k stair/solid kernels: 48000 randomized guarded aperture/span cases PASS
+RENDER_STEP=2 SHORT_SPANS=1
+Fused m68k stair/solid kernels: 48000 randomized guarded aperture/span cases PASS

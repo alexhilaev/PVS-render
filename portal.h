@@ -13,7 +13,7 @@
 #define TILE_BYTES (WIDTH*HEIGHT)
 #define EYE_HEIGHT 40
 typedef struct { int32_t x,y; uint16_t angle,sector; } Player;
-typedef struct { uint32_t leaves,segs,columns,pixels,culled,fallbacks; } RenderStats;
+typedef struct { uint32_t leaves,segs,columns,pixels,culled,fallbacks,distance_culled; } RenderStats;
 extern uint8_t tiles[TILE_BYTES];
 extern RenderStats render_stats;
 extern const int16_t sin_table[1024],cos_table[1024];

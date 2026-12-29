@@ -1,0 +1,158 @@
+{
+  "function": "render",
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=2 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_BLOCK=1 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -DPROFILE_STAGES=3 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "73bca921edcb3d91c6a2a80bdaa2b3455990bab0b2edbbac4021c15c72a945df",
+  "elf_sha256": "e1daf57df22db008e88f6dd90803011cbe76b71596f74eff39fd700529d7d95f",
+  "samples": [
+    {
+      "start": [
+        40,
+        37505223
+      ],
+      "end": [
+        46,
+        42793891
+      ],
+      "render_master_clocks": 5288668,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 1,
+      "clipping_ticks": 0,
+      "projection_ticks": 1,
+      "column_ticks": 2,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        56,
+        51841965
+      ],
+      "end": [
+        62,
+        57130605
+      ],
+      "render_master_clocks": 5288640,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 1,
+      "clipping_ticks": 0,
+      "projection_ticks": 1,
+      "column_ticks": 2,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        72,
+        66178511
+      ],
+      "end": [
+        78,
+        71466843
+      ],
+      "render_master_clocks": 5288332,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 5,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "transform_ticks": 1,
+      "clipping_ticks": 0,
+      "projection_ticks": 1,
+      "column_ticks": 3,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        88,
+        80515183
+      ],
+      "end": [
+        94,
+        85803851
+      ],
+      "render_master_clocks": 5288668,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 1,
+      "clipping_ticks": 0,
+      "projection_ticks": 1,
+      "column_ticks": 2,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        104,
+        94851715
+      ],
+      "end": [
+        110,
+        100140257
+      ],
+      "render_master_clocks": 5288542,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 5,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "transform_ticks": 1,
+      "clipping_ticks": 0,
+      "projection_ticks": 1,
+      "column_ticks": 3,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        120,
+        109188345
+      ],
+      "end": [
+        126,
+        114477027
+      ],
+      "render_master_clocks": 5288682,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 1,
+      "clipping_ticks": 0,
+      "projection_ticks": 1,
+      "column_ticks": 2,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    }
+  ]
+}

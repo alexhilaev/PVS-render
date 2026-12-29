@@ -1,0 +1,134 @@
+{
+  "function": "render",
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=2 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_BLOCK=1 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -DPROFILE_STAGES=2 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "e6dbb91f8a06f586d74b909e99e8588d9901ea32524f488d73d06127ea35be21",
+  "elf_sha256": "398b1fac60259e1ccb16c46ce8d568f6483d3635bca82309f6d43970081e894a",
+  "samples": [
+    {
+      "start": [
+        40,
+        37505125
+      ],
+      "end": [
+        46,
+        42684327
+      ],
+      "render_master_clocks": 5179202,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 4,
+      "traversal_ticks": 1,
+      "surface_ticks": 4,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        56,
+        51841825
+      ],
+      "end": [
+        62,
+        57020915
+      ],
+      "render_master_clocks": 5179090,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 4,
+      "traversal_ticks": 1,
+      "surface_ticks": 4,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        72,
+        66178441
+      ],
+      "end": [
+        78,
+        71357195
+      ],
+      "render_master_clocks": 5178754,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 4,
+      "traversal_ticks": 1,
+      "surface_ticks": 4,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        88,
+        80515225
+      ],
+      "end": [
+        94,
+        85694343
+      ],
+      "render_master_clocks": 5179118,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 4,
+      "traversal_ticks": 1,
+      "surface_ticks": 4,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        104,
+        94851813
+      ],
+      "end": [
+        110,
+        100030973
+      ],
+      "render_master_clocks": 5179160,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 4,
+      "traversal_ticks": 1,
+      "surface_ticks": 4,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    },
+    {
+      "start": [
+        120,
+        109188415
+      ],
+      "end": [
+        126,
+        114367519
+      ],
+      "render_master_clocks": 5179104,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 0,
+      "geometry_ticks": 4,
+      "traversal_ticks": 1,
+      "surface_ticks": 4,
+      "flat_ticks": 0,
+      "wall_ticks": 0,
+      "stair_block_calls": 1,
+      "stair_block_columns": 120,
+      "stair_block_surfaces": 16
+    }
+  ]
+}

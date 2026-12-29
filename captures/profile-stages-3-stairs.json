@@ -1,0 +1,308 @@
+{
+  "function": "render",
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=0 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -DPROFILE_STAGES=3 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "2cf80ce9a4ae012df33687e723048fb06f04b2d36e0dc90e99b972a478441953",
+  "elf_sha256": "ecf8bb8ca306628f9ac82c196bd4ba165eee3065c7383dfba0e23a64a5f2f93f",
+  "samples": [
+    {
+      "start": [
+        40,
+        37505125
+      ],
+      "end": [
+        46,
+        42653541
+      ],
+      "render_master_clocks": 5148416,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        56,
+        51841783
+      ],
+      "end": [
+        62,
+        56990283
+      ],
+      "render_master_clocks": 5148500,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        72,
+        66178581
+      ],
+      "end": [
+        78,
+        71327109
+      ],
+      "render_master_clocks": 5148528,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        88,
+        80515295
+      ],
+      "end": [
+        94,
+        85663753
+      ],
+      "render_master_clocks": 5148458,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        104,
+        94851715
+      ],
+      "end": [
+        110,
+        100000089
+      ],
+      "render_master_clocks": 5148374,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        120,
+        109188415
+      ],
+      "end": [
+        126,
+        114336929
+      ],
+      "render_master_clocks": 5148514,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        136,
+        123525171
+      ],
+      "end": [
+        142,
+        128673699
+      ],
+      "render_master_clocks": 5148528,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        152,
+        137861717
+      ],
+      "end": [
+        158,
+        143010231
+      ],
+      "render_master_clocks": 5148514,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        168,
+        152198263
+      ],
+      "end": [
+        174,
+        157346763
+      ],
+      "render_master_clocks": 5148500,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        184,
+        166535061
+      ],
+      "end": [
+        190,
+        171683589
+      ],
+      "render_master_clocks": 5148528,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        200,
+        180871775
+      ],
+      "end": [
+        206,
+        186020233
+      ],
+      "render_master_clocks": 5148458,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        216,
+        195208195
+      ],
+      "end": [
+        222,
+        200356569
+      ],
+      "render_master_clocks": 5148374,
+      "previous_frame_vblanks": 8,
+      "raster_ticks": 1,
+      "geometry_ticks": 4,
+      "traversal_ticks": 0,
+      "surface_ticks": 5,
+      "flat_ticks": 1,
+      "wall_ticks": 0,
+      "transform_ticks": 2,
+      "clipping_ticks": 1,
+      "projection_ticks": 1,
+      "column_ticks": 0,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    }
+  ]
+}

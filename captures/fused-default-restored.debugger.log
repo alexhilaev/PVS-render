@@ -1,0 +1,130 @@
+width: 640, height: 480
+Window created with size: 640 x 480
+config says: 512
+Initialized audio at frequency 48000 with a 512 sample buffer, 32-bit float format
+Added 14 game controller mappings from gamecontrollerdb.txt
+Min samples buffered before audio start: 800
+Product ID: 00000000
+SHA1: 0dff417d03365595285b82465af44d72bf83f972
+Not found in ROM DB, examining header
+
+Min samples buffered before audio start: 800
+IO port 1 connected to gamepad #1 with type '6-button gamepad'
+IO port 2 connected to gamepad #2 with type '6-button gamepad'
+IO port EXT connected to device 'None'
+270: move #$2700, SR
+>b 4a56
+68K Breakpoint 0 set at 4A56
+>c
+Continuing
+68K Breakpoint 0 hit
+4A56: pea.l $1.w
+>p (a7).l
+(a7).l: 3474
+>b d92
+68K Breakpoint 1 set at D92
+>p frame
+frame: 8
+>p cycles
+cycles: 8772505
+>c
+Continuing
+68K Breakpoint 1 hit
+D92: move.l $FF0020, a0
+>p frame
+frame: 15
+>p cycles
+cycles: 14546203
+>p $ff0020.l
+$ff0020.l: 0
+>c
+Continuing
+68K Breakpoint 0 hit
+4A56: pea.l $1.w
+>p frame
+frame: 16
+>p cycles
+cycles: 16020445
+>c
+Continuing
+68K Breakpoint 1 hit
+D92: move.l $FF0020, a0
+>p frame
+frame: 23
+>p cycles
+cycles: 21792855
+>p $ff0020.l
+$ff0020.l: 9
+>c
+Continuing
+68K Breakpoint 0 hit
+4A56: pea.l $1.w
+>p frame
+frame: 24
+>p cycles
+cycles: 23188725
+>c
+Continuing
+68K Breakpoint 1 hit
+D92: move.l $FF0020, a0
+>p frame
+frame: 31
+>p cycles
+cycles: 28961261
+>p $ff0020.l
+$ff0020.l: 8
+>c
+Continuing
+68K Breakpoint 0 hit
+4A56: pea.l $1.w
+>p frame
+frame: 32
+>p cycles
+cycles: 30357201
+>c
+Continuing
+68K Breakpoint 1 hit
+D92: move.l $FF0020, a0
+>p frame
+frame: 39
+>p cycles
+cycles: 36129667
+>p $ff0020.l
+$ff0020.l: 8
+>c
+Continuing
+68K Breakpoint 0 hit
+4A56: pea.l $1.w
+>p frame
+frame: 40
+>p cycles
+cycles: 37525425
+>c
+Continuing
+68K Breakpoint 1 hit
+D92: move.l $FF0020, a0
+>p frame
+frame: 47
+>p cycles
+cycles: 43297891
+>p $ff0020.l
+$ff0020.l: 8
+>c
+Continuing
+68K Breakpoint 0 hit
+4A56: pea.l $1.w
+>p frame
+frame: 48
+>p cycles
+cycles: 44693873
+>c
+Continuing
+68K Breakpoint 1 hit
+D92: move.l $FF0020, a0
+>p frame
+frame: 55
+>p cycles
+cycles: 50466255
+>p $ff0020.l
+$ff0020.l: 8
+>

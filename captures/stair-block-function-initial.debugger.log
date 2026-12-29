@@ -1,0 +1,166 @@
+width: 640, height: 480
+Window created with size: 640 x 480
+config says: 512
+Initialized audio at frequency 48000 with a 512 sample buffer, 32-bit float format
+Added 14 game controller mappings from gamecontrollerdb.txt
+Min samples buffered before audio start: 800
+Product ID: 00000000
+SHA1: df8c5020a49070427c64cd9f98ba187e64993caf
+Not found in ROM DB, examining header
+
+Min samples buffered before audio start: 800
+IO port 1 connected to gamepad #1 with type '6-button gamepad'
+IO port 2 connected to gamepad #2 with type '6-button gamepad'
+IO port EXT connected to device 'None'
+270: move #$2700, SR
+>b a20
+68K Breakpoint 0 set at A20
+>c
+Continuing
+68K Breakpoint 0 hit
+A20: lea.l (-2784, a7), a7
+>p (a7).l
+(a7).l: 23548
+>b 5bfc
+68K Breakpoint 1 set at 5BFC
+>p frame
+frame: 11
+>p cycles
+cycles: 10807517
+>c
+Continuing
+68K Breakpoint 1 hit
+5BFC: lea.l (24, a7), a7
+>p frame
+frame: 14
+>p cycles
+cycles: 13681535
+>p $ff002c.l
+$ff002c.l: 0
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+A20: lea.l (-2784, a7), a7
+>p frame
+frame: 19
+>p cycles
+cycles: 18032973
+>c
+Continuing
+68K Breakpoint 1 hit
+5BFC: lea.l (24, a7), a7
+>p frame
+frame: 22
+>p cycles
+cycles: 20907005
+>p $ff002c.l
+$ff002c.l: 9
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+A20: lea.l (-2784, a7), a7
+>p frame
+frame: 27
+>p cycles
+cycles: 25201449
+>c
+Continuing
+68K Breakpoint 1 hit
+5BFC: lea.l (24, a7), a7
+>p frame
+frame: 30
+>p cycles
+cycles: 28075677
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+A20: lea.l (-2784, a7), a7
+>p frame
+frame: 35
+>p cycles
+cycles: 32369589
+>c
+Continuing
+68K Breakpoint 1 hit
+5BFC: lea.l (24, a7), a7
+>p frame
+frame: 38
+>p cycles
+cycles: 35243649
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+A20: lea.l (-2784, a7), a7
+>p frame
+frame: 43
+>p cycles
+cycles: 39538037
+>c
+Continuing
+68K Breakpoint 1 hit
+5BFC: lea.l (24, a7), a7
+>p frame
+frame: 46
+>p cycles
+cycles: 42412027
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+A20: lea.l (-2784, a7), a7
+>p frame
+frame: 51
+>p cycles
+cycles: 46706401
+>c
+Continuing
+68K Breakpoint 1 hit
+5BFC: lea.l (24, a7), a7
+>p frame
+frame: 54
+>p cycles
+cycles: 49580447
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>

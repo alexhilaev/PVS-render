@@ -1,0 +1,4252 @@
+
+/home/nrzx/sega/PVS_render/render.o:     file format elf32-m68k
+
+
+Disassembly of section .text:
+
+00000000 <edge_tracer_init>:
+       0:	48e7 3800      	moveml %d2-%d4,%sp@-
+       4:	2049           	moveal %a1,%a0
+       6:	202f 0010      	movel %sp@(16),%d0
+       a:	282f 0018      	movel %sp@(24),%d4
+       e:	4a80           	tstl %d0
+      10:	6d32           	blts 44 <edge_tracer_init+0x44>
+      12:	2200           	movel %d0,%d1
+      14:	0281 0000 ffff 	andil #65535,%d1
+      1a:	d080           	addl %d0,%d0
+      1c:	9180           	subxl %d0,%d0
+      1e:	4480           	negl %d0
+      20:	2601           	movel %d1,%d3
+      22:	242f 0014      	movel %sp@(20),%d2
+      26:	c6c2           	muluw %d2,%d3
+      28:	4a84           	tstl %d4
+      2a:	6d34           	blts 60 <edge_tracer_init+0x60>
+      2c:	2401           	movel %d1,%d2
+      2e:	c4c4           	muluw %d4,%d2
+      30:	2083           	movel %d3,%a0@
+      32:	2142 0004      	movel %d2,%a0@(4)
+      36:	2141 0008      	movel %d1,%a0@(8)
+      3a:	2140 000c      	movel %d0,%a0@(12)
+      3e:	4cdf 001c      	moveml %sp@+,%d2-%d4
+      42:	4e75           	rts
+      44:	3200           	movew %d0,%d1
+      46:	4441           	negw %d1
+      48:	0281 0000 ffff 	andil #65535,%d1
+      4e:	d080           	addl %d0,%d0
+      50:	9180           	subxl %d0,%d0
+      52:	4480           	negl %d0
+      54:	2601           	movel %d1,%d3
+      56:	242f 0014      	movel %sp@(20),%d2
+      5a:	c6c2           	muluw %d2,%d3
+      5c:	4a84           	tstl %d4
+      5e:	6ccc           	bges 2c <edge_tracer_init+0x2c>
+      60:	4444           	negw %d4
+      62:	2401           	movel %d1,%d2
+      64:	c4c4           	muluw %d4,%d2
+      66:	4482           	negl %d2
+      68:	2083           	movel %d3,%a0@
+      6a:	2142 0004      	movel %d2,%a0@(4)
+      6e:	2141 0008      	movel %d1,%a0@(8)
+      72:	2140 000c      	movel %d0,%a0@(12)
+      76:	4cdf 001c      	moveml %sp@+,%d2-%d4
+      7a:	4e75           	rts
+
+0000007c <clip_plane>:
+      7c:	48e7 3f20      	moveml %d2-%d7/%a2,%sp@-
+      80:	222f 0030      	movel %sp@(48),%d1
+      84:	202f 0034      	movel %sp@(52),%d0
+      88:	4a81           	tstl %d1
+      8a:	6d00 00ac      	bltw 138 <clip_plane+0xbc>
+      8e:	4a80           	tstl %d0
+      90:	6d08           	blts 9a <clip_plane+0x1e>
+      92:	7001           	moveq #1,%d0
+      94:	4cdf 04fc      	moveml %sp@+,%d2-%d7/%a2
+      98:	4e75           	rts
+      9a:	9280           	subl %d0,%d1
+      9c:	4480           	negl %d0
+      9e:	740c           	moveq #12,%d2
+      a0:	e5a8           	lsll %d2,%d0
+      a2:	7401           	moveq #1,%d2
+      a4:	b481           	cmpl %d1,%d2
+      a6:	6700 0134      	beqw 1dc <clip_plane+0x160>
+      aa:	0c81 0001 0000 	cmpil #65536,%d1
+      b0:	6700 0456      	beqw 508 <clip_plane+0x48c>
+      b4:	0c81 0000 ffff 	cmpil #65535,%d1
+      ba:	6f00 0362      	blew 41e <clip_plane+0x3a2>
+      be:	2f01           	movel %d1,%sp@-
+      c0:	2f00           	movel %d0,%sp@-
+      c2:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			c4: R_68K_32	__udivsi3
+      c8:	508f           	addql #8,%sp
+      ca:	2400           	movel %d0,%d2
+      cc:	206f 0028      	moveal %sp@(40),%a0
+      d0:	2610           	movel %a0@,%d3
+      d2:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			d4: R_68K_32	__mulsi3
+      d8:	2f02           	movel %d2,%sp@-
+      da:	206f 0024      	moveal %sp@(36),%a0
+      de:	2010           	movel %a0@,%d0
+      e0:	9083           	subl %d3,%d0
+      e2:	2f00           	movel %d0,%sp@-
+      e4:	4e92           	jsr %a2@
+      e6:	508f           	addql #8,%sp
+      e8:	2200           	movel %d0,%d1
+      ea:	d281           	addl %d1,%d1
+      ec:	9381           	subxl %d1,%d1
+      ee:	0281 0000 0fff 	andil #4095,%d1
+      f4:	d280           	addl %d0,%d1
+      f6:	700c           	moveq #12,%d0
+      f8:	e0a1           	asrl %d0,%d1
+      fa:	d283           	addl %d3,%d1
+      fc:	206f 0028      	moveal %sp@(40),%a0
+     100:	2081           	movel %d1,%a0@
+     102:	206f 002c      	moveal %sp@(44),%a0
+     106:	2610           	movel %a0@,%d3
+     108:	2f02           	movel %d2,%sp@-
+     10a:	206f 0028      	moveal %sp@(40),%a0
+     10e:	2010           	movel %a0@,%d0
+     110:	9083           	subl %d3,%d0
+     112:	2f00           	movel %d0,%sp@-
+     114:	4e92           	jsr %a2@
+     116:	508f           	addql #8,%sp
+     118:	2200           	movel %d0,%d1
+     11a:	d080           	addl %d0,%d0
+     11c:	9180           	subxl %d0,%d0
+     11e:	0280 0000 0fff 	andil #4095,%d0
+     124:	d081           	addl %d1,%d0
+     126:	720c           	moveq #12,%d1
+     128:	e2a0           	asrl %d1,%d0
+     12a:	d083           	addl %d3,%d0
+     12c:	206f 002c      	moveal %sp@(44),%a0
+     130:	2080           	movel %d0,%a0@
+     132:	7001           	moveq #1,%d0
+     134:	6000 ff5e      	braw 94 <clip_plane+0x18>
+     138:	4a80           	tstl %d0
+     13a:	6d00 0180      	bltw 2bc <clip_plane+0x240>
+     13e:	9081           	subl %d1,%d0
+     140:	4481           	negl %d1
+     142:	740c           	moveq #12,%d2
+     144:	e5a9           	lsll %d2,%d1
+     146:	7401           	moveq #1,%d2
+     148:	b480           	cmpl %d0,%d2
+     14a:	6700 0262      	beqw 3ae <clip_plane+0x332>
+     14e:	0c80 0001 0000 	cmpil #65536,%d0
+     154:	6700 00f6      	beqw 24c <clip_plane+0x1d0>
+     158:	0c80 0000 ffff 	cmpil #65535,%d0
+     15e:	6f00 0164      	blew 2c4 <clip_plane+0x248>
+     162:	2f00           	movel %d0,%sp@-
+     164:	2f01           	movel %d1,%sp@-
+     166:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			168: R_68K_32	__udivsi3
+     16c:	508f           	addql #8,%sp
+     16e:	2400           	movel %d0,%d2
+     170:	206f 0020      	moveal %sp@(32),%a0
+     174:	2610           	movel %a0@,%d3
+     176:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			178: R_68K_32	__mulsi3
+     17c:	2f02           	movel %d2,%sp@-
+     17e:	206f 002c      	moveal %sp@(44),%a0
+     182:	2010           	movel %a0@,%d0
+     184:	9083           	subl %d3,%d0
+     186:	2f00           	movel %d0,%sp@-
+     188:	4e92           	jsr %a2@
+     18a:	508f           	addql #8,%sp
+     18c:	2200           	movel %d0,%d1
+     18e:	d281           	addl %d1,%d1
+     190:	9381           	subxl %d1,%d1
+     192:	0281 0000 0fff 	andil #4095,%d1
+     198:	d280           	addl %d0,%d1
+     19a:	700c           	moveq #12,%d0
+     19c:	e0a1           	asrl %d0,%d1
+     19e:	d283           	addl %d3,%d1
+     1a0:	206f 0020      	moveal %sp@(32),%a0
+     1a4:	2081           	movel %d1,%a0@
+     1a6:	206f 0024      	moveal %sp@(36),%a0
+     1aa:	2610           	movel %a0@,%d3
+     1ac:	2f02           	movel %d2,%sp@-
+     1ae:	206f 0030      	moveal %sp@(48),%a0
+     1b2:	2010           	movel %a0@,%d0
+     1b4:	9083           	subl %d3,%d0
+     1b6:	2f00           	movel %d0,%sp@-
+     1b8:	4e92           	jsr %a2@
+     1ba:	508f           	addql #8,%sp
+     1bc:	2200           	movel %d0,%d1
+     1be:	d080           	addl %d0,%d0
+     1c0:	9180           	subxl %d0,%d0
+     1c2:	0280 0000 0fff 	andil #4095,%d0
+     1c8:	d081           	addl %d1,%d0
+     1ca:	720c           	moveq #12,%d1
+     1cc:	e2a0           	asrl %d1,%d0
+     1ce:	d083           	addl %d3,%d0
+     1d0:	206f 0024      	moveal %sp@(36),%a0
+     1d4:	2080           	movel %d0,%a0@
+     1d6:	7001           	moveq #1,%d0
+     1d8:	6000 feba      	braw 94 <clip_plane+0x18>
+     1dc:	243c 0000 1000 	movel #4096,%d2
+     1e2:	206f 0028      	moveal %sp@(40),%a0
+     1e6:	2610           	movel %a0@,%d3
+     1e8:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			1ea: R_68K_32	__mulsi3
+     1ee:	2f02           	movel %d2,%sp@-
+     1f0:	206f 0024      	moveal %sp@(36),%a0
+     1f4:	2010           	movel %a0@,%d0
+     1f6:	9083           	subl %d3,%d0
+     1f8:	2f00           	movel %d0,%sp@-
+     1fa:	4e92           	jsr %a2@
+     1fc:	508f           	addql #8,%sp
+     1fe:	2200           	movel %d0,%d1
+     200:	d281           	addl %d1,%d1
+     202:	9381           	subxl %d1,%d1
+     204:	0281 0000 0fff 	andil #4095,%d1
+     20a:	d280           	addl %d0,%d1
+     20c:	700c           	moveq #12,%d0
+     20e:	e0a1           	asrl %d0,%d1
+     210:	d283           	addl %d3,%d1
+     212:	206f 0028      	moveal %sp@(40),%a0
+     216:	2081           	movel %d1,%a0@
+     218:	206f 002c      	moveal %sp@(44),%a0
+     21c:	2610           	movel %a0@,%d3
+     21e:	2f02           	movel %d2,%sp@-
+     220:	206f 0028      	moveal %sp@(40),%a0
+     224:	2010           	movel %a0@,%d0
+     226:	9083           	subl %d3,%d0
+     228:	2f00           	movel %d0,%sp@-
+     22a:	4e92           	jsr %a2@
+     22c:	508f           	addql #8,%sp
+     22e:	2200           	movel %d0,%d1
+     230:	d080           	addl %d0,%d0
+     232:	9180           	subxl %d0,%d0
+     234:	0280 0000 0fff 	andil #4095,%d0
+     23a:	d081           	addl %d1,%d0
+     23c:	720c           	moveq #12,%d1
+     23e:	e2a0           	asrl %d1,%d0
+     240:	d083           	addl %d3,%d0
+     242:	206f 002c      	moveal %sp@(44),%a0
+     246:	2080           	movel %d0,%a0@
+     248:	6000 fee8      	braw 132 <clip_plane+0xb6>
+     24c:	2401           	movel %d1,%d2
+     24e:	4242           	clrw %d2
+     250:	4842           	swap %d2
+     252:	206f 0020      	moveal %sp@(32),%a0
+     256:	2610           	movel %a0@,%d3
+     258:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			25a: R_68K_32	__mulsi3
+     25e:	2f02           	movel %d2,%sp@-
+     260:	206f 002c      	moveal %sp@(44),%a0
+     264:	2010           	movel %a0@,%d0
+     266:	9083           	subl %d3,%d0
+     268:	2f00           	movel %d0,%sp@-
+     26a:	4e92           	jsr %a2@
+     26c:	508f           	addql #8,%sp
+     26e:	2200           	movel %d0,%d1
+     270:	d281           	addl %d1,%d1
+     272:	9381           	subxl %d1,%d1
+     274:	0281 0000 0fff 	andil #4095,%d1
+     27a:	d280           	addl %d0,%d1
+     27c:	700c           	moveq #12,%d0
+     27e:	e0a1           	asrl %d0,%d1
+     280:	d283           	addl %d3,%d1
+     282:	206f 0020      	moveal %sp@(32),%a0
+     286:	2081           	movel %d1,%a0@
+     288:	206f 0024      	moveal %sp@(36),%a0
+     28c:	2610           	movel %a0@,%d3
+     28e:	2f02           	movel %d2,%sp@-
+     290:	206f 0030      	moveal %sp@(48),%a0
+     294:	2010           	movel %a0@,%d0
+     296:	9083           	subl %d3,%d0
+     298:	2f00           	movel %d0,%sp@-
+     29a:	4e92           	jsr %a2@
+     29c:	508f           	addql #8,%sp
+     29e:	2200           	movel %d0,%d1
+     2a0:	d080           	addl %d0,%d0
+     2a2:	9180           	subxl %d0,%d0
+     2a4:	0280 0000 0fff 	andil #4095,%d0
+     2aa:	d081           	addl %d1,%d0
+     2ac:	720c           	moveq #12,%d1
+     2ae:	e2a0           	asrl %d1,%d0
+     2b0:	d083           	addl %d3,%d0
+     2b2:	206f 0024      	moveal %sp@(36),%a0
+     2b6:	2080           	movel %d0,%a0@
+     2b8:	6000 ff1c      	braw 1d6 <clip_plane+0x15a>
+     2bc:	7000           	moveq #0,%d0
+     2be:	4cdf 04fc      	moveml %sp@+,%d2-%d7/%a2
+     2c2:	4e75           	rts
+     2c4:	2040           	moveal %d0,%a0
+     2c6:	d1c0           	addal %d0,%a0
+     2c8:	d1c8           	addal %a0,%a0
+     2ca:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			2cc: R_68K_32	divisor_inverse
+     2d0:	2c30 9800      	movel %a0@(0,%a1:l),%d6
+     2d4:	2601           	movel %d1,%d3
+     2d6:	0283 0000 ffff 	andil #65535,%d3
+     2dc:	2403           	movel %d3,%d2
+     2de:	c4c6           	muluw %d6,%d2
+     2e0:	2e06           	movel %d6,%d7
+     2e2:	4247           	clrw %d7
+     2e4:	4847           	swap %d7
+     2e6:	c6c7           	muluw %d7,%d3
+     2e8:	2801           	movel %d1,%d4
+     2ea:	4244           	clrw %d4
+     2ec:	4844           	swap %d4
+     2ee:	2a04           	movel %d4,%d5
+     2f0:	cac6           	muluw %d6,%d5
+     2f2:	c8c7           	muluw %d7,%d4
+     2f4:	4242           	clrw %d2
+     2f6:	4842           	swap %d2
+     2f8:	2c03           	movel %d3,%d6
+     2fa:	0286 0000 ffff 	andil #65535,%d6
+     300:	2042           	moveal %d2,%a0
+     302:	d1c6           	addal %d6,%a0
+     304:	2405           	movel %d5,%d2
+     306:	0282 0000 ffff 	andil #65535,%d2
+     30c:	d488           	addl %a0,%d2
+     30e:	4242           	clrw %d2
+     310:	4842           	swap %d2
+     312:	4243           	clrw %d3
+     314:	4843           	swap %d3
+     316:	4245           	clrw %d5
+     318:	4845           	swap %d5
+     31a:	d685           	addl %d5,%d3
+     31c:	d883           	addl %d3,%d4
+     31e:	d484           	addl %d4,%d2
+     320:	2802           	movel %d2,%d4
+     322:	0284 0000 ffff 	andil #65535,%d4
+     328:	c8c0           	muluw %d0,%d4
+     32a:	2602           	movel %d2,%d3
+     32c:	4243           	clrw %d3
+     32e:	4843           	swap %d3
+     330:	c6c0           	muluw %d0,%d3
+     332:	9284           	subl %d4,%d1
+     334:	4843           	swap %d3
+     336:	4243           	clrw %d3
+     338:	9283           	subl %d3,%d1
+     33a:	b280           	cmpl %d0,%d1
+     33c:	54c1           	scc %d1
+     33e:	4881           	extw %d1
+     340:	3041           	moveaw %d1,%a0
+     342:	9488           	subl %a0,%d2
+     344:	206f 0020      	moveal %sp@(32),%a0
+     348:	2610           	movel %a0@,%d3
+     34a:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			34c: R_68K_32	__mulsi3
+     350:	2f02           	movel %d2,%sp@-
+     352:	206f 002c      	moveal %sp@(44),%a0
+     356:	2010           	movel %a0@,%d0
+     358:	9083           	subl %d3,%d0
+     35a:	2f00           	movel %d0,%sp@-
+     35c:	4e92           	jsr %a2@
+     35e:	508f           	addql #8,%sp
+     360:	2200           	movel %d0,%d1
+     362:	d281           	addl %d1,%d1
+     364:	9381           	subxl %d1,%d1
+     366:	0281 0000 0fff 	andil #4095,%d1
+     36c:	d280           	addl %d0,%d1
+     36e:	700c           	moveq #12,%d0
+     370:	e0a1           	asrl %d0,%d1
+     372:	d283           	addl %d3,%d1
+     374:	206f 0020      	moveal %sp@(32),%a0
+     378:	2081           	movel %d1,%a0@
+     37a:	206f 0024      	moveal %sp@(36),%a0
+     37e:	2610           	movel %a0@,%d3
+     380:	2f02           	movel %d2,%sp@-
+     382:	206f 0030      	moveal %sp@(48),%a0
+     386:	2010           	movel %a0@,%d0
+     388:	9083           	subl %d3,%d0
+     38a:	2f00           	movel %d0,%sp@-
+     38c:	4e92           	jsr %a2@
+     38e:	508f           	addql #8,%sp
+     390:	2200           	movel %d0,%d1
+     392:	d080           	addl %d0,%d0
+     394:	9180           	subxl %d0,%d0
+     396:	0280 0000 0fff 	andil #4095,%d0
+     39c:	d081           	addl %d1,%d0
+     39e:	720c           	moveq #12,%d1
+     3a0:	e2a0           	asrl %d1,%d0
+     3a2:	d083           	addl %d3,%d0
+     3a4:	206f 0024      	moveal %sp@(36),%a0
+     3a8:	2080           	movel %d0,%a0@
+     3aa:	6000 fe2a      	braw 1d6 <clip_plane+0x15a>
+     3ae:	243c 0000 1000 	movel #4096,%d2
+     3b4:	206f 0020      	moveal %sp@(32),%a0
+     3b8:	2610           	movel %a0@,%d3
+     3ba:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			3bc: R_68K_32	__mulsi3
+     3c0:	2f02           	movel %d2,%sp@-
+     3c2:	206f 002c      	moveal %sp@(44),%a0
+     3c6:	2010           	movel %a0@,%d0
+     3c8:	9083           	subl %d3,%d0
+     3ca:	2f00           	movel %d0,%sp@-
+     3cc:	4e92           	jsr %a2@
+     3ce:	508f           	addql #8,%sp
+     3d0:	2200           	movel %d0,%d1
+     3d2:	d281           	addl %d1,%d1
+     3d4:	9381           	subxl %d1,%d1
+     3d6:	0281 0000 0fff 	andil #4095,%d1
+     3dc:	d280           	addl %d0,%d1
+     3de:	700c           	moveq #12,%d0
+     3e0:	e0a1           	asrl %d0,%d1
+     3e2:	d283           	addl %d3,%d1
+     3e4:	206f 0020      	moveal %sp@(32),%a0
+     3e8:	2081           	movel %d1,%a0@
+     3ea:	206f 0024      	moveal %sp@(36),%a0
+     3ee:	2610           	movel %a0@,%d3
+     3f0:	2f02           	movel %d2,%sp@-
+     3f2:	206f 0030      	moveal %sp@(48),%a0
+     3f6:	2010           	movel %a0@,%d0
+     3f8:	9083           	subl %d3,%d0
+     3fa:	2f00           	movel %d0,%sp@-
+     3fc:	4e92           	jsr %a2@
+     3fe:	508f           	addql #8,%sp
+     400:	2200           	movel %d0,%d1
+     402:	d080           	addl %d0,%d0
+     404:	9180           	subxl %d0,%d0
+     406:	0280 0000 0fff 	andil #4095,%d0
+     40c:	d081           	addl %d1,%d0
+     40e:	720c           	moveq #12,%d1
+     410:	e2a0           	asrl %d1,%d0
+     412:	d083           	addl %d3,%d0
+     414:	206f 0024      	moveal %sp@(36),%a0
+     418:	2080           	movel %d0,%a0@
+     41a:	6000 fdba      	braw 1d6 <clip_plane+0x15a>
+     41e:	2041           	moveal %d1,%a0
+     420:	d1c1           	addal %d1,%a0
+     422:	d1c8           	addal %a0,%a0
+     424:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			426: R_68K_32	divisor_inverse
+     42a:	2c30 9800      	movel %a0@(0,%a1:l),%d6
+     42e:	2600           	movel %d0,%d3
+     430:	0283 0000 ffff 	andil #65535,%d3
+     436:	2403           	movel %d3,%d2
+     438:	c4c6           	muluw %d6,%d2
+     43a:	2e06           	movel %d6,%d7
+     43c:	4247           	clrw %d7
+     43e:	4847           	swap %d7
+     440:	c6c7           	muluw %d7,%d3
+     442:	2800           	movel %d0,%d4
+     444:	4244           	clrw %d4
+     446:	4844           	swap %d4
+     448:	2a04           	movel %d4,%d5
+     44a:	cac6           	muluw %d6,%d5
+     44c:	c8c7           	muluw %d7,%d4
+     44e:	4242           	clrw %d2
+     450:	4842           	swap %d2
+     452:	2c03           	movel %d3,%d6
+     454:	0286 0000 ffff 	andil #65535,%d6
+     45a:	2042           	moveal %d2,%a0
+     45c:	d1c6           	addal %d6,%a0
+     45e:	2405           	movel %d5,%d2
+     460:	0282 0000 ffff 	andil #65535,%d2
+     466:	d488           	addl %a0,%d2
+     468:	4242           	clrw %d2
+     46a:	4842           	swap %d2
+     46c:	4243           	clrw %d3
+     46e:	4843           	swap %d3
+     470:	4245           	clrw %d5
+     472:	4845           	swap %d5
+     474:	d685           	addl %d5,%d3
+     476:	d883           	addl %d3,%d4
+     478:	d484           	addl %d4,%d2
+     47a:	2802           	movel %d2,%d4
+     47c:	0284 0000 ffff 	andil #65535,%d4
+     482:	c8c1           	muluw %d1,%d4
+     484:	2602           	movel %d2,%d3
+     486:	4243           	clrw %d3
+     488:	4843           	swap %d3
+     48a:	c6c1           	muluw %d1,%d3
+     48c:	9084           	subl %d4,%d0
+     48e:	4843           	swap %d3
+     490:	4243           	clrw %d3
+     492:	9083           	subl %d3,%d0
+     494:	b081           	cmpl %d1,%d0
+     496:	54c0           	scc %d0
+     498:	4880           	extw %d0
+     49a:	3040           	moveaw %d0,%a0
+     49c:	9488           	subl %a0,%d2
+     49e:	206f 0028      	moveal %sp@(40),%a0
+     4a2:	2610           	movel %a0@,%d3
+     4a4:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			4a6: R_68K_32	__mulsi3
+     4aa:	2f02           	movel %d2,%sp@-
+     4ac:	206f 0024      	moveal %sp@(36),%a0
+     4b0:	2010           	movel %a0@,%d0
+     4b2:	9083           	subl %d3,%d0
+     4b4:	2f00           	movel %d0,%sp@-
+     4b6:	4e92           	jsr %a2@
+     4b8:	508f           	addql #8,%sp
+     4ba:	2200           	movel %d0,%d1
+     4bc:	d281           	addl %d1,%d1
+     4be:	9381           	subxl %d1,%d1
+     4c0:	0281 0000 0fff 	andil #4095,%d1
+     4c6:	d280           	addl %d0,%d1
+     4c8:	700c           	moveq #12,%d0
+     4ca:	e0a1           	asrl %d0,%d1
+     4cc:	d283           	addl %d3,%d1
+     4ce:	206f 0028      	moveal %sp@(40),%a0
+     4d2:	2081           	movel %d1,%a0@
+     4d4:	206f 002c      	moveal %sp@(44),%a0
+     4d8:	2610           	movel %a0@,%d3
+     4da:	2f02           	movel %d2,%sp@-
+     4dc:	206f 0028      	moveal %sp@(40),%a0
+     4e0:	2010           	movel %a0@,%d0
+     4e2:	9083           	subl %d3,%d0
+     4e4:	2f00           	movel %d0,%sp@-
+     4e6:	4e92           	jsr %a2@
+     4e8:	508f           	addql #8,%sp
+     4ea:	2200           	movel %d0,%d1
+     4ec:	d080           	addl %d0,%d0
+     4ee:	9180           	subxl %d0,%d0
+     4f0:	0280 0000 0fff 	andil #4095,%d0
+     4f6:	d081           	addl %d1,%d0
+     4f8:	720c           	moveq #12,%d1
+     4fa:	e2a0           	asrl %d1,%d0
+     4fc:	d083           	addl %d3,%d0
+     4fe:	206f 002c      	moveal %sp@(44),%a0
+     502:	2080           	movel %d0,%a0@
+     504:	6000 fc2c      	braw 132 <clip_plane+0xb6>
+     508:	2400           	movel %d0,%d2
+     50a:	4242           	clrw %d2
+     50c:	4842           	swap %d2
+     50e:	206f 0028      	moveal %sp@(40),%a0
+     512:	2610           	movel %a0@,%d3
+     514:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			516: R_68K_32	__mulsi3
+     51a:	2f02           	movel %d2,%sp@-
+     51c:	206f 0024      	moveal %sp@(36),%a0
+     520:	2010           	movel %a0@,%d0
+     522:	9083           	subl %d3,%d0
+     524:	2f00           	movel %d0,%sp@-
+     526:	4e92           	jsr %a2@
+     528:	508f           	addql #8,%sp
+     52a:	2200           	movel %d0,%d1
+     52c:	d281           	addl %d1,%d1
+     52e:	9381           	subxl %d1,%d1
+     530:	0281 0000 0fff 	andil #4095,%d1
+     536:	d280           	addl %d0,%d1
+     538:	700c           	moveq #12,%d0
+     53a:	e0a1           	asrl %d0,%d1
+     53c:	d283           	addl %d3,%d1
+     53e:	206f 0028      	moveal %sp@(40),%a0
+     542:	2081           	movel %d1,%a0@
+     544:	206f 002c      	moveal %sp@(44),%a0
+     548:	2610           	movel %a0@,%d3
+     54a:	2f02           	movel %d2,%sp@-
+     54c:	206f 0028      	moveal %sp@(40),%a0
+     550:	2010           	movel %a0@,%d0
+     552:	9083           	subl %d3,%d0
+     554:	2f00           	movel %d0,%sp@-
+     556:	4e92           	jsr %a2@
+     558:	508f           	addql #8,%sp
+     55a:	2200           	movel %d0,%d1
+     55c:	d080           	addl %d0,%d0
+     55e:	9180           	subxl %d0,%d0
+     560:	0280 0000 0fff 	andil #4095,%d0
+     566:	d081           	addl %d1,%d0
+     568:	720c           	moveq #12,%d1
+     56a:	e2a0           	asrl %d1,%d0
+     56c:	d083           	addl %d3,%d0
+     56e:	206f 002c      	moveal %sp@(44),%a0
+     572:	2080           	movel %d0,%a0@
+     574:	6000 fbbc      	braw 132 <clip_plane+0xb6>
+
+00000578 <draw_seg>:
+     578:	4fef ff88      	lea %sp@(-120),%sp
+     57c:	48e7 3f3e      	moveml %d2-%d7/%a2-%fp,%sp@-
+     580:	262f 00a8      	movel %sp@(168),%d3
+     584:	0283 0000 7fff 	andil #32767,%d3
+     58a:	4df9 0000 0000 	lea 0 <edge_tracer_init>,%fp
+			58c: R_68K_32	map_segs
+     590:	2c03           	movel %d3,%d6
+     592:	dc83           	addl %d3,%d6
+     594:	2006           	movel %d6,%d0
+     596:	d086           	addl %d6,%d0
+     598:	d083           	addl %d3,%d0
+     59a:	d080           	addl %d0,%d0
+     59c:	3236 0800      	movew %fp@(0,%d0:l),%d1
+     5a0:	3036 0802      	movew %fp@(2,%d0:l),%d0
+     5a4:	2403           	movel %d3,%d2
+     5a6:	e98a           	lsll #4,%d2
+     5a8:	2f42 0038      	movel %d2,%sp@(56)
+     5ac:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			5ae: R_68K_32	map_seg_render
+     5b2:	3f70 280c 0034 	movew %a0@(c,%d2:l),%sp@(52)
+     5b8:	0c6f 0001 0034 	cmpiw #1,%sp@(52)
+     5be:	6700 0148      	beqw 708 <draw_seg+0x190>
+     5c2:	2a79 0000 0000 	moveal 0 <edge_tracer_init>,%a5
+			5c4: R_68K_32	.bss+0x232c
+     5c8:	0281 0000 ffff 	andil #65535,%d1
+     5ce:	2401           	movel %d1,%d2
+     5d0:	e78a           	lsll #3,%d2
+     5d2:	41f5 2800      	lea %a5@(0,%d2:l),%a0
+     5d6:	2879 0000 0000 	moveal 0 <edge_tracer_init>,%a4
+			5d8: R_68K_32	.bss+0x2328
+     5dc:	2a10           	movel %a0@,%d5
+     5de:	2828 0004      	movel %a0@(4),%d4
+     5e2:	b8fc 0000      	cmpaw #0,%a4
+     5e6:	6700 013c      	beqw 724 <draw_seg+0x1ac>
+     5ea:	2679 0000 0000 	moveal 0 <edge_tracer_init>,%a3
+			5ec: R_68K_32	.bss+0x2324
+     5f0:	b6fc 0000      	cmpaw #0,%a3
+     5f4:	6702           	beqs 5f8 <draw_seg+0x80>
+     5f6:	4484           	negl %d4
+     5f8:	2479 0000 0000 	moveal 0 <edge_tracer_init>,%a2
+			5fa: R_68K_32	.bss+0x2320
+     5fe:	b4fc 0000      	cmpaw #0,%a2
+     602:	6702           	beqs 606 <draw_seg+0x8e>
+     604:	4485           	negl %d5
+     606:	2046           	moveal %d6,%a0
+     608:	d1c6           	addal %d6,%a0
+     60a:	d1c3           	addal %d3,%a0
+     60c:	d1c8           	addal %a0,%a0
+     60e:	3f76 8804 003c 	movew %fp@(4,%a0:l),%sp@(60)
+     614:	2279 0000 0000 	moveal 0 <edge_tracer_init>,%a1
+			616: R_68K_32	.bss+0x2334
+     61a:	9889           	subl %a1,%d4
+     61c:	2404           	movel %d4,%d2
+     61e:	d482           	addl %d2,%d2
+     620:	9582           	subxl %d2,%d2
+     622:	0282 0000 03ff 	andil #1023,%d2
+     628:	d484           	addl %d4,%d2
+     62a:	780a           	moveq #10,%d4
+     62c:	e8a2           	asrl %d4,%d2
+     62e:	2f42 006c      	movel %d2,%sp@(108)
+     632:	2079 0000 0000 	moveal 0 <edge_tracer_init>,%a0
+			634: R_68K_32	.bss+0x2330
+     638:	9a88           	subl %a0,%d5
+     63a:	2805           	movel %d5,%d4
+     63c:	d884           	addl %d4,%d4
+     63e:	9984           	subxl %d4,%d4
+     640:	0284 0000 03ff 	andil #1023,%d4
+     646:	d885           	addl %d5,%d4
+     648:	7a0a           	moveq #10,%d5
+     64a:	eaa4           	asrl %d5,%d4
+     64c:	2f44 0064      	movel %d4,%sp@(100)
+     650:	0280 0000 ffff 	andil #65535,%d0
+     656:	2800           	movel %d0,%d4
+     658:	e78c           	lsll #3,%d4
+     65a:	dbc4           	addal %d4,%a5
+     65c:	2815           	movel %a5@,%d4
+     65e:	2a2d 0004      	movel %a5@(4),%d5
+     662:	b8fc 0000      	cmpaw #0,%a4
+     666:	6700 00aa      	beqw 712 <draw_seg+0x19a>
+     66a:	b6fc 0000      	cmpaw #0,%a3
+     66e:	6702           	beqs 672 <draw_seg+0xfa>
+     670:	4485           	negl %d5
+     672:	b4fc 0000      	cmpaw #0,%a2
+     676:	6702           	beqs 67a <draw_seg+0x102>
+     678:	4484           	negl %d4
+     67a:	2445           	moveal %d5,%a2
+     67c:	95c9           	subal %a1,%a2
+     67e:	2a0a           	movel %a2,%d5
+     680:	da85           	addl %d5,%d5
+     682:	9b85           	subxl %d5,%d5
+     684:	0285 0000 03ff 	andil #1023,%d5
+     68a:	da8a           	addl %a2,%d5
+     68c:	7e0a           	moveq #10,%d7
+     68e:	eea5           	asrl %d7,%d5
+     690:	2f45 0070      	movel %d5,%sp@(112)
+     694:	2244           	moveal %d4,%a1
+     696:	93c8           	subal %a0,%a1
+     698:	2809           	movel %a1,%d4
+     69a:	d884           	addl %d4,%d4
+     69c:	9984           	subxl %d4,%d4
+     69e:	0284 0000 03ff 	andil #1023,%d4
+     6a4:	d889           	addl %a1,%d4
+     6a6:	eea4           	asrl %d7,%d4
+     6a8:	2f44 0068      	movel %d4,%sp@(104)
+     6ac:	4a82           	tstl %d2
+     6ae:	6f00 008c      	blew 73c <draw_seg+0x1c4>
+     6b2:	4a2f 00aa      	tstb %sp@(170)
+     6b6:	6b00 012c      	bmiw 7e4 <draw_seg+0x26c>
+     6ba:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			6bc: R_68K_32	map_vertices
+     6c0:	d281           	addl %d1,%d1
+     6c2:	d281           	addl %d1,%d1
+     6c4:	3830 1802      	movew %a0@(2,%d1:l),%d4
+     6c8:	3270 1800      	moveaw %a0@(0,%d1:l),%a1
+     6cc:	d080           	addl %d0,%d0
+     6ce:	d080           	addl %d0,%d0
+     6d0:	3230 0800      	movew %a0@(0,%d0:l),%d1
+     6d4:	9249           	subw %a1,%d1
+     6d6:	48c1           	extl %d1
+     6d8:	3479 0000 0000 	moveaw 0 <edge_tracer_init>,%a2
+			6da: R_68K_32	.bss+0x2346
+     6de:	94c4           	subaw %d4,%a2
+     6e0:	3e0a           	movew %a2,%d7
+     6e2:	c3c7           	mulsw %d7,%d1
+     6e4:	3030 0802      	movew %a0@(2,%d0:l),%d0
+     6e8:	9044           	subw %d4,%d0
+     6ea:	48c0           	extl %d0
+     6ec:	3839 0000 0000 	movew 0 <edge_tracer_init>,%d4
+			6ee: R_68K_32	.bss+0x234a
+     6f2:	9849           	subw %a1,%d4
+     6f4:	c1c4           	mulsw %d4,%d0
+     6f6:	b081           	cmpl %d1,%d0
+     6f8:	6f0e           	bles 708 <draw_seg+0x190>
+     6fa:	082f 0000 00a9 	btst #0,%sp@(169)
+     700:	674e           	beqs 750 <draw_seg+0x1d8>
+     702:	4a82           	tstl %d2
+     704:	6e00 00e8      	bgtw 7ee <draw_seg+0x276>
+     708:	4cdf 7cfc      	moveml %sp@+,%d2-%d7/%a2-%fp
+     70c:	4fef 0078      	lea %sp@(120),%sp
+     710:	4e75           	rts
+     712:	2844           	moveal %d4,%a4
+     714:	2805           	movel %d5,%d4
+     716:	2a0c           	movel %a4,%d5
+     718:	b6fc 0000      	cmpaw #0,%a3
+     71c:	6700 ff54      	beqw 672 <draw_seg+0xfa>
+     720:	6000 ff4e      	braw 670 <draw_seg+0xf8>
+     724:	2045           	moveal %d5,%a0
+     726:	2a04           	movel %d4,%d5
+     728:	2808           	movel %a0,%d4
+     72a:	2679 0000 0000 	moveal 0 <edge_tracer_init>,%a3
+			72c: R_68K_32	.bss+0x2324
+     730:	b6fc 0000      	cmpaw #0,%a3
+     734:	6700 fec2      	beqw 5f8 <draw_seg+0x80>
+     738:	6000 febc      	braw 5f6 <draw_seg+0x7e>
+     73c:	4a85           	tstl %d5
+     73e:	6fc8           	bles 708 <draw_seg+0x190>
+     740:	4a2f 00aa      	tstb %sp@(170)
+     744:	6a00 ff74      	bplw 6ba <draw_seg+0x142>
+     748:	082f 0000 00a9 	btst #0,%sp@(169)
+     74e:	66b8           	bnes 708 <draw_seg+0x190>
+     750:	2045           	moveal %d5,%a0
+     752:	4868 ffff      	pea %a0@(-1)
+     756:	2242           	moveal %d2,%a1
+     758:	4869 ffff      	pea %a1@(-1)
+     75c:	4bef 0078      	lea %sp@(120),%a5
+     760:	2f0d           	movel %a5,%sp@-
+     762:	49ef 0074      	lea %sp@(116),%a4
+     766:	2f0c           	movel %a4,%sp@-
+     768:	47ef 007c      	lea %sp@(124),%a3
+     76c:	2f0b           	movel %a3,%sp@-
+     76e:	45ef 0078      	lea %sp@(120),%a2
+     772:	2f0a           	movel %a2,%sp@-
+     774:	243c 0000 0000 	movel #0,%d2
+			776: R_68K_32	.text+0x7c
+     77a:	2042           	moveal %d2,%a0
+     77c:	4e90           	jsr %a0@
+     77e:	4fef 0018      	lea %sp@(24),%sp
+     782:	4a80           	tstl %d0
+     784:	6782           	beqs 708 <draw_seg+0x190>
+     786:	202f 0070      	movel %sp@(112),%d0
+     78a:	d0af 0068      	addl %sp@(104),%d0
+     78e:	2f00           	movel %d0,%sp@-
+     790:	222f 0070      	movel %sp@(112),%d1
+     794:	d2af 0068      	addl %sp@(104),%d1
+     798:	2f01           	movel %d1,%sp@-
+     79a:	2f0d           	movel %a5,%sp@-
+     79c:	2f0c           	movel %a4,%sp@-
+     79e:	2f0b           	movel %a3,%sp@-
+     7a0:	2f0a           	movel %a2,%sp@-
+     7a2:	2042           	moveal %d2,%a0
+     7a4:	4e90           	jsr %a0@
+     7a6:	4fef 0018      	lea %sp@(24),%sp
+     7aa:	4a80           	tstl %d0
+     7ac:	6700 ff5a      	beqw 708 <draw_seg+0x190>
+     7b0:	202f 0070      	movel %sp@(112),%d0
+     7b4:	90af 0068      	subl %sp@(104),%d0
+     7b8:	2f00           	movel %d0,%sp@-
+     7ba:	222f 0070      	movel %sp@(112),%d1
+     7be:	92af 0068      	subl %sp@(104),%d1
+     7c2:	2f01           	movel %d1,%sp@-
+     7c4:	2f0d           	movel %a5,%sp@-
+     7c6:	2f0c           	movel %a4,%sp@-
+     7c8:	2f0b           	movel %a3,%sp@-
+     7ca:	2f0a           	movel %a2,%sp@-
+     7cc:	2042           	moveal %d2,%a0
+     7ce:	4e90           	jsr %a0@
+     7d0:	4fef 0018      	lea %sp@(24),%sp
+     7d4:	4a80           	tstl %d0
+     7d6:	6700 ff30      	beqw 708 <draw_seg+0x190>
+     7da:	242f 006c      	movel %sp@(108),%d2
+     7de:	6f00 ff28      	blew 708 <draw_seg+0x190>
+     7e2:	600a           	bras 7ee <draw_seg+0x276>
+     7e4:	082f 0000 00a9 	btst #0,%sp@(169)
+     7ea:	6700 ff64      	beqw 750 <draw_seg+0x1d8>
+     7ee:	282f 0070      	movel %sp@(112),%d4
+     7f2:	6f00 ff14      	blew 708 <draw_seg+0x190>
+     7f6:	206f 0064      	moveal %sp@(100),%a0
+     7fa:	2208           	movel %a0,%d1
+     7fc:	d288           	addl %a0,%d1
+     7fe:	2001           	movel %d1,%d0
+     800:	d081           	addl %d1,%d0
+     802:	d088           	addl %a0,%d0
+     804:	720b           	moveq #11,%d1
+     806:	e3a8           	lsll %d1,%d0
+     808:	2040           	moveal %d0,%a0
+     80a:	2200           	movel %d0,%d1
+     80c:	6b00 0716      	bmiw f24 <draw_seg+0x9ac>
+     810:	7e01           	moveq #1,%d7
+     812:	be82           	cmpl %d2,%d7
+     814:	6720           	beqs 836 <draw_seg+0x2be>
+     816:	0c82 0001 0000 	cmpil #65536,%d2
+     81c:	6700 0d68      	beqw 1586 <draw_seg+0x100e>
+     820:	0c82 0000 ffff 	cmpil #65535,%d2
+     826:	6f00 0782      	blew faa <draw_seg+0xa32>
+     82a:	2f02           	movel %d2,%sp@-
+     82c:	2f00           	movel %d0,%sp@-
+     82e:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			830: R_68K_32	__udivsi3
+     834:	508f           	addql #8,%sp
+     836:	3a7c 2800      	moveaw #10240,%a5
+     83a:	9bc0           	subal %d0,%a5
+     83c:	bafc 5000      	cmpaw #20480,%a5
+     840:	6f00 00cc      	blew 90e <draw_seg+0x396>
+     844:	3a7c 5000      	moveaw #20480,%a5
+     848:	206f 0068      	moveal %sp@(104),%a0
+     84c:	2208           	movel %a0,%d1
+     84e:	d288           	addl %a0,%d1
+     850:	2001           	movel %d1,%d0
+     852:	d081           	addl %d1,%d0
+     854:	d088           	addl %a0,%d0
+     856:	7e0b           	moveq #11,%d7
+     858:	efa8           	lsll %d7,%d0
+     85a:	2040           	moveal %d0,%a0
+     85c:	2200           	movel %d0,%d1
+     85e:	6b00 06f2      	bmiw f52 <draw_seg+0x9da>
+     862:	7e01           	moveq #1,%d7
+     864:	be84           	cmpl %d4,%d7
+     866:	6720           	beqs 888 <draw_seg+0x310>
+     868:	0c84 0001 0000 	cmpil #65536,%d4
+     86e:	6700 0d0e      	beqw 157e <draw_seg+0x1006>
+     872:	0c84 0000 ffff 	cmpil #65535,%d4
+     878:	6300 07dc      	blsw 1056 <draw_seg+0xade>
+     87c:	2f04           	movel %d4,%sp@-
+     87e:	2f00           	movel %d0,%sp@-
+     880:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			882: R_68K_32	__udivsi3
+     886:	508f           	addql #8,%sp
+     888:	2e3c 0000 2800 	movel #10240,%d7
+     88e:	9e80           	subl %d0,%d7
+     890:	0c87 0000 5000 	cmpil #20480,%d7
+     896:	6f00 0084      	blew 91c <draw_seg+0x3a4>
+     89a:	2e3c 0000 5000 	movel #20480,%d7
+     8a0:	bbc7           	cmpal %d7,%a5
+     8a2:	6c00 fe64      	bgew 708 <draw_seg+0x190>
+     8a6:	200d           	movel %a5,%d0
+     8a8:	0680 0000 00ff 	addil #255,%d0
+     8ae:	7209           	moveq #9,%d1
+     8b0:	e2a0           	asrl %d1,%d0
+     8b2:	2a00           	movel %d0,%d5
+     8b4:	da80           	addl %d0,%d5
+     8b6:	2f45 0044      	movel %d5,%sp@(68)
+     8ba:	2207           	movel %d7,%d1
+     8bc:	0681 0000 00ff 	addil #255,%d1
+     8c2:	7a09           	moveq #9,%d5
+     8c4:	eaa1           	asrl %d5,%d1
+     8c6:	2a01           	movel %d1,%d5
+     8c8:	da81           	addl %d1,%d5
+     8ca:	b280           	cmpl %d0,%d1
+     8cc:	6f00 fe3a      	blew 708 <draw_seg+0x190>
+     8d0:	202f 0044      	movel %sp@(68),%d0
+     8d4:	d080           	addl %d0,%d0
+     8d6:	2f40 0048      	movel %d0,%sp@(72)
+     8da:	2840           	moveal %d0,%a4
+     8dc:	d9fc 0000 0000 	addal #0,%a4
+			8de: R_68K_32	.bss+0x23ec
+     8e2:	2640           	moveal %d0,%a3
+     8e4:	d7fc 0000 0000 	addal #0,%a3
+			8e6: R_68K_32	.bss+0x234c
+     8ea:	244b           	moveal %a3,%a2
+     8ec:	224c           	moveal %a4,%a1
+     8ee:	202f 0044      	movel %sp@(68),%d0
+     8f2:	2041           	moveal %d1,%a0
+     8f4:	3212           	movew %a2@,%d1
+     8f6:	b251           	cmpw %a1@,%d1
+     8f8:	6e2c           	bgts 926 <draw_seg+0x3ae>
+     8fa:	5480           	addql #2,%d0
+     8fc:	5889           	addql #4,%a1
+     8fe:	588a           	addql #4,%a2
+     900:	b085           	cmpl %d5,%d0
+     902:	6df0           	blts 8f4 <draw_seg+0x37c>
+     904:	4cdf 7cfc      	moveml %sp@+,%d2-%d7/%a2-%fp
+     908:	4fef 0078      	lea %sp@(120),%sp
+     90c:	4e75           	rts
+     90e:	bafc 0000      	cmpaw #0,%a5
+     912:	6c00 ff34      	bgew 848 <draw_seg+0x2d0>
+     916:	9bcd           	subal %a5,%a5
+     918:	6000 ff2e      	braw 848 <draw_seg+0x2d0>
+     91c:	4a87           	tstl %d7
+     91e:	6c80           	bges 8a0 <draw_seg+0x328>
+     920:	7e00           	moveq #0,%d7
+     922:	6000 ff7c      	braw 8a0 <draw_seg+0x328>
+     926:	2208           	movel %a0,%d1
+     928:	b085           	cmpl %d5,%d0
+     92a:	6c00 fddc      	bgew 708 <draw_seg+0x190>
+     92e:	e589           	lsll #2,%d1
+     930:	2241           	moveal %d1,%a1
+     932:	d3fc 0000 0000 	addal #0,%a1
+			934: R_68K_32	.bss+0x23e8
+     938:	2041           	moveal %d1,%a0
+     93a:	d1fc 0000 0000 	addal #0,%a0
+			93c: R_68K_32	.bss+0x2348
+     940:	2f42 0040      	movel %d2,%sp@(64)
+     944:	242f 0044      	movel %sp@(68),%d2
+     948:	b485           	cmpl %d5,%d2
+     94a:	6c14           	bges 960 <draw_seg+0x3e8>
+     94c:	2445           	moveal %d5,%a2
+     94e:	558a           	subql #2,%a2
+     950:	3211           	movew %a1@,%d1
+     952:	3010           	movew %a0@,%d0
+     954:	5989           	subql #4,%a1
+     956:	5988           	subql #4,%a0
+     958:	b041           	cmpw %d1,%d0
+     95a:	6e04           	bgts 960 <draw_seg+0x3e8>
+     95c:	2a0a           	movel %a2,%d5
+     95e:	60e8           	bras 948 <draw_seg+0x3d0>
+     960:	242f 0040      	movel %sp@(64),%d2
+     964:	0c82 0000 4000 	cmpil #16384,%d2
+     96a:	6f00 0616      	blew f82 <draw_seg+0xa0a>
+     96e:	0c82 0001 0000 	cmpil #65536,%d2
+     974:	6700 0794      	beqw 110a <draw_seg+0xb92>
+     978:	0c82 0000 ffff 	cmpil #65535,%d2
+     97e:	6f00 1566      	blew 1ee6 <draw_seg+0x196e>
+     982:	2f02           	movel %d2,%sp@-
+     984:	2f3c 0010 0000 	movel #1048576,%sp@-
+     98a:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			98c: R_68K_32	__udivsi3
+     990:	508f           	addql #8,%sp
+     992:	2200           	movel %d0,%d1
+     994:	2400           	movel %d0,%d2
+     996:	e98a           	lsll #4,%d2
+     998:	0c84 0000 4000 	cmpil #16384,%d4
+     99e:	6f00 1526      	blew 1ec6 <draw_seg+0x194e>
+     9a2:	0c84 0001 0000 	cmpil #65536,%d4
+     9a8:	6700 09ca      	beqw 1374 <draw_seg+0xdfc>
+     9ac:	0c84 0000 ffff 	cmpil #65535,%d4
+     9b2:	6300 1602      	blsw 1fb6 <draw_seg+0x1a3e>
+     9b6:	2f04           	movel %d4,%sp@-
+     9b8:	2f3c 0010 0000 	movel #1048576,%sp@-
+     9be:	2f41 0038      	movel %d1,%sp@(56)
+     9c2:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			9c4: R_68K_32	__udivsi3
+     9c8:	508f           	addql #8,%sp
+     9ca:	222f 0030      	movel %sp@(48),%d1
+     9ce:	2401           	movel %d1,%d2
+     9d0:	e98a           	lsll #4,%d2
+     9d2:	b280           	cmpl %d0,%d1
+     9d4:	6700 0b32      	beqw 1508 <draw_seg+0xf90>
+     9d8:	2447           	moveal %d7,%a2
+     9da:	95cd           	subal %a5,%a2
+     9dc:	2240           	moveal %d0,%a1
+     9de:	93c1           	subal %d1,%a1
+     9e0:	b2fc 0000      	cmpaw #0,%a1
+     9e4:	6d00 0762      	bltw 1148 <draw_seg+0xbd0>
+     9e8:	2209           	movel %a1,%d1
+     9ea:	2009           	movel %a1,%d0
+     9ec:	780c           	moveq #12,%d4
+     9ee:	e9a8           	lsll %d4,%d0
+     9f0:	7e01           	moveq #1,%d7
+     9f2:	be8a           	cmpl %a2,%d7
+     9f4:	6700 00cc      	beqw ac2 <draw_seg+0x54a>
+     9f8:	2800           	movel %d0,%d4
+     9fa:	4244           	clrw %d4
+     9fc:	4844           	swap %d4
+     9fe:	b5c4           	cmpal %d4,%a2
+     a00:	6300 0b8c      	blsw 158e <draw_seg+0x1016>
+     a04:	220a           	movel %a2,%d1
+     a06:	d28a           	addl %a2,%d1
+     a08:	d281           	addl %d1,%d1
+     a0a:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			a0c: R_68K_32	divisor_inverse
+     a10:	2f70 1800 0040 	movel %a0@(0,%d1:l),%sp@(64)
+     a16:	2200           	movel %d0,%d1
+     a18:	0281 0000 ffff 	andil #65535,%d1
+     a1e:	2041           	moveal %d1,%a0
+     a20:	2e01           	movel %d1,%d7
+     a22:	322f 0042      	movew %sp@(66),%d1
+     a26:	cec1           	muluw %d1,%d7
+     a28:	2f47 0050      	movel %d7,%sp@(80)
+     a2c:	2e2f 0040      	movel %sp@(64),%d7
+     a30:	4247           	clrw %d7
+     a32:	4847           	swap %d7
+     a34:	2f47 004c      	movel %d7,%sp@(76)
+     a38:	2208           	movel %a0,%d1
+     a3a:	c2c7           	muluw %d7,%d1
+     a3c:	2f41 0054      	movel %d1,%sp@(84)
+     a40:	2e04           	movel %d4,%d7
+     a42:	322f 0042      	movew %sp@(66),%d1
+     a46:	cec1           	muluw %d1,%d7
+     a48:	2047           	moveal %d7,%a0
+     a4a:	3e2f 004e      	movew %sp@(78),%d7
+     a4e:	c8c7           	muluw %d7,%d4
+     a50:	2f44 0040      	movel %d4,%sp@(64)
+     a54:	222f 0050      	movel %sp@(80),%d1
+     a58:	4241           	clrw %d1
+     a5a:	4841           	swap %d1
+     a5c:	282f 0054      	movel %sp@(84),%d4
+     a60:	0284 0000 ffff 	andil #65535,%d4
+     a66:	d881           	addl %d1,%d4
+     a68:	2208           	movel %a0,%d1
+     a6a:	0281 0000 ffff 	andil #65535,%d1
+     a70:	d284           	addl %d4,%d1
+     a72:	4241           	clrw %d1
+     a74:	4841           	swap %d1
+     a76:	282f 0054      	movel %sp@(84),%d4
+     a7a:	4244           	clrw %d4
+     a7c:	4844           	swap %d4
+     a7e:	2e08           	movel %a0,%d7
+     a80:	4247           	clrw %d7
+     a82:	4847           	swap %d7
+     a84:	d887           	addl %d7,%d4
+     a86:	2044           	moveal %d4,%a0
+     a88:	d1ef 0040      	addal %sp@(64),%a0
+     a8c:	d288           	addl %a0,%d1
+     a8e:	2e01           	movel %d1,%d7
+     a90:	0287 0000 ffff 	andil #65535,%d7
+     a96:	2807           	movel %d7,%d4
+     a98:	3e0a           	movew %a2,%d7
+     a9a:	c8c7           	muluw %d7,%d4
+     a9c:	2044           	moveal %d4,%a0
+     a9e:	2801           	movel %d1,%d4
+     aa0:	4244           	clrw %d4
+     aa2:	4844           	swap %d4
+     aa4:	c8c7           	muluw %d7,%d4
+     aa6:	9088           	subl %a0,%d0
+     aa8:	4844           	swap %d4
+     aaa:	4244           	clrw %d4
+     aac:	9084           	subl %d4,%d0
+     aae:	b5c0           	cmpal %d0,%a2
+     ab0:	53c0           	sls %d0
+     ab2:	4880           	extw %d0
+     ab4:	3040           	moveaw %d0,%a0
+     ab6:	2001           	movel %d1,%d0
+     ab8:	9088           	subl %a0,%d0
+     aba:	b2fc 0000      	cmpaw #0,%a1
+     abe:	6d00 069a      	bltw 115a <draw_seg+0xbe2>
+     ac2:	2800           	movel %d0,%d4
+     ac4:	202f 0044      	movel %sp@(68),%d0
+     ac8:	5280           	addql #1,%d0
+     aca:	e188           	lsll #8,%d0
+     acc:	2f04           	movel %d4,%sp@-
+     ace:	908d           	subl %a5,%d0
+     ad0:	2f00           	movel %d0,%sp@-
+     ad2:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			ad4: R_68K_32	__mulsi3
+     ad8:	508f           	addql #8,%sp
+     ada:	2200           	movel %d0,%d1
+     adc:	d281           	addl %d1,%d1
+     ade:	9381           	subxl %d1,%d1
+     ae0:	7e00           	moveq #0,%d7
+     ae2:	4607           	notb %d7
+     ae4:	c287           	andl %d7,%d1
+     ae6:	d081           	addl %d1,%d0
+     ae8:	e080           	asrl #8,%d0
+     aea:	d480           	addl %d0,%d2
+     aec:	2005           	movel %d5,%d0
+     aee:	90af 0044      	subl %sp@(68),%d0
+     af2:	5580           	subql #2,%d0
+     af4:	6700 0a12      	beqw 1508 <draw_seg+0xf90>
+     af8:	d884           	addl %d4,%d4
+     afa:	2f44 0040      	movel %d4,%sp@(64)
+     afe:	2039 0000 0000 	movel 0 <edge_tracer_init>,%d0
+			b00: R_68K_32	.bss+0x2340
+     b04:	0c6f 0002 0034 	cmpiw #2,%sp@(52)
+     b0a:	6700 0aea      	beqw 15f6 <draw_seg+0x107e>
+     b0e:	7200           	moveq #0,%d1
+     b10:	322f 003c      	movew %sp@(60),%d1
+     b14:	dc86           	addl %d6,%d6
+     b16:	d686           	addl %d6,%d3
+     b18:	d683           	addl %d3,%d3
+     b1a:	3636 3806      	movew %fp@(6,%d3:l),%d3
+     b1e:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			b20: R_68K_32	map_sectors
+     b24:	2801           	movel %d1,%d4
+     b26:	d881           	addl %d1,%d4
+     b28:	2244           	moveal %d4,%a1
+     b2a:	d3c1           	addal %d1,%a1
+     b2c:	d3c9           	addal %a1,%a1
+     b2e:	3072 9802      	moveaw %a2@(2,%a1:l),%a0
+     b32:	3272 9800      	moveaw %a2@(0,%a1:l),%a1
+     b36:	4a43           	tstw %d3
+     b38:	6d00 0a02      	bltw 153c <draw_seg+0xfc4>
+     b3c:	3a43           	moveaw %d3,%a5
+     b3e:	260d           	movel %a5,%d3
+     b40:	d68d           	addl %a5,%d3
+     b42:	d68d           	addl %a5,%d3
+     b44:	d683           	addl %d3,%d3
+     b46:	3c32 3800      	movew %a2@(0,%d3:l),%d6
+     b4a:	3632 3802      	movew %a2@(2,%d3:l),%d3
+     b4e:	bc48           	cmpw %a0,%d6
+     b50:	6c00 09e0      	bgew 1532 <draw_seg+0xfba>
+     b54:	b649           	cmpw %a1,%d3
+     b56:	6f00 09da      	blew 1532 <draw_seg+0xfba>
+     b5a:	b646           	cmpw %d6,%d3
+     b5c:	5fc7           	sle %d7
+     b5e:	4887           	extw %d7
+     b60:	48c7           	extl %d7
+     b62:	4487           	negl %d7
+     b64:	2f47 004c      	movel %d7,%sp@(76)
+     b68:	b648           	cmpw %a0,%d3
+     b6a:	5dc7           	slt %d7
+     b6c:	4887           	extw %d7
+     b6e:	48c7           	extl %d7
+     b70:	4487           	negl %d7
+     b72:	2f47 0058      	movel %d7,%sp@(88)
+     b76:	b648           	cmpw %a0,%d3
+     b78:	6c00 09fc      	bgew 1576 <draw_seg+0xffe>
+     b7c:	3a43           	moveaw %d3,%a5
+     b7e:	260d           	movel %a5,%d3
+     b80:	9680           	subl %d0,%d3
+     b82:	2e03           	movel %d3,%d7
+     b84:	de83           	addl %d3,%d7
+     b86:	de87           	addl %d7,%d7
+     b88:	de83           	addl %d3,%d7
+     b8a:	e78f           	lsll #3,%d7
+     b8c:	2f47 0054      	movel %d7,%sp@(84)
+     b90:	bc49           	cmpw %a1,%d6
+     b92:	6f00 09d6      	blew 156a <draw_seg+0xff2>
+     b96:	3a46           	moveaw %d6,%a5
+     b98:	2c0d           	movel %a5,%d6
+     b9a:	9c80           	subl %d0,%d6
+     b9c:	2606           	movel %d6,%d3
+     b9e:	d686           	addl %d6,%d3
+     ba0:	d683           	addl %d3,%d3
+     ba2:	d686           	addl %d6,%d3
+     ba4:	e78b           	lsll #3,%d3
+     ba6:	2f43 0050      	movel %d3,%sp@(80)
+     baa:	7601           	moveq #1,%d3
+     bac:	2f43 005c      	movel %d3,%sp@(92)
+     bb0:	3048           	moveaw %a0,%a0
+     bb2:	91c0           	subal %d0,%a0
+     bb4:	4bf0 8800      	lea %a0@(0,%a0:l),%a5
+     bb8:	dbcd           	addal %a5,%a5
+     bba:	260d           	movel %a5,%d3
+     bbc:	d688           	addl %a0,%d3
+     bbe:	e78b           	lsll #3,%d3
+     bc0:	2a43           	moveal %d3,%a5
+     bc2:	3249           	moveaw %a1,%a1
+     bc4:	2609           	movel %a1,%d3
+     bc6:	9680           	subl %d0,%d3
+     bc8:	2043           	moveal %d3,%a0
+     bca:	d1c3           	addal %d3,%a0
+     bcc:	d1c8           	addal %a0,%a0
+     bce:	d688           	addl %a0,%d3
+     bd0:	e78b           	lsll #3,%d3
+     bd2:	2c43           	moveal %d3,%fp
+     bd4:	b089           	cmpl %a1,%d0
+     bd6:	6e00 0948      	bgtw 1520 <draw_seg+0xfa8>
+     bda:	7001           	moveq #1,%d0
+     bdc:	d284           	addl %d4,%d1
+     bde:	d281           	addl %d1,%d1
+     be0:	3232 1804      	movew %a2@(4,%d1:l),%d1
+     be4:	0c41 005f      	cmpiw #95,%d1
+     be8:	6300 0930      	blsw 151a <draw_seg+0xfa2>
+     bec:	0c41 009f      	cmpiw #159,%d1
+     bf0:	6300 12c6      	blsw 1eb8 <draw_seg+0x1940>
+     bf4:	0c41 00df      	cmpiw #223,%d1
+     bf8:	6200 1480      	bhiw 207a <draw_seg+0x1b02>
+     bfc:	720d           	moveq #13,%d1
+     bfe:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			c00: R_68K_32	render_stats+0x4
+     c04:	baaf 0044      	cmpl %sp@(68),%d5
+     c08:	6f00 fafe      	blew 708 <draw_seg+0x190>
+     c0c:	2600           	movel %d0,%d3
+     c0e:	e98b           	lsll #4,%d3
+     c10:	d083           	addl %d3,%d0
+     c12:	2600           	movel %d0,%d3
+     c14:	e18b           	lsll #8,%d3
+     c16:	d083           	addl %d3,%d0
+     c18:	2f40 0034      	movel %d0,%sp@(52)
+     c1c:	2001           	movel %d1,%d0
+     c1e:	e988           	lsll #4,%d0
+     c20:	d081           	addl %d1,%d0
+     c22:	2200           	movel %d0,%d1
+     c24:	e189           	lsll #8,%d1
+     c26:	d081           	addl %d1,%d0
+     c28:	2f40 0038      	movel %d0,%sp@(56)
+     c2c:	246f 0048      	moveal %sp@(72),%a2
+     c30:	d5fc 0000 0000 	addal #0,%a2
+			c32: R_68K_32	tile_columns
+     c36:	2e0e           	movel %fp,%d7
+     c38:	4487           	negl %d7
+     c3a:	2f47 0048      	movel %d7,%sp@(72)
+     c3e:	200d           	movel %a5,%d0
+     c40:	4480           	negl %d0
+     c42:	2f40 0060      	movel %d0,%sp@(96)
+     c46:	2f45 003c      	movel %d5,%sp@(60)
+     c4a:	2e2f 0044      	movel %sp@(68),%d7
+     c4e:	3814           	movew %a4@,%d4
+     c50:	3244           	moveaw %d4,%a1
+     c52:	3053           	moveaw %a3@,%a0
+     c54:	b1c9           	cmpal %a1,%a0
+     c56:	6f00 02ae      	blew f06 <draw_seg+0x98e>
+     c5a:	2002           	movel %d2,%d0
+     c5c:	d080           	addl %d0,%d0
+     c5e:	9180           	subxl %d0,%d0
+     c60:	720f           	moveq #15,%d1
+     c62:	c081           	andl %d1,%d0
+     c64:	d082           	addl %d2,%d0
+     c66:	e880           	asrl #4,%d0
+     c68:	0c80 0000 ffff 	cmpil #65535,%d0
+     c6e:	6f00 0722      	blew 1392 <draw_seg+0xe1a>
+     c72:	7000           	moveq #0,%d0
+     c74:	4640           	notw %d0
+     c76:	260d           	movel %a5,%d3
+     c78:	6b00 0500      	bmiw 117a <draw_seg+0xc02>
+     c7c:	0283 0000 ffff 	andil #65535,%d3
+     c82:	c6c0           	muluw %d0,%d3
+     c84:	7a0f           	moveq #15,%d5
+     c86:	eaab           	lsrl %d5,%d3
+     c88:	7238           	moveq #56,%d1
+     c8a:	bafc 0000      	cmpaw #0,%a5
+     c8e:	6d00 0504      	bltw 1194 <draw_seg+0xc1c>
+     c92:	9283           	subl %d3,%d1
+     c94:	b289           	cmpl %a1,%d1
+     c96:	6d00 0504      	bltw 119c <draw_seg+0xc24>
+     c9a:	2608           	movel %a0,%d3
+     c9c:	b288           	cmpl %a0,%d1
+     c9e:	6c02           	bges ca2 <draw_seg+0x72a>
+     ca0:	2601           	movel %d1,%d3
+     ca2:	220e           	movel %fp,%d1
+     ca4:	6b00 04fe      	bmiw 11a4 <draw_seg+0xc2c>
+     ca8:	0281 0000 ffff 	andil #65535,%d1
+     cae:	c2c0           	muluw %d0,%d1
+     cb0:	7c0f           	moveq #15,%d6
+     cb2:	eca9           	lsrl %d6,%d1
+     cb4:	7a38           	moveq #56,%d5
+     cb6:	bcfc 0000      	cmpaw #0,%fp
+     cba:	6d00 0502      	bltw 11be <draw_seg+0xc46>
+     cbe:	9a81           	subl %d1,%d5
+     cc0:	b685           	cmpl %d5,%d3
+     cc2:	6f00 0502      	blew 11c6 <draw_seg+0xc4e>
+     cc6:	2203           	movel %d3,%d1
+     cc8:	b689           	cmpl %a1,%d3
+     cca:	6f00 00c8      	blew d94 <draw_seg+0x81c>
+     cce:	2c03           	movel %d3,%d6
+     cd0:	9c89           	subl %a1,%d6
+     cd2:	2a06           	movel %d6,%d5
+     cd4:	da86           	addl %d6,%d5
+     cd6:	dbb9 0000 0000 	addl %d5,0 <edge_tracer_init>
+			cd8: R_68K_32	render_stats+0xc
+     cdc:	7a07           	moveq #7,%d5
+     cde:	c885           	andl %d5,%d4
+     ce0:	2a09           	movel %a1,%d5
+     ce2:	da89           	addl %a1,%d5
+     ce4:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			ce6: R_68K_32	tile_rows
+     cea:	3a31 5800      	movew %a1@(0,%d5:l),%d5
+     cee:	0285 0000 ffff 	andil #65535,%d5
+     cf4:	2f45 002c      	movel %d5,%sp@(44)
+     cf8:	7a00           	moveq #0,%d5
+     cfa:	3a12           	movew %a2@,%d5
+     cfc:	2245           	moveal %d5,%a1
+     cfe:	2a2f 002c      	movel %sp@(44),%d5
+     d02:	da89           	addl %a1,%d5
+     d04:	2245           	moveal %d5,%a1
+     d06:	d3fc 0000 0000 	addal #0,%a1
+			d08: R_68K_32	tiles
+     d0c:	7a03           	moveq #3,%d5
+     d0e:	ba86           	cmpl %d6,%d5
+     d10:	6d12           	blts d24 <draw_seg+0x7ac>
+     d12:	2a06           	movel %d6,%d5
+     d14:	da84           	addl %d4,%d5
+     d16:	2f45 002c      	movel %d5,%sp@(44)
+     d1a:	7a08           	moveq #8,%d5
+     d1c:	baaf 002c      	cmpl %sp@(44),%d5
+     d20:	6c00 05fc      	bgew 131e <draw_seg+0xda6>
+     d24:	2a3c 0000 3333 	movel #13107,%d5
+     d2a:	4a44           	tstw %d4
+     d2c:	6700 001e      	beqw d4c <draw_seg+0x7d4>
+     d30:	3285           	movew %d5,%a1@
+     d32:	5346           	subqw #1,%d6
+     d34:	6700 0058      	beqw d8e <draw_seg+0x816>
+     d38:	5244           	addqw #1,%d4
+     d3a:	0c44 0008      	cmpiw #8,%d4
+     d3e:	6700 0008      	beqw d48 <draw_seg+0x7d0>
+     d42:	5889           	addql #4,%a1
+     d44:	6000 ffea      	braw d30 <draw_seg+0x7b8>
+     d48:	d2fc 0264      	addaw #612,%a1
+     d4c:	0c46 0008      	cmpiw #8,%d6
+     d50:	6500 002e      	bcsw d80 <draw_seg+0x808>
+     d54:	3285           	movew %d5,%a1@
+     d56:	3345 0004      	movew %d5,%a1@(4)
+     d5a:	3345 0008      	movew %d5,%a1@(8)
+     d5e:	3345 000c      	movew %d5,%a1@(12)
+     d62:	3345 0010      	movew %d5,%a1@(16)
+     d66:	3345 0014      	movew %d5,%a1@(20)
+     d6a:	3345 0018      	movew %d5,%a1@(24)
+     d6e:	3345 001c      	movew %d5,%a1@(28)
+     d72:	5146           	subqw #8,%d6
+     d74:	6700 0018      	beqw d8e <draw_seg+0x816>
+     d78:	d2fc 0280      	addaw #640,%a1
+     d7c:	6000 ffce      	braw d4c <draw_seg+0x7d4>
+     d80:	3285           	movew %d5,%a1@
+     d82:	5346           	subqw #1,%d6
+     d84:	6700 0008      	beqw d8e <draw_seg+0x816>
+     d88:	5889           	addql #4,%a1
+     d8a:	6000 fff4      	braw d80 <draw_seg+0x808>
+     d8e:	b288           	cmpl %a0,%d1
+     d90:	6c00 00ac      	bgew e3e <draw_seg+0x8c6>
+     d94:	91c1           	subal %d1,%a0
+     d96:	2808           	movel %a0,%d4
+     d98:	d888           	addl %a0,%d4
+     d9a:	d9b9 0000 0000 	addl %d4,0 <edge_tracer_init>
+			d9c: R_68K_32	render_stats+0xc
+     da0:	7a07           	moveq #7,%d5
+     da2:	ca81           	andl %d1,%d5
+     da4:	2241           	moveal %d1,%a1
+     da6:	d3c1           	addal %d1,%a1
+     da8:	2c3c 0000 0000 	movel #0,%d6
+			daa: R_68K_32	tile_rows
+     dae:	7800           	moveq #0,%d4
+     db0:	3831 6800      	movew %a1@(0,%d6:l),%d4
+     db4:	7c00           	moveq #0,%d6
+     db6:	3c12           	movew %a2@,%d6
+     db8:	d886           	addl %d6,%d4
+     dba:	2244           	moveal %d4,%a1
+     dbc:	d3fc 0000 0000 	addal #0,%a1
+			dbe: R_68K_32	tiles
+     dc2:	7803           	moveq #3,%d4
+     dc4:	b888           	cmpl %a0,%d4
+     dc6:	6d0c           	blts dd4 <draw_seg+0x85c>
+     dc8:	2808           	movel %a0,%d4
+     dca:	d885           	addl %d5,%d4
+     dcc:	7c08           	moveq #8,%d6
+     dce:	bc84           	cmpl %d4,%d6
+     dd0:	6c00 040c      	bgew 11de <draw_seg+0xc66>
+     dd4:	2808           	movel %a0,%d4
+     dd6:	2c2f 0034      	movel %sp@(52),%d6
+     dda:	4a45           	tstw %d5
+     ddc:	6700 001e      	beqw dfc <draw_seg+0x884>
+     de0:	3286           	movew %d6,%a1@
+     de2:	5344           	subqw #1,%d4
+     de4:	6700 0058      	beqw e3e <draw_seg+0x8c6>
+     de8:	5245           	addqw #1,%d5
+     dea:	0c45 0008      	cmpiw #8,%d5
+     dee:	6700 0008      	beqw df8 <draw_seg+0x880>
+     df2:	5889           	addql #4,%a1
+     df4:	6000 ffea      	braw de0 <draw_seg+0x868>
+     df8:	d2fc 0264      	addaw #612,%a1
+     dfc:	0c44 0008      	cmpiw #8,%d4
+     e00:	6500 002e      	bcsw e30 <draw_seg+0x8b8>
+     e04:	3286           	movew %d6,%a1@
+     e06:	3346 0004      	movew %d6,%a1@(4)
+     e0a:	3346 0008      	movew %d6,%a1@(8)
+     e0e:	3346 000c      	movew %d6,%a1@(12)
+     e12:	3346 0010      	movew %d6,%a1@(16)
+     e16:	3346 0014      	movew %d6,%a1@(20)
+     e1a:	3346 0018      	movew %d6,%a1@(24)
+     e1e:	3346 001c      	movew %d6,%a1@(28)
+     e22:	5144           	subqw #8,%d4
+     e24:	6700 0018      	beqw e3e <draw_seg+0x8c6>
+     e28:	d2fc 0280      	addaw #640,%a1
+     e2c:	6000 ffce      	braw dfc <draw_seg+0x884>
+     e30:	3286           	movew %d6,%a1@
+     e32:	5344           	subqw #1,%d4
+     e34:	6700 0008      	beqw e3e <draw_seg+0x8c6>
+     e38:	5889           	addql #4,%a1
+     e3a:	6000 fff4      	braw e30 <draw_seg+0x8b8>
+     e3e:	4aaf 004c      	tstl %sp@(76)
+     e42:	6700 03c2      	beqw 1206 <draw_seg+0xc8e>
+     e46:	b283           	cmpl %d3,%d1
+     e48:	6f00 00ac      	blew ef6 <draw_seg+0x97e>
+     e4c:	9283           	subl %d3,%d1
+     e4e:	2001           	movel %d1,%d0
+     e50:	d081           	addl %d1,%d0
+     e52:	d1b9 0000 0000 	addl %d0,0 <edge_tracer_init>
+			e54: R_68K_32	render_stats+0xc
+     e58:	7007           	moveq #7,%d0
+     e5a:	c083           	andl %d3,%d0
+     e5c:	d683           	addl %d3,%d3
+     e5e:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			e60: R_68K_32	tile_rows
+     e64:	3630 3800      	movew %a0@(0,%d3:l),%d3
+     e68:	0283 0000 ffff 	andil #65535,%d3
+     e6e:	7800           	moveq #0,%d4
+     e70:	3812           	movew %a2@,%d4
+     e72:	d684           	addl %d4,%d3
+     e74:	2043           	moveal %d3,%a0
+     e76:	d1fc 0000 0000 	addal #0,%a0
+			e78: R_68K_32	tiles
+     e7c:	7603           	moveq #3,%d3
+     e7e:	b681           	cmpl %d1,%d3
+     e80:	6d0c           	blts e8e <draw_seg+0x916>
+     e82:	2241           	moveal %d1,%a1
+     e84:	d3c0           	addal %d0,%a1
+     e86:	7808           	moveq #8,%d4
+     e88:	b889           	cmpl %a1,%d4
+     e8a:	6c00 04bc      	bgew 1348 <draw_seg+0xdd0>
+     e8e:	2c2f 0038      	movel %sp@(56),%d6
+     e92:	4a40           	tstw %d0
+     e94:	6700 001e      	beqw eb4 <draw_seg+0x93c>
+     e98:	3086           	movew %d6,%a0@
+     e9a:	5341           	subqw #1,%d1
+     e9c:	6700 0058      	beqw ef6 <draw_seg+0x97e>
+     ea0:	5240           	addqw #1,%d0
+     ea2:	0c40 0008      	cmpiw #8,%d0
+     ea6:	6700 0008      	beqw eb0 <draw_seg+0x938>
+     eaa:	5888           	addql #4,%a0
+     eac:	6000 ffea      	braw e98 <draw_seg+0x920>
+     eb0:	d0fc 0264      	addaw #612,%a0
+     eb4:	0c41 0008      	cmpiw #8,%d1
+     eb8:	6500 002e      	bcsw ee8 <draw_seg+0x970>
+     ebc:	3086           	movew %d6,%a0@
+     ebe:	3146 0004      	movew %d6,%a0@(4)
+     ec2:	3146 0008      	movew %d6,%a0@(8)
+     ec6:	3146 000c      	movew %d6,%a0@(12)
+     eca:	3146 0010      	movew %d6,%a0@(16)
+     ece:	3146 0014      	movew %d6,%a0@(20)
+     ed2:	3146 0018      	movew %d6,%a0@(24)
+     ed6:	3146 001c      	movew %d6,%a0@(28)
+     eda:	5141           	subqw #8,%d1
+     edc:	6700 0018      	beqw ef6 <draw_seg+0x97e>
+     ee0:	d0fc 0280      	addaw #640,%a0
+     ee4:	6000 ffce      	braw eb4 <draw_seg+0x93c>
+     ee8:	3086           	movew %d6,%a0@
+     eea:	5341           	subqw #1,%d1
+     eec:	6700 0008      	beqw ef6 <draw_seg+0x97e>
+     ef0:	5888           	addql #4,%a0
+     ef2:	6000 fff4      	braw ee8 <draw_seg+0x970>
+     ef6:	4253           	clrw %a3@
+     ef8:	4254           	clrw %a4@
+     efa:	53b9 0000 0000 	subql #1,0 <edge_tracer_init>
+			efc: R_68K_32	.bss+0x231c
+     f00:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			f02: R_68K_32	render_stats+0x8
+     f06:	5487           	addql #2,%d7
+     f08:	d4af 0040      	addl %sp@(64),%d2
+     f0c:	588c           	addql #4,%a4
+     f0e:	588b           	addql #4,%a3
+     f10:	588a           	addql #4,%a2
+     f12:	beaf 003c      	cmpl %sp@(60),%d7
+     f16:	6d00 fd36      	bltw c4e <draw_seg+0x6d6>
+     f1a:	4cdf 7cfc      	moveml %sp@+,%d2-%d7/%a2-%fp
+     f1e:	4fef 0078      	lea %sp@(120),%sp
+     f22:	4e75           	rts
+     f24:	4481           	negl %d1
+     f26:	7a01           	moveq #1,%d5
+     f28:	ba82           	cmpl %d2,%d5
+     f2a:	6700 f90a      	beqw 836 <draw_seg+0x2be>
+     f2e:	0c82 0001 0000 	cmpil #65536,%d2
+     f34:	6700 022c      	beqw 1162 <draw_seg+0xbea>
+     f38:	0c82 0000 ffff 	cmpil #65535,%d2
+     f3e:	6f6a           	bles faa <draw_seg+0xa32>
+     f40:	2f02           	movel %d2,%sp@-
+     f42:	2f01           	movel %d1,%sp@-
+     f44:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			f46: R_68K_32	__udivsi3
+     f4a:	508f           	addql #8,%sp
+     f4c:	4480           	negl %d0
+     f4e:	6000 f8e6      	braw 836 <draw_seg+0x2be>
+     f52:	4481           	negl %d1
+     f54:	7a01           	moveq #1,%d5
+     f56:	ba84           	cmpl %d4,%d5
+     f58:	6700 f92e      	beqw 888 <draw_seg+0x310>
+     f5c:	0c84 0001 0000 	cmpil #65536,%d4
+     f62:	6700 020a      	beqw 116e <draw_seg+0xbf6>
+     f66:	0c84 0000 ffff 	cmpil #65535,%d4
+     f6c:	6300 00e8      	blsw 1056 <draw_seg+0xade>
+     f70:	2f04           	movel %d4,%sp@-
+     f72:	2f01           	movel %d1,%sp@-
+     f74:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			f76: R_68K_32	__udivsi3
+     f7a:	508f           	addql #8,%sp
+     f7c:	4480           	negl %d0
+     f7e:	6000 f908      	braw 888 <draw_seg+0x310>
+     f82:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			f84: R_68K_32	depth_inverse
+     f88:	d482           	addl %d2,%d2
+     f8a:	7200           	moveq #0,%d1
+     f8c:	3230 2800      	movew %a0@(0,%d2:l),%d1
+     f90:	0c84 0000 4000 	cmpil #16384,%d4
+     f96:	6e00 05be      	bgtw 1556 <draw_seg+0xfde>
+     f9a:	2401           	movel %d1,%d2
+     f9c:	e98a           	lsll #4,%d2
+     f9e:	d884           	addl %d4,%d4
+     fa0:	7000           	moveq #0,%d0
+     fa2:	3030 4800      	movew %a0@(0,%d4:l),%d0
+     fa6:	6000 fa2a      	braw 9d2 <draw_seg+0x45a>
+     faa:	2002           	movel %d2,%d0
+     fac:	d082           	addl %d2,%d0
+     fae:	d080           	addl %d0,%d0
+     fb0:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			fb2: R_68K_32	divisor_inverse
+     fb6:	2471 0800      	moveal %a1@(0,%d0:l),%a2
+     fba:	2001           	movel %d1,%d0
+     fbc:	0280 0000 ffff 	andil #65535,%d0
+     fc2:	2a00           	movel %d0,%d5
+     fc4:	3e0a           	movew %a2,%d7
+     fc6:	cac7           	muluw %d7,%d5
+     fc8:	2245           	moveal %d5,%a1
+     fca:	2a0a           	movel %a2,%d5
+     fcc:	4245           	clrw %d5
+     fce:	4845           	swap %d5
+     fd0:	2645           	moveal %d5,%a3
+     fd2:	2e00           	movel %d0,%d7
+     fd4:	cec5           	muluw %d5,%d7
+     fd6:	2a47           	moveal %d7,%a5
+     fd8:	2001           	movel %d1,%d0
+     fda:	4240           	clrw %d0
+     fdc:	4840           	swap %d0
+     fde:	2e00           	movel %d0,%d7
+     fe0:	3a0a           	movew %a2,%d5
+     fe2:	cec5           	muluw %d5,%d7
+     fe4:	3a0b           	movew %a3,%d5
+     fe6:	c0c5           	muluw %d5,%d0
+     fe8:	2840           	moveal %d0,%a4
+     fea:	2009           	movel %a1,%d0
+     fec:	4240           	clrw %d0
+     fee:	4840           	swap %d0
+     ff0:	2240           	moveal %d0,%a1
+     ff2:	2a0d           	movel %a5,%d5
+     ff4:	0285 0000 ffff 	andil #65535,%d5
+     ffa:	d3c5           	addal %d5,%a1
+     ffc:	2007           	movel %d7,%d0
+     ffe:	0280 0000 ffff 	andil #65535,%d0
+    1004:	45f1 0800      	lea %a1@(0,%d0:l),%a2
+    1008:	2a0a           	movel %a2,%d5
+    100a:	4245           	clrw %d5
+    100c:	4845           	swap %d5
+    100e:	2445           	moveal %d5,%a2
+    1010:	200d           	movel %a5,%d0
+    1012:	4240           	clrw %d0
+    1014:	4840           	swap %d0
+    1016:	4247           	clrw %d7
+    1018:	4847           	swap %d7
+    101a:	d087           	addl %d7,%d0
+    101c:	2a0c           	movel %a4,%d5
+    101e:	da80           	addl %d0,%d5
+    1020:	200a           	movel %a2,%d0
+    1022:	d085           	addl %d5,%d0
+    1024:	2e00           	movel %d0,%d7
+    1026:	0287 0000 ffff 	andil #65535,%d7
+    102c:	cec2           	muluw %d2,%d7
+    102e:	2a00           	movel %d0,%d5
+    1030:	4245           	clrw %d5
+    1032:	4845           	swap %d5
+    1034:	cac2           	muluw %d2,%d5
+    1036:	9287           	subl %d7,%d1
+    1038:	4845           	swap %d5
+    103a:	4245           	clrw %d5
+    103c:	9285           	subl %d5,%d1
+    103e:	b282           	cmpl %d2,%d1
+    1040:	54c1           	scc %d1
+    1042:	4881           	extw %d1
+    1044:	3241           	moveaw %d1,%a1
+    1046:	9089           	subl %a1,%d0
+    1048:	b0fc 0000      	cmpaw #0,%a0
+    104c:	6c00 f7e8      	bgew 836 <draw_seg+0x2be>
+    1050:	4480           	negl %d0
+    1052:	6000 f7e2      	braw 836 <draw_seg+0x2be>
+    1056:	2004           	movel %d4,%d0
+    1058:	d084           	addl %d4,%d0
+    105a:	d080           	addl %d0,%d0
+    105c:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			105e: R_68K_32	divisor_inverse
+    1062:	2471 0800      	moveal %a1@(0,%d0:l),%a2
+    1066:	2001           	movel %d1,%d0
+    1068:	0280 0000 ffff 	andil #65535,%d0
+    106e:	2a00           	movel %d0,%d5
+    1070:	3e0a           	movew %a2,%d7
+    1072:	cac7           	muluw %d7,%d5
+    1074:	2245           	moveal %d5,%a1
+    1076:	2a0a           	movel %a2,%d5
+    1078:	4245           	clrw %d5
+    107a:	4845           	swap %d5
+    107c:	2645           	moveal %d5,%a3
+    107e:	c0c5           	muluw %d5,%d0
+    1080:	2e01           	movel %d1,%d7
+    1082:	4247           	clrw %d7
+    1084:	4847           	swap %d7
+    1086:	2847           	moveal %d7,%a4
+    1088:	2a07           	movel %d7,%d5
+    108a:	3e0a           	movew %a2,%d7
+    108c:	cac7           	muluw %d7,%d5
+    108e:	2f45 0040      	movel %d5,%sp@(64)
+    1092:	2a0c           	movel %a4,%d5
+    1094:	3e0b           	movew %a3,%d7
+    1096:	cac7           	muluw %d7,%d5
+    1098:	2845           	moveal %d5,%a4
+    109a:	2a09           	movel %a1,%d5
+    109c:	4245           	clrw %d5
+    109e:	4845           	swap %d5
+    10a0:	2245           	moveal %d5,%a1
+    10a2:	2e00           	movel %d0,%d7
+    10a4:	0287 0000 ffff 	andil #65535,%d7
+    10aa:	d3c7           	addal %d7,%a1
+    10ac:	2a2f 0040      	movel %sp@(64),%d5
+    10b0:	0285 0000 ffff 	andil #65535,%d5
+    10b6:	45f1 5800      	lea %a1@(0,%d5:l),%a2
+    10ba:	2e0a           	movel %a2,%d7
+    10bc:	4247           	clrw %d7
+    10be:	4847           	swap %d7
+    10c0:	2447           	moveal %d7,%a2
+    10c2:	4240           	clrw %d0
+    10c4:	4840           	swap %d0
+    10c6:	2e2f 0040      	movel %sp@(64),%d7
+    10ca:	4247           	clrw %d7
+    10cc:	4847           	swap %d7
+    10ce:	d087           	addl %d7,%d0
+    10d0:	2a0c           	movel %a4,%d5
+    10d2:	da80           	addl %d0,%d5
+    10d4:	200a           	movel %a2,%d0
+    10d6:	d085           	addl %d5,%d0
+    10d8:	2e00           	movel %d0,%d7
+    10da:	0287 0000 ffff 	andil #65535,%d7
+    10e0:	cec4           	muluw %d4,%d7
+    10e2:	2a00           	movel %d0,%d5
+    10e4:	4245           	clrw %d5
+    10e6:	4845           	swap %d5
+    10e8:	cac4           	muluw %d4,%d5
+    10ea:	9287           	subl %d7,%d1
+    10ec:	4845           	swap %d5
+    10ee:	4245           	clrw %d5
+    10f0:	9285           	subl %d5,%d1
+    10f2:	b284           	cmpl %d4,%d1
+    10f4:	54c1           	scc %d1
+    10f6:	4881           	extw %d1
+    10f8:	3241           	moveaw %d1,%a1
+    10fa:	9089           	subl %a1,%d0
+    10fc:	b0fc 0000      	cmpaw #0,%a0
+    1100:	6c00 f786      	bgew 888 <draw_seg+0x310>
+    1104:	4480           	negl %d0
+    1106:	6000 f780      	braw 888 <draw_seg+0x310>
+    110a:	0c84 0000 4000 	cmpil #16384,%d4
+    1110:	6f00 0dac      	blew 1ebe <draw_seg+0x1946>
+    1114:	0c84 0001 0000 	cmpil #65536,%d4
+    111a:	6700 03e6      	beqw 1502 <draw_seg+0xf8a>
+    111e:	0c84 0000 ffff 	cmpil #65535,%d4
+    1124:	6300 0e8e      	blsw 1fb4 <draw_seg+0x1a3c>
+    1128:	2447           	moveal %d7,%a2
+    112a:	95cd           	subal %a5,%a2
+    112c:	2f04           	movel %d4,%sp@-
+    112e:	2f3c 0010 0000 	movel #1048576,%sp@-
+    1134:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			1136: R_68K_32	__udivsi3
+    113a:	508f           	addql #8,%sp
+    113c:	327c fff0      	moveaw #-16,%a1
+    1140:	d3c0           	addal %d0,%a1
+    1142:	243c 0000 0100 	movel #256,%d2
+    1148:	2209           	movel %a1,%d1
+    114a:	4481           	negl %d1
+    114c:	2001           	movel %d1,%d0
+    114e:	780c           	moveq #12,%d4
+    1150:	e9a8           	lsll %d4,%d0
+    1152:	7e01           	moveq #1,%d7
+    1154:	be8a           	cmpl %a2,%d7
+    1156:	6600 f8a0      	bnew 9f8 <draw_seg+0x480>
+    115a:	2800           	movel %d0,%d4
+    115c:	4484           	negl %d4
+    115e:	6000 f964      	braw ac4 <draw_seg+0x54c>
+    1162:	2001           	movel %d1,%d0
+    1164:	4240           	clrw %d0
+    1166:	4840           	swap %d0
+    1168:	4480           	negl %d0
+    116a:	6000 f6ca      	braw 836 <draw_seg+0x2be>
+    116e:	2001           	movel %d1,%d0
+    1170:	4240           	clrw %d0
+    1172:	4840           	swap %d0
+    1174:	4480           	negl %d0
+    1176:	6000 f710      	braw 888 <draw_seg+0x310>
+    117a:	262f 0060      	movel %sp@(96),%d3
+    117e:	0283 0000 ffff 	andil #65535,%d3
+    1184:	c6c0           	muluw %d0,%d3
+    1186:	7a0f           	moveq #15,%d5
+    1188:	eaab           	lsrl %d5,%d3
+    118a:	7238           	moveq #56,%d1
+    118c:	bafc 0000      	cmpaw #0,%a5
+    1190:	6c00 fb00      	bgew c92 <draw_seg+0x71a>
+    1194:	d283           	addl %d3,%d1
+    1196:	b289           	cmpl %a1,%d1
+    1198:	6c00 fb00      	bgew c9a <draw_seg+0x722>
+    119c:	2609           	movel %a1,%d3
+    119e:	220e           	movel %fp,%d1
+    11a0:	6a00 fb06      	bplw ca8 <draw_seg+0x730>
+    11a4:	222f 0048      	movel %sp@(72),%d1
+    11a8:	0281 0000 ffff 	andil #65535,%d1
+    11ae:	c2c0           	muluw %d0,%d1
+    11b0:	7c0f           	moveq #15,%d6
+    11b2:	eca9           	lsrl %d6,%d1
+    11b4:	7a38           	moveq #56,%d5
+    11b6:	bcfc 0000      	cmpaw #0,%fp
+    11ba:	6c00 fb02      	bgew cbe <draw_seg+0x746>
+    11be:	da81           	addl %d1,%d5
+    11c0:	b685           	cmpl %d5,%d3
+    11c2:	6e00 fb02      	bgtw cc6 <draw_seg+0x74e>
+    11c6:	2208           	movel %a0,%d1
+    11c8:	ba88           	cmpl %a0,%d5
+    11ca:	6c02           	bges 11ce <draw_seg+0xc56>
+    11cc:	2205           	movel %d5,%d1
+    11ce:	b689           	cmpl %a1,%d3
+    11d0:	6e00 fafc      	bgtw cce <draw_seg+0x756>
+    11d4:	b288           	cmpl %a0,%d1
+    11d6:	6d00 fbbc      	bltw d94 <draw_seg+0x81c>
+    11da:	6000 fc62      	braw e3e <draw_seg+0x8c6>
+    11de:	2808           	movel %a0,%d4
+    11e0:	2a2f 0034      	movel %sp@(52),%d5
+    11e4:	3285           	movew %d5,%a1@
+    11e6:	0c44 0001      	cmpiw #1,%d4
+    11ea:	6700 0012      	beqw 11fe <draw_seg+0xc86>
+    11ee:	3345 0004      	movew %d5,%a1@(4)
+    11f2:	0c44 0002      	cmpiw #2,%d4
+    11f6:	6700 0006      	beqw 11fe <draw_seg+0xc86>
+    11fa:	3345 0008      	movew %d5,%a1@(8)
+    11fe:	4aaf 004c      	tstl %sp@(76)
+    1202:	6600 fc42      	bnew e46 <draw_seg+0x8ce>
+    1206:	4aaf 0058      	tstl %sp@(88)
+    120a:	6700 02b4      	beqw 14c0 <draw_seg+0xf48>
+    120e:	282f 0054      	movel %sp@(84),%d4
+    1212:	6b00 0190      	bmiw 13a4 <draw_seg+0xe2c>
+    1216:	0284 0000 ffff 	andil #65535,%d4
+    121c:	c8c0           	muluw %d0,%d4
+    121e:	7a0f           	moveq #15,%d5
+    1220:	eaac           	lsrl %d5,%d4
+    1222:	307c 0038      	moveaw #56,%a0
+    1226:	4aaf 0054      	tstl %sp@(84)
+    122a:	6d00 02e4      	bltw 1510 <draw_seg+0xf98>
+    122e:	91c4           	subal %d4,%a0
+    1230:	b1c3           	cmpal %d3,%a0
+    1232:	6d00 028c      	bltw 14c0 <draw_seg+0xf48>
+    1236:	b288           	cmpl %a0,%d1
+    1238:	6c02           	bges 123c <draw_seg+0xcc4>
+    123a:	2041           	moveal %d1,%a0
+    123c:	4aaf 005c      	tstl %sp@(92)
+    1240:	6600 0288      	bnew 14ca <draw_seg+0xf52>
+    1244:	b1c3           	cmpal %d3,%a0
+    1246:	6f00 0ea0      	blew 20e8 <draw_seg+0x1b70>
+    124a:	2001           	movel %d1,%d0
+    124c:	2808           	movel %a0,%d4
+    124e:	9883           	subl %d3,%d4
+    1250:	2a04           	movel %d4,%d5
+    1252:	da84           	addl %d4,%d5
+    1254:	dbb9 0000 0000 	addl %d5,0 <edge_tracer_init>
+			1256: R_68K_32	render_stats+0xc
+    125a:	7a07           	moveq #7,%d5
+    125c:	ca83           	andl %d3,%d5
+    125e:	d683           	addl %d3,%d3
+    1260:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			1262: R_68K_32	tile_rows
+    1266:	3631 3800      	movew %a1@(0,%d3:l),%d3
+    126a:	0283 0000 ffff 	andil #65535,%d3
+    1270:	7c00           	moveq #0,%d6
+    1272:	3c12           	movew %a2@,%d6
+    1274:	d686           	addl %d6,%d3
+    1276:	2243           	moveal %d3,%a1
+    1278:	d3fc 0000 0000 	addal #0,%a1
+			127a: R_68K_32	tiles
+    127e:	7603           	moveq #3,%d3
+    1280:	b684           	cmpl %d4,%d3
+    1282:	6d0c           	blts 1290 <draw_seg+0xd18>
+    1284:	2604           	movel %d4,%d3
+    1286:	d685           	addl %d5,%d3
+    1288:	7c08           	moveq #8,%d6
+    128a:	bc83           	cmpl %d3,%d6
+    128c:	6c00 011c      	bgew 13aa <draw_seg+0xe32>
+    1290:	2c2f 0038      	movel %sp@(56),%d6
+    1294:	4a45           	tstw %d5
+    1296:	6700 001e      	beqw 12b6 <draw_seg+0xd3e>
+    129a:	3286           	movew %d6,%a1@
+    129c:	5344           	subqw #1,%d4
+    129e:	6700 0058      	beqw 12f8 <draw_seg+0xd80>
+    12a2:	5245           	addqw #1,%d5
+    12a4:	0c45 0008      	cmpiw #8,%d5
+    12a8:	6700 0008      	beqw 12b2 <draw_seg+0xd3a>
+    12ac:	5889           	addql #4,%a1
+    12ae:	6000 ffea      	braw 129a <draw_seg+0xd22>
+    12b2:	d2fc 0264      	addaw #612,%a1
+    12b6:	0c44 0008      	cmpiw #8,%d4
+    12ba:	6500 002e      	bcsw 12ea <draw_seg+0xd72>
+    12be:	3286           	movew %d6,%a1@
+    12c0:	3346 0004      	movew %d6,%a1@(4)
+    12c4:	3346 0008      	movew %d6,%a1@(8)
+    12c8:	3346 000c      	movew %d6,%a1@(12)
+    12cc:	3346 0010      	movew %d6,%a1@(16)
+    12d0:	3346 0014      	movew %d6,%a1@(20)
+    12d4:	3346 0018      	movew %d6,%a1@(24)
+    12d8:	3346 001c      	movew %d6,%a1@(28)
+    12dc:	5144           	subqw #8,%d4
+    12de:	6700 0018      	beqw 12f8 <draw_seg+0xd80>
+    12e2:	d2fc 0280      	addaw #640,%a1
+    12e6:	6000 ffce      	braw 12b6 <draw_seg+0xd3e>
+    12ea:	3286           	movew %d6,%a1@
+    12ec:	5344           	subqw #1,%d4
+    12ee:	6700 0008      	beqw 12f8 <draw_seg+0xd80>
+    12f2:	5889           	addql #4,%a1
+    12f4:	6000 fff4      	braw 12ea <draw_seg+0xd72>
+    12f8:	4aaf 005c      	tstl %sp@(92)
+    12fc:	6600 00e8      	bnew 13e6 <draw_seg+0xe6e>
+    1300:	2608           	movel %a0,%d3
+    1302:	2200           	movel %d0,%d1
+    1304:	3883           	movew %d3,%a4@
+    1306:	3681           	movew %d1,%a3@
+    1308:	b283           	cmpl %d3,%d1
+    130a:	6e00 fbf4      	bgtw f00 <draw_seg+0x988>
+    130e:	53b9 0000 0000 	subql #1,0 <edge_tracer_init>
+			1310: R_68K_32	.bss+0x231c
+    1314:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			1316: R_68K_32	render_stats+0x8
+    131a:	6000 fbea      	braw f06 <draw_seg+0x98e>
+    131e:	283c 0000 3333 	movel #13107,%d4
+    1324:	3284           	movew %d4,%a1@
+    1326:	0c46 0001      	cmpiw #1,%d6
+    132a:	6700 0012      	beqw 133e <draw_seg+0xdc6>
+    132e:	3344 0004      	movew %d4,%a1@(4)
+    1332:	0c46 0002      	cmpiw #2,%d6
+    1336:	6700 0006      	beqw 133e <draw_seg+0xdc6>
+    133a:	3344 0008      	movew %d4,%a1@(8)
+    133e:	b288           	cmpl %a0,%d1
+    1340:	6d00 fa52      	bltw d94 <draw_seg+0x81c>
+    1344:	6000 faf8      	braw e3e <draw_seg+0x8c6>
+    1348:	2a2f 0038      	movel %sp@(56),%d5
+    134c:	3085           	movew %d5,%a0@
+    134e:	0c41 0001      	cmpiw #1,%d1
+    1352:	6700 0012      	beqw 1366 <draw_seg+0xdee>
+    1356:	3145 0004      	movew %d5,%a0@(4)
+    135a:	0c41 0002      	cmpiw #2,%d1
+    135e:	6700 0006      	beqw 1366 <draw_seg+0xdee>
+    1362:	3145 0008      	movew %d5,%a0@(8)
+    1366:	4253           	clrw %a3@
+    1368:	4254           	clrw %a4@
+    136a:	53b9 0000 0000 	subql #1,0 <edge_tracer_init>
+			136c: R_68K_32	.bss+0x231c
+    1370:	6000 fb8e      	braw f00 <draw_seg+0x988>
+    1374:	2447           	moveal %d7,%a2
+    1376:	95cd           	subal %a5,%a2
+    1378:	327c 0010      	moveaw #16,%a1
+    137c:	93c0           	subal %d0,%a1
+    137e:	2209           	movel %a1,%d1
+    1380:	2009           	movel %a1,%d0
+    1382:	780c           	moveq #12,%d4
+    1384:	e9a8           	lsll %d4,%d0
+    1386:	7e01           	moveq #1,%d7
+    1388:	be8a           	cmpl %a2,%d7
+    138a:	6600 f66c      	bnew 9f8 <draw_seg+0x480>
+    138e:	6000 f732      	braw ac2 <draw_seg+0x54a>
+    1392:	4a80           	tstl %d0
+    1394:	6e00 f8e0      	bgtw c76 <draw_seg+0x6fe>
+    1398:	7001           	moveq #1,%d0
+    139a:	260d           	movel %a5,%d3
+    139c:	6a00 f8de      	bplw c7c <draw_seg+0x704>
+    13a0:	6000 fdd8      	braw 117a <draw_seg+0xc02>
+    13a4:	4484           	negl %d4
+    13a6:	6000 fe6e      	braw 1216 <draw_seg+0xc9e>
+    13aa:	262f 0038      	movel %sp@(56),%d3
+    13ae:	3283           	movew %d3,%a1@
+    13b0:	0c44 0001      	cmpiw #1,%d4
+    13b4:	6700 0012      	beqw 13c8 <draw_seg+0xe50>
+    13b8:	3343 0004      	movew %d3,%a1@(4)
+    13bc:	0c44 0002      	cmpiw #2,%d4
+    13c0:	6700 0006      	beqw 13c8 <draw_seg+0xe50>
+    13c4:	3343 0008      	movew %d3,%a1@(8)
+    13c8:	4aaf 005c      	tstl %sp@(92)
+    13cc:	6700 ff32      	beqw 1300 <draw_seg+0xd88>
+    13d0:	6014           	bras 13e6 <draw_seg+0xe6e>
+    13d2:	2009           	movel %a1,%d0
+    13d4:	b289           	cmpl %a1,%d1
+    13d6:	6c02           	bges 13da <draw_seg+0xe62>
+    13d8:	2001           	movel %d1,%d0
+    13da:	4aaf 0058      	tstl %sp@(88)
+    13de:	6706           	beqs 13e6 <draw_seg+0xe6e>
+    13e0:	b1c3           	cmpal %d3,%a0
+    13e2:	6e00 fe68      	bgtw 124c <draw_seg+0xcd4>
+    13e6:	b280           	cmpl %d0,%d1
+    13e8:	6f00 ff16      	blew 1300 <draw_seg+0xd88>
+    13ec:	9280           	subl %d0,%d1
+    13ee:	2601           	movel %d1,%d3
+    13f0:	d681           	addl %d1,%d3
+    13f2:	d7b9 0000 0000 	addl %d3,0 <edge_tracer_init>
+			13f4: R_68K_32	render_stats+0xc
+    13f8:	7807           	moveq #7,%d4
+    13fa:	c880           	andl %d0,%d4
+    13fc:	2240           	moveal %d0,%a1
+    13fe:	d3c0           	addal %d0,%a1
+    1400:	2a3c 0000 0000 	movel #0,%d5
+			1402: R_68K_32	tile_rows
+    1406:	7600           	moveq #0,%d3
+    1408:	3631 5800      	movew %a1@(0,%d5:l),%d3
+    140c:	7a00           	moveq #0,%d5
+    140e:	3a12           	movew %a2@,%d5
+    1410:	d685           	addl %d5,%d3
+    1412:	2243           	moveal %d3,%a1
+    1414:	d3fc 0000 0000 	addal #0,%a1
+			1416: R_68K_32	tiles
+    141a:	7c03           	moveq #3,%d6
+    141c:	bc81           	cmpl %d1,%d6
+    141e:	6d0a           	blts 142a <draw_seg+0xeb2>
+    1420:	2601           	movel %d1,%d3
+    1422:	d684           	addl %d4,%d3
+    1424:	7a08           	moveq #8,%d5
+    1426:	ba83           	cmpl %d3,%d5
+    1428:	6c70           	bges 149a <draw_seg+0xf22>
+    142a:	262f 0038      	movel %sp@(56),%d3
+    142e:	4a44           	tstw %d4
+    1430:	6700 001e      	beqw 1450 <draw_seg+0xed8>
+    1434:	3283           	movew %d3,%a1@
+    1436:	5341           	subqw #1,%d1
+    1438:	6700 0058      	beqw 1492 <draw_seg+0xf1a>
+    143c:	5244           	addqw #1,%d4
+    143e:	0c44 0008      	cmpiw #8,%d4
+    1442:	6700 0008      	beqw 144c <draw_seg+0xed4>
+    1446:	5889           	addql #4,%a1
+    1448:	6000 ffea      	braw 1434 <draw_seg+0xebc>
+    144c:	d2fc 0264      	addaw #612,%a1
+    1450:	0c41 0008      	cmpiw #8,%d1
+    1454:	6500 002e      	bcsw 1484 <draw_seg+0xf0c>
+    1458:	3283           	movew %d3,%a1@
+    145a:	3343 0004      	movew %d3,%a1@(4)
+    145e:	3343 0008      	movew %d3,%a1@(8)
+    1462:	3343 000c      	movew %d3,%a1@(12)
+    1466:	3343 0010      	movew %d3,%a1@(16)
+    146a:	3343 0014      	movew %d3,%a1@(20)
+    146e:	3343 0018      	movew %d3,%a1@(24)
+    1472:	3343 001c      	movew %d3,%a1@(28)
+    1476:	5141           	subqw #8,%d1
+    1478:	6700 0018      	beqw 1492 <draw_seg+0xf1a>
+    147c:	d2fc 0280      	addaw #640,%a1
+    1480:	6000 ffce      	braw 1450 <draw_seg+0xed8>
+    1484:	3283           	movew %d3,%a1@
+    1486:	5341           	subqw #1,%d1
+    1488:	6700 0008      	beqw 1492 <draw_seg+0xf1a>
+    148c:	5889           	addql #4,%a1
+    148e:	6000 fff4      	braw 1484 <draw_seg+0xf0c>
+    1492:	2608           	movel %a0,%d3
+    1494:	2200           	movel %d0,%d1
+    1496:	6000 fe6c      	braw 1304 <draw_seg+0xd8c>
+    149a:	2c2f 0038      	movel %sp@(56),%d6
+    149e:	3286           	movew %d6,%a1@
+    14a0:	0c41 0001      	cmpiw #1,%d1
+    14a4:	6700 0012      	beqw 14b8 <draw_seg+0xf40>
+    14a8:	3346 0004      	movew %d6,%a1@(4)
+    14ac:	0c41 0002      	cmpiw #2,%d1
+    14b0:	6700 0006      	beqw 14b8 <draw_seg+0xf40>
+    14b4:	3346 0008      	movew %d6,%a1@(8)
+    14b8:	2608           	movel %a0,%d3
+    14ba:	2200           	movel %d0,%d1
+    14bc:	6000 fe46      	braw 1304 <draw_seg+0xd8c>
+    14c0:	4aaf 005c      	tstl %sp@(92)
+    14c4:	6700 fe3e      	beqw 1304 <draw_seg+0xd8c>
+    14c8:	2043           	moveal %d3,%a0
+    14ca:	282f 0050      	movel %sp@(80),%d4
+    14ce:	6b2e           	bmis 14fe <draw_seg+0xf86>
+    14d0:	0284 0000 ffff 	andil #65535,%d4
+    14d6:	c8c0           	muluw %d0,%d4
+    14d8:	7c0f           	moveq #15,%d6
+    14da:	ecac           	lsrl %d6,%d4
+    14dc:	327c 0038      	moveaw #56,%a1
+    14e0:	4aaf 0050      	tstl %sp@(80)
+    14e4:	6d30           	blts 1516 <draw_seg+0xf9e>
+    14e6:	93c4           	subal %d4,%a1
+    14e8:	b1c9           	cmpal %a1,%a0
+    14ea:	6f00 fee6      	blew 13d2 <draw_seg+0xe5a>
+    14ee:	4aaf 0058      	tstl %sp@(88)
+    14f2:	6732           	beqs 1526 <draw_seg+0xfae>
+    14f4:	b1c3           	cmpal %d3,%a0
+    14f6:	6f2e           	bles 1526 <draw_seg+0xfae>
+    14f8:	2008           	movel %a0,%d0
+    14fa:	6000 fd50      	braw 124c <draw_seg+0xcd4>
+    14fe:	4484           	negl %d4
+    1500:	60ce           	bras 14d0 <draw_seg+0xf58>
+    1502:	243c 0000 0100 	movel #256,%d2
+    1508:	42af 0040      	clrl %sp@(64)
+    150c:	6000 f5f0      	braw afe <draw_seg+0x586>
+    1510:	d1c4           	addal %d4,%a0
+    1512:	6000 fd1c      	braw 1230 <draw_seg+0xcb8>
+    1516:	d3c4           	addal %d4,%a1
+    1518:	60ce           	bras 14e8 <draw_seg+0xf70>
+    151a:	7204           	moveq #4,%d1
+    151c:	6000 f6e0      	braw bfe <draw_seg+0x686>
+    1520:	7002           	moveq #2,%d0
+    1522:	6000 f6b8      	braw bdc <draw_seg+0x664>
+    1526:	b288           	cmpl %a0,%d1
+    1528:	6f00 0b5c      	blew 2086 <draw_seg+0x1b0e>
+    152c:	2008           	movel %a0,%d0
+    152e:	6000 febc      	braw 13ec <draw_seg+0xe74>
+    1532:	7e01           	moveq #1,%d7
+    1534:	2f47 004c      	movel %d7,%sp@(76)
+    1538:	6000 f62e      	braw b68 <draw_seg+0x5f0>
+    153c:	42af 005c      	clrl %sp@(92)
+    1540:	42af 0058      	clrl %sp@(88)
+    1544:	42af 0050      	clrl %sp@(80)
+    1548:	42af 0054      	clrl %sp@(84)
+    154c:	7c01           	moveq #1,%d6
+    154e:	2f46 004c      	movel %d6,%sp@(76)
+    1552:	6000 f65c      	braw bb0 <draw_seg+0x638>
+    1556:	0c84 0001 0000 	cmpil #65536,%d4
+    155c:	6600 f44e      	bnew 9ac <draw_seg+0x434>
+    1560:	7010           	moveq #16,%d0
+    1562:	2401           	movel %d1,%d2
+    1564:	e98a           	lsll #4,%d2
+    1566:	6000 f46a      	braw 9d2 <draw_seg+0x45a>
+    156a:	42af 005c      	clrl %sp@(92)
+    156e:	42af 0050      	clrl %sp@(80)
+    1572:	6000 f63c      	braw bb0 <draw_seg+0x638>
+    1576:	42af 0054      	clrl %sp@(84)
+    157a:	6000 f614      	braw b90 <draw_seg+0x618>
+    157e:	4240           	clrw %d0
+    1580:	4840           	swap %d0
+    1582:	6000 f304      	braw 888 <draw_seg+0x310>
+    1586:	4240           	clrw %d0
+    1588:	4840           	swap %d0
+    158a:	6000 f2aa      	braw 836 <draw_seg+0x2be>
+    158e:	41f2 a800      	lea %a2@(0,%a2:l),%a0
+    1592:	d1c8           	addal %a0,%a0
+    1594:	283c 0000 0000 	movel #0,%d4
+			1596: R_68K_32	screen_width_inverse
+    159a:	2e30 4800      	movel %a0@(0,%d4:l),%d7
+    159e:	0281 0000 ffff 	andil #65535,%d1
+    15a4:	2f41 0040      	movel %d1,%sp@(64)
+    15a8:	2207           	movel %d7,%d1
+    15aa:	4241           	clrw %d1
+    15ac:	4841           	swap %d1
+    15ae:	282f 0040      	movel %sp@(64),%d4
+    15b2:	c8c1           	muluw %d1,%d4
+    15b4:	222f 0040      	movel %sp@(64),%d1
+    15b8:	c2c7           	muluw %d7,%d1
+    15ba:	4241           	clrw %d1
+    15bc:	4841           	swap %d1
+    15be:	d284           	addl %d4,%d1
+    15c0:	2e01           	movel %d1,%d7
+    15c2:	0287 0000 ffff 	andil #65535,%d7
+    15c8:	2807           	movel %d7,%d4
+    15ca:	3e0a           	movew %a2,%d7
+    15cc:	c8c7           	muluw %d7,%d4
+    15ce:	2044           	moveal %d4,%a0
+    15d0:	2801           	movel %d1,%d4
+    15d2:	4244           	clrw %d4
+    15d4:	4844           	swap %d4
+    15d6:	c8c7           	muluw %d7,%d4
+    15d8:	9088           	subl %a0,%d0
+    15da:	4844           	swap %d4
+    15dc:	4244           	clrw %d4
+    15de:	9084           	subl %d4,%d0
+    15e0:	b5c0           	cmpal %d0,%a2
+    15e2:	6200 08f4      	bhiw 1ed8 <draw_seg+0x1960>
+    15e6:	2001           	movel %d1,%d0
+    15e8:	5280           	addql #1,%d0
+    15ea:	b2fc 0000      	cmpaw #0,%a1
+    15ee:	6c00 f4d2      	bgew ac2 <draw_seg+0x54a>
+    15f2:	6000 fb66      	braw 115a <draw_seg+0xbe2>
+    15f6:	2200           	movel %d0,%d1
+    15f8:	d280           	addl %d0,%d1
+    15fa:	d281           	addl %d1,%d1
+    15fc:	d081           	addl %d1,%d0
+    15fe:	e788           	lsll #3,%d0
+    1600:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1602: R_68K_32	map_seg_render
+    1606:	226f 0038      	moveal %sp@(56),%a1
+    160a:	2630 9800      	movel %a0@(0,%a1:l),%d3
+    160e:	9680           	subl %d0,%d3
+    1610:	2f43 003c      	movel %d3,%sp@(60)
+    1614:	d1c9           	addal %a1,%a0
+    1616:	2228 0004      	movel %a0@(4),%d1
+    161a:	9280           	subl %d0,%d1
+    161c:	2f41 0034      	movel %d1,%sp@(52)
+    1620:	2628 0008      	movel %a0@(8),%d3
+    1624:	9680           	subl %d0,%d3
+    1626:	2f43 004c      	movel %d3,%sp@(76)
+    162a:	4a81           	tstl %d1
+    162c:	6d00 0a52      	bltw 2080 <draw_seg+0x1b08>
+    1630:	7601           	moveq #1,%d3
+    1632:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1634: R_68K_32	map_seg_render
+    1638:	226f 0038      	moveal %sp@(56),%a1
+    163c:	3c30 980e      	movew %a0@(e,%a1:l),%d6
+    1640:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			1642: R_68K_32	render_stats+0x4
+    1646:	2005           	movel %d5,%d0
+    1648:	90af 0044      	subl %sp@(68),%d0
+    164c:	7207           	moveq #7,%d1
+    164e:	b280           	cmpl %d0,%d1
+    1650:	6c00 0438      	bgew 1a8a <draw_seg+0x1512>
+    1654:	307c fff0      	moveaw #-16,%a0
+    1658:	d1c2           	addal %d2,%a0
+    165a:	b1fc 000f ffef 	cmpal #1048559,%a0
+    1660:	6200 0428      	bhiw 1a8a <draw_seg+0x1512>
+    1664:	e280           	asrl #1,%d0
+    1666:	2f2f 0040      	movel %sp@(64),%sp@-
+    166a:	2040           	moveal %d0,%a0
+    166c:	4868 ffff      	pea %a0@(-1)
+    1670:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			1672: R_68K_32	__mulsi3
+    1676:	508f           	addql #8,%sp
+    1678:	2242           	moveal %d2,%a1
+    167a:	41f1 08f0      	lea %a1@(fffffffffffffff0,%d0:l),%a0
+    167e:	b1fc 000f ffef 	cmpal #1048559,%a0
+    1684:	6200 0404      	bhiw 1a8a <draw_seg+0x1512>
+    1688:	282f 0040      	movel %sp@(64),%d4
+    168c:	e884           	asrl #4,%d4
+    168e:	700f           	moveq #15,%d0
+    1690:	c0af 0040      	andl %sp@(64),%d0
+    1694:	2f40 0040      	movel %d0,%sp@(64)
+    1698:	7e0f           	moveq #15,%d7
+    169a:	ce82           	andl %d2,%d7
+    169c:	e88a           	lsrl #4,%d2
+    169e:	2f04           	movel %d4,%sp@-
+    16a0:	2f02           	movel %d2,%sp@-
+    16a2:	2f2f 0044      	movel %sp@(68),%sp@-
+    16a6:	43ef 0080      	lea %sp@(128),%a1
+    16aa:	45fa e954      	lea %pc@(0 <edge_tracer_init>),%a2
+    16ae:	4e92           	jsr %a2@
+    16b0:	2c6f 0080      	moveal %sp@(128),%fp
+    16b4:	2f04           	movel %d4,%sp@-
+    16b6:	2f02           	movel %d2,%sp@-
+    16b8:	2f2f 0048      	movel %sp@(72),%sp@-
+    16bc:	43ef 009c      	lea %sp@(156),%a1
+    16c0:	4e92           	jsr %a2@
+    16c2:	2f6f 00a0 006c 	movel %sp@(160),%sp@(108)
+    16c8:	2f6f 009c 0050 	movel %sp@(156),%sp@(80)
+    16ce:	2f04           	movel %d4,%sp@-
+    16d0:	2f02           	movel %d2,%sp@-
+    16d2:	2f2f 006c      	movel %sp@(108),%sp@-
+    16d6:	43ef 00b8      	lea %sp@(184),%a1
+    16da:	4e92           	jsr %a2@
+    16dc:	2f6f 00bc 0074 	movel %sp@(188),%sp@(116)
+    16e2:	2f6f 00b8 0058 	movel %sp@(184),%sp@(88)
+    16e8:	4fef 0024      	lea %sp@(36),%sp
+    16ec:	baaf 0044      	cmpl %sp@(68),%d5
+    16f0:	6f00 f016      	blew 708 <draw_seg+0x190>
+    16f4:	2003           	movel %d3,%d0
+    16f6:	e988           	lsll #4,%d0
+    16f8:	d083           	addl %d3,%d0
+    16fa:	2200           	movel %d0,%d1
+    16fc:	e189           	lsll #8,%d1
+    16fe:	d081           	addl %d1,%d0
+    1700:	2f40 004c      	movel %d0,%sp@(76)
+    1704:	ccfc 1111      	muluw #4369,%d6
+    1708:	2f46 003c      	movel %d6,%sp@(60)
+    170c:	246f 0048      	moveal %sp@(72),%a2
+    1710:	d5fc 0000 0000 	addal #0,%a2
+			1712: R_68K_32	tile_columns
+    1716:	2f45 0058      	movel %d5,%sp@(88)
+    171a:	2c0e           	movel %fp,%d6
+    171c:	3214           	movew %a4@,%d1
+    171e:	3241           	moveaw %d1,%a1
+    1720:	3053           	moveaw %a3@,%a0
+    1722:	b1c9           	cmpal %a1,%a0
+    1724:	6f00 02aa      	blew 19d0 <draw_seg+0x1458>
+    1728:	2006           	movel %d6,%d0
+    172a:	740f           	moveq #15,%d2
+    172c:	e4a8           	lsrl %d2,%d0
+    172e:	3a7c 0038      	moveaw #56,%a5
+    1732:	4aaf 0080      	tstl %sp@(128)
+    1736:	6600 09aa      	bnew 20e2 <draw_seg+0x1b6a>
+    173a:	9bc0           	subal %d0,%a5
+    173c:	bbc9           	cmpal %a1,%a5
+    173e:	6d00 099a      	bltw 20da <draw_seg+0x1b62>
+    1742:	2808           	movel %a0,%d4
+    1744:	bbc8           	cmpal %a0,%a5
+    1746:	6c02           	bges 174a <draw_seg+0x11d2>
+    1748:	280d           	movel %a5,%d4
+    174a:	3a44           	moveaw %d4,%a5
+    174c:	202f 0038      	movel %sp@(56),%d0
+    1750:	760f           	moveq #15,%d3
+    1752:	e6a8           	lsrl %d3,%d0
+    1754:	3c7c 0038      	moveaw #56,%fp
+    1758:	4aaf 0090      	tstl %sp@(144)
+    175c:	6600 0976      	bnew 20d4 <draw_seg+0x1b5c>
+    1760:	9dc0           	subal %d0,%fp
+    1762:	b88e           	cmpl %fp,%d4
+    1764:	6e00 0968      	bgtw 20ce <draw_seg+0x1b56>
+    1768:	2008           	movel %a0,%d0
+    176a:	bdc8           	cmpal %a0,%fp
+    176c:	6c02           	bges 1770 <draw_seg+0x11f8>
+    176e:	200e           	movel %fp,%d0
+    1770:	242f 0034      	movel %sp@(52),%d2
+    1774:	7a0f           	moveq #15,%d5
+    1776:	eaaa           	lsrl %d5,%d2
+    1778:	3c7c 0038      	moveaw #56,%fp
+    177c:	4aaf 00a0      	tstl %sp@(160)
+    1780:	6600 0946      	bnew 20c8 <draw_seg+0x1b50>
+    1784:	9dc2           	subal %d2,%fp
+    1786:	b88e           	cmpl %fp,%d4
+    1788:	6e00 0934      	bgtw 20be <draw_seg+0x1b46>
+    178c:	240e           	movel %fp,%d2
+    178e:	b08e           	cmpl %fp,%d0
+    1790:	6c02           	bges 1794 <draw_seg+0x121c>
+    1792:	2400           	movel %d0,%d2
+    1794:	3f42 0048      	movew %d2,%sp@(72)
+    1798:	b889           	cmpl %a1,%d4
+    179a:	6f00 00b4      	blew 1850 <draw_seg+0x12d8>
+    179e:	2604           	movel %d4,%d3
+    17a0:	9689           	subl %a1,%d3
+    17a2:	2c43           	moveal %d3,%fp
+    17a4:	ddc3           	addal %d3,%fp
+    17a6:	2a0e           	movel %fp,%d5
+    17a8:	dbb9 0000 0000 	addl %d5,0 <edge_tracer_init>
+			17aa: R_68K_32	render_stats+0xc
+    17ae:	7a07           	moveq #7,%d5
+    17b0:	c285           	andl %d5,%d1
+    17b2:	d3c9           	addal %a1,%a1
+    17b4:	2a3c 0000 0000 	movel #0,%d5
+			17b6: R_68K_32	tile_rows
+    17ba:	3a31 5800      	movew %a1@(0,%d5:l),%d5
+    17be:	0285 0000 ffff 	andil #65535,%d5
+    17c4:	2245           	moveal %d5,%a1
+    17c6:	7a00           	moveq #0,%d5
+    17c8:	3a12           	movew %a2@,%d5
+    17ca:	2c45           	moveal %d5,%fp
+    17cc:	d3ce           	addal %fp,%a1
+    17ce:	d3fc 0000 0000 	addal #0,%a1
+			17d0: R_68K_32	tiles
+    17d4:	7a03           	moveq #3,%d5
+    17d6:	ba83           	cmpl %d3,%d5
+    17d8:	6d0c           	blts 17e6 <draw_seg+0x126e>
+    17da:	2c43           	moveal %d3,%fp
+    17dc:	ddc1           	addal %d1,%fp
+    17de:	7a08           	moveq #8,%d5
+    17e0:	ba8e           	cmpl %fp,%d5
+    17e2:	6c00 0282      	bgew 1a66 <draw_seg+0x14ee>
+    17e6:	2a3c 0000 3333 	movel #13107,%d5
+    17ec:	4a41           	tstw %d1
+    17ee:	6700 001e      	beqw 180e <draw_seg+0x1296>
+    17f2:	3285           	movew %d5,%a1@
+    17f4:	5343           	subqw #1,%d3
+    17f6:	6700 0058      	beqw 1850 <draw_seg+0x12d8>
+    17fa:	5241           	addqw #1,%d1
+    17fc:	0c41 0008      	cmpiw #8,%d1
+    1800:	6700 0008      	beqw 180a <draw_seg+0x1292>
+    1804:	5889           	addql #4,%a1
+    1806:	6000 ffea      	braw 17f2 <draw_seg+0x127a>
+    180a:	d2fc 0264      	addaw #612,%a1
+    180e:	0c43 0008      	cmpiw #8,%d3
+    1812:	6500 002e      	bcsw 1842 <draw_seg+0x12ca>
+    1816:	3285           	movew %d5,%a1@
+    1818:	3345 0004      	movew %d5,%a1@(4)
+    181c:	3345 0008      	movew %d5,%a1@(8)
+    1820:	3345 000c      	movew %d5,%a1@(12)
+    1824:	3345 0010      	movew %d5,%a1@(16)
+    1828:	3345 0014      	movew %d5,%a1@(20)
+    182c:	3345 0018      	movew %d5,%a1@(24)
+    1830:	3345 001c      	movew %d5,%a1@(28)
+    1834:	5143           	subqw #8,%d3
+    1836:	6700 0018      	beqw 1850 <draw_seg+0x12d8>
+    183a:	d2fc 0280      	addaw #640,%a1
+    183e:	6000 ffce      	braw 180e <draw_seg+0x1296>
+    1842:	3285           	movew %d5,%a1@
+    1844:	5343           	subqw #1,%d3
+    1846:	6700 0008      	beqw 1850 <draw_seg+0x12d8>
+    184a:	5889           	addql #4,%a1
+    184c:	6000 fff4      	braw 1842 <draw_seg+0x12ca>
+    1850:	b088           	cmpl %a0,%d0
+    1852:	6c00 00b2      	bgew 1906 <draw_seg+0x138e>
+    1856:	91c0           	subal %d0,%a0
+    1858:	2208           	movel %a0,%d1
+    185a:	d288           	addl %a0,%d1
+    185c:	d3b9 0000 0000 	addl %d1,0 <edge_tracer_init>
+			185e: R_68K_32	render_stats+0xc
+    1862:	7607           	moveq #7,%d3
+    1864:	c680           	andl %d0,%d3
+    1866:	2200           	movel %d0,%d1
+    1868:	d280           	addl %d0,%d1
+    186a:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			186c: R_68K_32	tile_rows
+    1870:	3231 1800      	movew %a1@(0,%d1:l),%d1
+    1874:	0281 0000 ffff 	andil #65535,%d1
+    187a:	7a00           	moveq #0,%d5
+    187c:	3a12           	movew %a2@,%d5
+    187e:	2245           	moveal %d5,%a1
+    1880:	d289           	addl %a1,%d1
+    1882:	2241           	moveal %d1,%a1
+    1884:	d3fc 0000 0000 	addal #0,%a1
+			1886: R_68K_32	tiles
+    188a:	7203           	moveq #3,%d1
+    188c:	b288           	cmpl %a0,%d1
+    188e:	6d0c           	blts 189c <draw_seg+0x1324>
+    1890:	2203           	movel %d3,%d1
+    1892:	d288           	addl %a0,%d1
+    1894:	7a08           	moveq #8,%d5
+    1896:	ba81           	cmpl %d1,%d5
+    1898:	6c00 01a8      	bgew 1a42 <draw_seg+0x14ca>
+    189c:	2208           	movel %a0,%d1
+    189e:	2a2f 004c      	movel %sp@(76),%d5
+    18a2:	4a43           	tstw %d3
+    18a4:	6700 001e      	beqw 18c4 <draw_seg+0x134c>
+    18a8:	3285           	movew %d5,%a1@
+    18aa:	5341           	subqw #1,%d1
+    18ac:	6700 0058      	beqw 1906 <draw_seg+0x138e>
+    18b0:	5243           	addqw #1,%d3
+    18b2:	0c43 0008      	cmpiw #8,%d3
+    18b6:	6700 0008      	beqw 18c0 <draw_seg+0x1348>
+    18ba:	5889           	addql #4,%a1
+    18bc:	6000 ffea      	braw 18a8 <draw_seg+0x1330>
+    18c0:	d2fc 0264      	addaw #612,%a1
+    18c4:	0c41 0008      	cmpiw #8,%d1
+    18c8:	6500 002e      	bcsw 18f8 <draw_seg+0x1380>
+    18cc:	3285           	movew %d5,%a1@
+    18ce:	3345 0004      	movew %d5,%a1@(4)
+    18d2:	3345 0008      	movew %d5,%a1@(8)
+    18d6:	3345 000c      	movew %d5,%a1@(12)
+    18da:	3345 0010      	movew %d5,%a1@(16)
+    18de:	3345 0014      	movew %d5,%a1@(20)
+    18e2:	3345 0018      	movew %d5,%a1@(24)
+    18e6:	3345 001c      	movew %d5,%a1@(28)
+    18ea:	5141           	subqw #8,%d1
+    18ec:	6700 0018      	beqw 1906 <draw_seg+0x138e>
+    18f0:	d2fc 0280      	addaw #640,%a1
+    18f4:	6000 ffce      	braw 18c4 <draw_seg+0x134c>
+    18f8:	3285           	movew %d5,%a1@
+    18fa:	5341           	subqw #1,%d1
+    18fc:	6700 0008      	beqw 1906 <draw_seg+0x138e>
+    1900:	5889           	addql #4,%a1
+    1902:	6000 fff4      	braw 18f8 <draw_seg+0x1380>
+    1906:	b082           	cmpl %d2,%d0
+    1908:	6f00 00b0      	blew 19ba <draw_seg+0x1442>
+    190c:	9082           	subl %d2,%d0
+    190e:	2200           	movel %d0,%d1
+    1910:	d280           	addl %d0,%d1
+    1912:	d3b9 0000 0000 	addl %d1,0 <edge_tracer_init>
+			1914: R_68K_32	render_stats+0xc
+    1918:	7607           	moveq #7,%d3
+    191a:	c682           	andl %d2,%d3
+    191c:	2202           	movel %d2,%d1
+    191e:	d282           	addl %d2,%d1
+    1920:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1922: R_68K_32	tile_rows
+    1926:	3230 1800      	movew %a0@(0,%d1:l),%d1
+    192a:	0281 0000 ffff 	andil #65535,%d1
+    1930:	7a00           	moveq #0,%d5
+    1932:	3a12           	movew %a2@,%d5
+    1934:	2045           	moveal %d5,%a0
+    1936:	d288           	addl %a0,%d1
+    1938:	2041           	moveal %d1,%a0
+    193a:	d1fc 0000 0000 	addal #0,%a0
+			193c: R_68K_32	tiles
+    1940:	7203           	moveq #3,%d1
+    1942:	b280           	cmpl %d0,%d1
+    1944:	6d0c           	blts 1952 <draw_seg+0x13da>
+    1946:	2203           	movel %d3,%d1
+    1948:	d280           	addl %d0,%d1
+    194a:	7a08           	moveq #8,%d5
+    194c:	ba81           	cmpl %d1,%d5
+    194e:	6c00 00d0      	bgew 1a20 <draw_seg+0x14a8>
+    1952:	2a2f 003c      	movel %sp@(60),%d5
+    1956:	4a43           	tstw %d3
+    1958:	6700 001e      	beqw 1978 <draw_seg+0x1400>
+    195c:	3085           	movew %d5,%a0@
+    195e:	5340           	subqw #1,%d0
+    1960:	6700 0058      	beqw 19ba <draw_seg+0x1442>
+    1964:	5243           	addqw #1,%d3
+    1966:	0c43 0008      	cmpiw #8,%d3
+    196a:	6700 0008      	beqw 1974 <draw_seg+0x13fc>
+    196e:	5888           	addql #4,%a0
+    1970:	6000 ffea      	braw 195c <draw_seg+0x13e4>
+    1974:	d0fc 0264      	addaw #612,%a0
+    1978:	0c40 0008      	cmpiw #8,%d0
+    197c:	6500 002e      	bcsw 19ac <draw_seg+0x1434>
+    1980:	3085           	movew %d5,%a0@
+    1982:	3145 0004      	movew %d5,%a0@(4)
+    1986:	3145 0008      	movew %d5,%a0@(8)
+    198a:	3145 000c      	movew %d5,%a0@(12)
+    198e:	3145 0010      	movew %d5,%a0@(16)
+    1992:	3145 0014      	movew %d5,%a0@(20)
+    1996:	3145 0018      	movew %d5,%a0@(24)
+    199a:	3145 001c      	movew %d5,%a0@(28)
+    199e:	5140           	subqw #8,%d0
+    19a0:	6700 0018      	beqw 19ba <draw_seg+0x1442>
+    19a4:	d0fc 0280      	addaw #640,%a0
+    19a8:	6000 ffce      	braw 1978 <draw_seg+0x1400>
+    19ac:	3085           	movew %d5,%a0@
+    19ae:	5340           	subqw #1,%d0
+    19b0:	6700 0008      	beqw 19ba <draw_seg+0x1442>
+    19b4:	5888           	addql #4,%a0
+    19b6:	6000 fff4      	braw 19ac <draw_seg+0x1434>
+    19ba:	388d           	movew %a5,%a4@
+    19bc:	36af 0048      	movew %sp@(72),%a3@
+    19c0:	b882           	cmpl %d2,%d4
+    19c2:	6d06           	blts 19ca <draw_seg+0x1452>
+    19c4:	53b9 0000 0000 	subql #1,0 <edge_tracer_init>
+			19c6: R_68K_32	.bss+0x231c
+    19ca:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			19cc: R_68K_32	render_stats+0x8
+    19d0:	202f 0040      	movel %sp@(64),%d0
+    19d4:	d087           	addl %d7,%d0
+    19d6:	7e0f           	moveq #15,%d7
+    19d8:	ce80           	andl %d0,%d7
+    19da:	dcaf 0078      	addl %sp@(120),%d6
+    19de:	e888           	lsrl #4,%d0
+    19e0:	6700 06b2      	beqw 2094 <draw_seg+0x1b1c>
+    19e4:	dcaf 007c      	addl %sp@(124),%d6
+    19e8:	202f 0054      	movel %sp@(84),%d0
+    19ec:	d0af 008c      	addl %sp@(140),%d0
+    19f0:	d1af 0038      	addl %d0,%sp@(56)
+    19f4:	202f 0050      	movel %sp@(80),%d0
+    19f8:	d0af 009c      	addl %sp@(156),%d0
+    19fc:	d1af 0034      	addl %d0,%sp@(52)
+    1a00:	54af 0044      	addql #2,%sp@(68)
+    1a04:	588c           	addql #4,%a4
+    1a06:	588b           	addql #4,%a3
+    1a08:	588a           	addql #4,%a2
+    1a0a:	242f 0058      	movel %sp@(88),%d2
+    1a0e:	b4af 0044      	cmpl %sp@(68),%d2
+    1a12:	6e00 fd08      	bgtw 171c <draw_seg+0x11a4>
+    1a16:	4cdf 7cfc      	moveml %sp@+,%d2-%d7/%a2-%fp
+    1a1a:	4fef 0078      	lea %sp@(120),%sp
+    1a1e:	4e75           	rts
+    1a20:	222f 003c      	movel %sp@(60),%d1
+    1a24:	3081           	movew %d1,%a0@
+    1a26:	0c40 0001      	cmpiw #1,%d0
+    1a2a:	6700 0012      	beqw 1a3e <draw_seg+0x14c6>
+    1a2e:	3141 0004      	movew %d1,%a0@(4)
+    1a32:	0c40 0002      	cmpiw #2,%d0
+    1a36:	6700 0006      	beqw 1a3e <draw_seg+0x14c6>
+    1a3a:	3141 0008      	movew %d1,%a0@(8)
+    1a3e:	6000 ff7a      	braw 19ba <draw_seg+0x1442>
+    1a42:	2208           	movel %a0,%d1
+    1a44:	262f 004c      	movel %sp@(76),%d3
+    1a48:	3283           	movew %d3,%a1@
+    1a4a:	0c41 0001      	cmpiw #1,%d1
+    1a4e:	6700 0012      	beqw 1a62 <draw_seg+0x14ea>
+    1a52:	3343 0004      	movew %d3,%a1@(4)
+    1a56:	0c41 0002      	cmpiw #2,%d1
+    1a5a:	6700 0006      	beqw 1a62 <draw_seg+0x14ea>
+    1a5e:	3343 0008      	movew %d3,%a1@(8)
+    1a62:	6000 fea2      	braw 1906 <draw_seg+0x138e>
+    1a66:	223c 0000 3333 	movel #13107,%d1
+    1a6c:	3281           	movew %d1,%a1@
+    1a6e:	0c43 0001      	cmpiw #1,%d3
+    1a72:	6700 0012      	beqw 1a86 <draw_seg+0x150e>
+    1a76:	3341 0004      	movew %d1,%a1@(4)
+    1a7a:	0c43 0002      	cmpiw #2,%d3
+    1a7e:	6700 0006      	beqw 1a86 <draw_seg+0x150e>
+    1a82:	3341 0008      	movew %d1,%a1@(8)
+    1a86:	6000 fdc8      	braw 1850 <draw_seg+0x12d8>
+    1a8a:	baaf 0044      	cmpl %sp@(68),%d5
+    1a8e:	6f00 ec78      	blew 708 <draw_seg+0x190>
+    1a92:	2003           	movel %d3,%d0
+    1a94:	e988           	lsll #4,%d0
+    1a96:	d083           	addl %d3,%d0
+    1a98:	2200           	movel %d0,%d1
+    1a9a:	e189           	lsll #8,%d1
+    1a9c:	d081           	addl %d1,%d0
+    1a9e:	2f40 0050      	movel %d0,%sp@(80)
+    1aa2:	ccfc 1111      	muluw #4369,%d6
+    1aa6:	2f46 0038      	movel %d6,%sp@(56)
+    1aaa:	246f 0048      	moveal %sp@(72),%a2
+    1aae:	d5fc 0000 0000 	addal #0,%a2
+			1ab0: R_68K_32	tile_columns
+    1ab4:	262f 004c      	movel %sp@(76),%d3
+    1ab8:	4483           	negl %d3
+    1aba:	2f43 0054      	movel %d3,%sp@(84)
+    1abe:	282f 0034      	movel %sp@(52),%d4
+    1ac2:	4484           	negl %d4
+    1ac4:	2f44 0058      	movel %d4,%sp@(88)
+    1ac8:	2c2f 003c      	movel %sp@(60),%d6
+    1acc:	4486           	negl %d6
+    1ace:	2f46 005c      	movel %d6,%sp@(92)
+    1ad2:	2f45 0048      	movel %d5,%sp@(72)
+    1ad6:	2e2f 0044      	movel %sp@(68),%d7
+    1ada:	3614           	movew %a4@,%d3
+    1adc:	3243           	moveaw %d3,%a1
+    1ade:	3053           	moveaw %a3@,%a0
+    1ae0:	b1c9           	cmpal %a1,%a0
+    1ae2:	6f00 02ea      	blew 1dce <draw_seg+0x1856>
+    1ae6:	2202           	movel %d2,%d1
+    1ae8:	d281           	addl %d1,%d1
+    1aea:	9381           	subxl %d1,%d1
+    1aec:	700f           	moveq #15,%d0
+    1aee:	c280           	andl %d0,%d1
+    1af0:	d282           	addl %d2,%d1
+    1af2:	e881           	asrl #4,%d1
+    1af4:	0c81 0000 ffff 	cmpil #65535,%d1
+    1afa:	6f00 0370      	blew 1e6c <draw_seg+0x18f4>
+    1afe:	7200           	moveq #0,%d1
+    1b00:	4641           	notw %d1
+    1b02:	202f 003c      	movel %sp@(60),%d0
+    1b06:	6b00 02e4      	bmiw 1dec <draw_seg+0x1874>
+    1b0a:	0280 0000 ffff 	andil #65535,%d0
+    1b10:	c0c1           	muluw %d1,%d0
+    1b12:	780f           	moveq #15,%d4
+    1b14:	e8a8           	lsrl %d4,%d0
+    1b16:	3a7c 0038      	moveaw #56,%a5
+    1b1a:	4aaf 003c      	tstl %sp@(60)
+    1b1e:	6d00 0392      	bltw 1eb2 <draw_seg+0x193a>
+    1b22:	9bc0           	subal %d0,%a5
+    1b24:	bbc9           	cmpal %a1,%a5
+    1b26:	6d00 036e      	bltw 1e96 <draw_seg+0x191e>
+    1b2a:	2808           	movel %a0,%d4
+    1b2c:	bbc8           	cmpal %a0,%a5
+    1b2e:	6c02           	bges 1b32 <draw_seg+0x15ba>
+    1b30:	280d           	movel %a5,%d4
+    1b32:	3a44           	moveaw %d4,%a5
+    1b34:	202f 0034      	movel %sp@(52),%d0
+    1b38:	6b00 02ba      	bmiw 1df4 <draw_seg+0x187c>
+    1b3c:	0280 0000 ffff 	andil #65535,%d0
+    1b42:	c0c1           	muluw %d1,%d0
+    1b44:	7a0f           	moveq #15,%d5
+    1b46:	eaa8           	lsrl %d5,%d0
+    1b48:	3c7c 0038      	moveaw #56,%fp
+    1b4c:	4aaf 0034      	tstl %sp@(52)
+    1b50:	6d00 035a      	bltw 1eac <draw_seg+0x1934>
+    1b54:	9dc0           	subal %d0,%fp
+    1b56:	b88e           	cmpl %fp,%d4
+    1b58:	6e00 032e      	bgtw 1e88 <draw_seg+0x1910>
+    1b5c:	2008           	movel %a0,%d0
+    1b5e:	bdc8           	cmpal %a0,%fp
+    1b60:	6c02           	bges 1b64 <draw_seg+0x15ec>
+    1b62:	200e           	movel %fp,%d0
+    1b64:	2a2f 004c      	movel %sp@(76),%d5
+    1b68:	6b00 0292      	bmiw 1dfc <draw_seg+0x1884>
+    1b6c:	0285 0000 ffff 	andil #65535,%d5
+    1b72:	cac1           	muluw %d1,%d5
+    1b74:	7c0f           	moveq #15,%d6
+    1b76:	ecad           	lsrl %d6,%d5
+    1b78:	3c7c 0038      	moveaw #56,%fp
+    1b7c:	4aaf 004c      	tstl %sp@(76)
+    1b80:	6d00 0324      	bltw 1ea6 <draw_seg+0x192e>
+    1b84:	9dc5           	subal %d5,%fp
+    1b86:	b88e           	cmpl %fp,%d4
+    1b88:	6e00 02f6      	bgtw 1e80 <draw_seg+0x1908>
+    1b8c:	220e           	movel %fp,%d1
+    1b8e:	b08e           	cmpl %fp,%d0
+    1b90:	6c02           	bges 1b94 <draw_seg+0x161c>
+    1b92:	2200           	movel %d0,%d1
+    1b94:	3c41           	moveaw %d1,%fp
+    1b96:	b889           	cmpl %a1,%d4
+    1b98:	6f00 00c2      	blew 1c5c <draw_seg+0x16e4>
+    1b9c:	2c04           	movel %d4,%d6
+    1b9e:	9c89           	subl %a1,%d6
+    1ba0:	2a06           	movel %d6,%d5
+    1ba2:	da86           	addl %d6,%d5
+    1ba4:	dbb9 0000 0000 	addl %d5,0 <edge_tracer_init>
+			1ba6: R_68K_32	render_stats+0xc
+    1baa:	7a07           	moveq #7,%d5
+    1bac:	c685           	andl %d5,%d3
+    1bae:	2a09           	movel %a1,%d5
+    1bb0:	da89           	addl %a1,%d5
+    1bb2:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			1bb4: R_68K_32	tile_rows
+    1bb8:	3a31 5800      	movew %a1@(0,%d5:l),%d5
+    1bbc:	0285 0000 ffff 	andil #65535,%d5
+    1bc2:	2f45 0060      	movel %d5,%sp@(96)
+    1bc6:	7a00           	moveq #0,%d5
+    1bc8:	3a12           	movew %a2@,%d5
+    1bca:	2245           	moveal %d5,%a1
+    1bcc:	2a2f 0060      	movel %sp@(96),%d5
+    1bd0:	da89           	addl %a1,%d5
+    1bd2:	2245           	moveal %d5,%a1
+    1bd4:	d3fc 0000 0000 	addal #0,%a1
+			1bd6: R_68K_32	tiles
+    1bda:	7a03           	moveq #3,%d5
+    1bdc:	ba86           	cmpl %d6,%d5
+    1bde:	6d12           	blts 1bf2 <draw_seg+0x167a>
+    1be0:	2a06           	movel %d6,%d5
+    1be2:	da83           	addl %d3,%d5
+    1be4:	2f45 0060      	movel %d5,%sp@(96)
+    1be8:	7a08           	moveq #8,%d5
+    1bea:	baaf 0060      	cmpl %sp@(96),%d5
+    1bee:	6c00 0258      	bgew 1e48 <draw_seg+0x18d0>
+    1bf2:	2a3c 0000 3333 	movel #13107,%d5
+    1bf8:	4a43           	tstw %d3
+    1bfa:	6700 001e      	beqw 1c1a <draw_seg+0x16a2>
+    1bfe:	3285           	movew %d5,%a1@
+    1c00:	5346           	subqw #1,%d6
+    1c02:	6700 0058      	beqw 1c5c <draw_seg+0x16e4>
+    1c06:	5243           	addqw #1,%d3
+    1c08:	0c43 0008      	cmpiw #8,%d3
+    1c0c:	6700 0008      	beqw 1c16 <draw_seg+0x169e>
+    1c10:	5889           	addql #4,%a1
+    1c12:	6000 ffea      	braw 1bfe <draw_seg+0x1686>
+    1c16:	d2fc 0264      	addaw #612,%a1
+    1c1a:	0c46 0008      	cmpiw #8,%d6
+    1c1e:	6500 002e      	bcsw 1c4e <draw_seg+0x16d6>
+    1c22:	3285           	movew %d5,%a1@
+    1c24:	3345 0004      	movew %d5,%a1@(4)
+    1c28:	3345 0008      	movew %d5,%a1@(8)
+    1c2c:	3345 000c      	movew %d5,%a1@(12)
+    1c30:	3345 0010      	movew %d5,%a1@(16)
+    1c34:	3345 0014      	movew %d5,%a1@(20)
+    1c38:	3345 0018      	movew %d5,%a1@(24)
+    1c3c:	3345 001c      	movew %d5,%a1@(28)
+    1c40:	5146           	subqw #8,%d6
+    1c42:	6700 0018      	beqw 1c5c <draw_seg+0x16e4>
+    1c46:	d2fc 0280      	addaw #640,%a1
+    1c4a:	6000 ffce      	braw 1c1a <draw_seg+0x16a2>
+    1c4e:	3285           	movew %d5,%a1@
+    1c50:	5346           	subqw #1,%d6
+    1c52:	6700 0008      	beqw 1c5c <draw_seg+0x16e4>
+    1c56:	5889           	addql #4,%a1
+    1c58:	6000 fff4      	braw 1c4e <draw_seg+0x16d6>
+    1c5c:	b088           	cmpl %a0,%d0
+    1c5e:	6c00 00ac      	bgew 1d0c <draw_seg+0x1794>
+    1c62:	91c0           	subal %d0,%a0
+    1c64:	2608           	movel %a0,%d3
+    1c66:	d688           	addl %a0,%d3
+    1c68:	d7b9 0000 0000 	addl %d3,0 <edge_tracer_init>
+			1c6a: R_68K_32	render_stats+0xc
+    1c6e:	7a07           	moveq #7,%d5
+    1c70:	ca80           	andl %d0,%d5
+    1c72:	2240           	moveal %d0,%a1
+    1c74:	d3c0           	addal %d0,%a1
+    1c76:	2c3c 0000 0000 	movel #0,%d6
+			1c78: R_68K_32	tile_rows
+    1c7c:	7600           	moveq #0,%d3
+    1c7e:	3631 6800      	movew %a1@(0,%d6:l),%d3
+    1c82:	7c00           	moveq #0,%d6
+    1c84:	3c12           	movew %a2@,%d6
+    1c86:	d686           	addl %d6,%d3
+    1c88:	2243           	moveal %d3,%a1
+    1c8a:	d3fc 0000 0000 	addal #0,%a1
+			1c8c: R_68K_32	tiles
+    1c90:	7603           	moveq #3,%d3
+    1c92:	b688           	cmpl %a0,%d3
+    1c94:	6d0c           	blts 1ca2 <draw_seg+0x172a>
+    1c96:	2608           	movel %a0,%d3
+    1c98:	d685           	addl %d5,%d3
+    1c9a:	7c08           	moveq #8,%d6
+    1c9c:	bc83           	cmpl %d3,%d6
+    1c9e:	6c00 0184      	bgew 1e24 <draw_seg+0x18ac>
+    1ca2:	2608           	movel %a0,%d3
+    1ca4:	2c2f 0050      	movel %sp@(80),%d6
+    1ca8:	4a45           	tstw %d5
+    1caa:	6700 001e      	beqw 1cca <draw_seg+0x1752>
+    1cae:	3286           	movew %d6,%a1@
+    1cb0:	5343           	subqw #1,%d3
+    1cb2:	6700 0058      	beqw 1d0c <draw_seg+0x1794>
+    1cb6:	5245           	addqw #1,%d5
+    1cb8:	0c45 0008      	cmpiw #8,%d5
+    1cbc:	6700 0008      	beqw 1cc6 <draw_seg+0x174e>
+    1cc0:	5889           	addql #4,%a1
+    1cc2:	6000 ffea      	braw 1cae <draw_seg+0x1736>
+    1cc6:	d2fc 0264      	addaw #612,%a1
+    1cca:	0c43 0008      	cmpiw #8,%d3
+    1cce:	6500 002e      	bcsw 1cfe <draw_seg+0x1786>
+    1cd2:	3286           	movew %d6,%a1@
+    1cd4:	3346 0004      	movew %d6,%a1@(4)
+    1cd8:	3346 0008      	movew %d6,%a1@(8)
+    1cdc:	3346 000c      	movew %d6,%a1@(12)
+    1ce0:	3346 0010      	movew %d6,%a1@(16)
+    1ce4:	3346 0014      	movew %d6,%a1@(20)
+    1ce8:	3346 0018      	movew %d6,%a1@(24)
+    1cec:	3346 001c      	movew %d6,%a1@(28)
+    1cf0:	5143           	subqw #8,%d3
+    1cf2:	6700 0018      	beqw 1d0c <draw_seg+0x1794>
+    1cf6:	d2fc 0280      	addaw #640,%a1
+    1cfa:	6000 ffce      	braw 1cca <draw_seg+0x1752>
+    1cfe:	3286           	movew %d6,%a1@
+    1d00:	5343           	subqw #1,%d3
+    1d02:	6700 0008      	beqw 1d0c <draw_seg+0x1794>
+    1d06:	5889           	addql #4,%a1
+    1d08:	6000 fff4      	braw 1cfe <draw_seg+0x1786>
+    1d0c:	b081           	cmpl %d1,%d0
+    1d0e:	6f00 00aa      	blew 1dba <draw_seg+0x1842>
+    1d12:	9081           	subl %d1,%d0
+    1d14:	2600           	movel %d0,%d3
+    1d16:	d680           	addl %d0,%d3
+    1d18:	d7b9 0000 0000 	addl %d3,0 <edge_tracer_init>
+			1d1a: R_68K_32	render_stats+0xc
+    1d1e:	7a07           	moveq #7,%d5
+    1d20:	ca81           	andl %d1,%d5
+    1d22:	2041           	moveal %d1,%a0
+    1d24:	d1c1           	addal %d1,%a0
+    1d26:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			1d28: R_68K_32	tile_rows
+    1d2c:	7600           	moveq #0,%d3
+    1d2e:	3630 9800      	movew %a0@(0,%a1:l),%d3
+    1d32:	7c00           	moveq #0,%d6
+    1d34:	3c12           	movew %a2@,%d6
+    1d36:	d686           	addl %d6,%d3
+    1d38:	2043           	moveal %d3,%a0
+    1d3a:	d1fc 0000 0000 	addal #0,%a0
+			1d3c: R_68K_32	tiles
+    1d40:	7603           	moveq #3,%d3
+    1d42:	b680           	cmpl %d0,%d3
+    1d44:	6d0c           	blts 1d52 <draw_seg+0x17da>
+    1d46:	2240           	moveal %d0,%a1
+    1d48:	d3c5           	addal %d5,%a1
+    1d4a:	7c08           	moveq #8,%d6
+    1d4c:	bc89           	cmpl %a1,%d6
+    1d4e:	6c00 00b4      	bgew 1e04 <draw_seg+0x188c>
+    1d52:	2c2f 0038      	movel %sp@(56),%d6
+    1d56:	4a45           	tstw %d5
+    1d58:	6700 001e      	beqw 1d78 <draw_seg+0x1800>
+    1d5c:	3086           	movew %d6,%a0@
+    1d5e:	5340           	subqw #1,%d0
+    1d60:	6700 0058      	beqw 1dba <draw_seg+0x1842>
+    1d64:	5245           	addqw #1,%d5
+    1d66:	0c45 0008      	cmpiw #8,%d5
+    1d6a:	6700 0008      	beqw 1d74 <draw_seg+0x17fc>
+    1d6e:	5888           	addql #4,%a0
+    1d70:	6000 ffea      	braw 1d5c <draw_seg+0x17e4>
+    1d74:	d0fc 0264      	addaw #612,%a0
+    1d78:	0c40 0008      	cmpiw #8,%d0
+    1d7c:	6500 002e      	bcsw 1dac <draw_seg+0x1834>
+    1d80:	3086           	movew %d6,%a0@
+    1d82:	3146 0004      	movew %d6,%a0@(4)
+    1d86:	3146 0008      	movew %d6,%a0@(8)
+    1d8a:	3146 000c      	movew %d6,%a0@(12)
+    1d8e:	3146 0010      	movew %d6,%a0@(16)
+    1d92:	3146 0014      	movew %d6,%a0@(20)
+    1d96:	3146 0018      	movew %d6,%a0@(24)
+    1d9a:	3146 001c      	movew %d6,%a0@(28)
+    1d9e:	5140           	subqw #8,%d0
+    1da0:	6700 0018      	beqw 1dba <draw_seg+0x1842>
+    1da4:	d0fc 0280      	addaw #640,%a0
+    1da8:	6000 ffce      	braw 1d78 <draw_seg+0x1800>
+    1dac:	3086           	movew %d6,%a0@
+    1dae:	5340           	subqw #1,%d0
+    1db0:	6700 0008      	beqw 1dba <draw_seg+0x1842>
+    1db4:	5888           	addql #4,%a0
+    1db6:	6000 fff4      	braw 1dac <draw_seg+0x1834>
+    1dba:	388d           	movew %a5,%a4@
+    1dbc:	368e           	movew %fp,%a3@
+    1dbe:	b881           	cmpl %d1,%d4
+    1dc0:	6d06           	blts 1dc8 <draw_seg+0x1850>
+    1dc2:	53b9 0000 0000 	subql #1,0 <edge_tracer_init>
+			1dc4: R_68K_32	.bss+0x231c
+    1dc8:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			1dca: R_68K_32	render_stats+0x8
+    1dce:	5487           	addql #2,%d7
+    1dd0:	d4af 0040      	addl %sp@(64),%d2
+    1dd4:	588c           	addql #4,%a4
+    1dd6:	588b           	addql #4,%a3
+    1dd8:	588a           	addql #4,%a2
+    1dda:	beaf 0048      	cmpl %sp@(72),%d7
+    1dde:	6d00 fcfa      	bltw 1ada <draw_seg+0x1562>
+    1de2:	4cdf 7cfc      	moveml %sp@+,%d2-%d7/%a2-%fp
+    1de6:	4fef 0078      	lea %sp@(120),%sp
+    1dea:	4e75           	rts
+    1dec:	202f 005c      	movel %sp@(92),%d0
+    1df0:	6000 fd18      	braw 1b0a <draw_seg+0x1592>
+    1df4:	202f 0058      	movel %sp@(88),%d0
+    1df8:	6000 fd42      	braw 1b3c <draw_seg+0x15c4>
+    1dfc:	2a2f 0054      	movel %sp@(84),%d5
+    1e00:	6000 fd6a      	braw 1b6c <draw_seg+0x15f4>
+    1e04:	262f 0038      	movel %sp@(56),%d3
+    1e08:	3083           	movew %d3,%a0@
+    1e0a:	0c40 0001      	cmpiw #1,%d0
+    1e0e:	6700 0012      	beqw 1e22 <draw_seg+0x18aa>
+    1e12:	3143 0004      	movew %d3,%a0@(4)
+    1e16:	0c40 0002      	cmpiw #2,%d0
+    1e1a:	6700 0006      	beqw 1e22 <draw_seg+0x18aa>
+    1e1e:	3143 0008      	movew %d3,%a0@(8)
+    1e22:	6096           	bras 1dba <draw_seg+0x1842>
+    1e24:	2608           	movel %a0,%d3
+    1e26:	2a2f 0050      	movel %sp@(80),%d5
+    1e2a:	3285           	movew %d5,%a1@
+    1e2c:	0c43 0001      	cmpiw #1,%d3
+    1e30:	6700 0012      	beqw 1e44 <draw_seg+0x18cc>
+    1e34:	3345 0004      	movew %d5,%a1@(4)
+    1e38:	0c43 0002      	cmpiw #2,%d3
+    1e3c:	6700 0006      	beqw 1e44 <draw_seg+0x18cc>
+    1e40:	3345 0008      	movew %d5,%a1@(8)
+    1e44:	6000 fec6      	braw 1d0c <draw_seg+0x1794>
+    1e48:	263c 0000 3333 	movel #13107,%d3
+    1e4e:	3283           	movew %d3,%a1@
+    1e50:	0c46 0001      	cmpiw #1,%d6
+    1e54:	6700 0012      	beqw 1e68 <draw_seg+0x18f0>
+    1e58:	3343 0004      	movew %d3,%a1@(4)
+    1e5c:	0c46 0002      	cmpiw #2,%d6
+    1e60:	6700 0006      	beqw 1e68 <draw_seg+0x18f0>
+    1e64:	3343 0008      	movew %d3,%a1@(8)
+    1e68:	6000 fdf2      	braw 1c5c <draw_seg+0x16e4>
+    1e6c:	4a81           	tstl %d1
+    1e6e:	6e00 fc92      	bgtw 1b02 <draw_seg+0x158a>
+    1e72:	7201           	moveq #1,%d1
+    1e74:	202f 003c      	movel %sp@(60),%d0
+    1e78:	6a00 fc90      	bplw 1b0a <draw_seg+0x1592>
+    1e7c:	6000 ff6e      	braw 1dec <draw_seg+0x1874>
+    1e80:	3c4d           	moveaw %a5,%fp
+    1e82:	2204           	movel %d4,%d1
+    1e84:	6000 fd10      	braw 1b96 <draw_seg+0x161e>
+    1e88:	2004           	movel %d4,%d0
+    1e8a:	2a2f 004c      	movel %sp@(76),%d5
+    1e8e:	6a00 fcdc      	bplw 1b6c <draw_seg+0x15f4>
+    1e92:	6000 ff68      	braw 1dfc <draw_seg+0x1884>
+    1e96:	3a43           	moveaw %d3,%a5
+    1e98:	2809           	movel %a1,%d4
+    1e9a:	202f 0034      	movel %sp@(52),%d0
+    1e9e:	6a00 fc9c      	bplw 1b3c <draw_seg+0x15c4>
+    1ea2:	6000 ff50      	braw 1df4 <draw_seg+0x187c>
+    1ea6:	ddc5           	addal %d5,%fp
+    1ea8:	6000 fcdc      	braw 1b86 <draw_seg+0x160e>
+    1eac:	ddc0           	addal %d0,%fp
+    1eae:	6000 fca6      	braw 1b56 <draw_seg+0x15de>
+    1eb2:	dbc0           	addal %d0,%a5
+    1eb4:	6000 fc6e      	braw 1b24 <draw_seg+0x15ac>
+    1eb8:	7205           	moveq #5,%d1
+    1eba:	6000 ed42      	braw bfe <draw_seg+0x686>
+    1ebe:	243c 0000 0100 	movel #256,%d2
+    1ec4:	7210           	moveq #16,%d1
+    1ec6:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1ec8: R_68K_32	depth_inverse
+    1ecc:	d884           	addl %d4,%d4
+    1ece:	7000           	moveq #0,%d0
+    1ed0:	3030 4800      	movew %a0@(0,%d4:l),%d0
+    1ed4:	6000 eafc      	braw 9d2 <draw_seg+0x45a>
+    1ed8:	2001           	movel %d1,%d0
+    1eda:	b2fc 0000      	cmpaw #0,%a1
+    1ede:	6c00 ebe2      	bgew ac2 <draw_seg+0x54a>
+    1ee2:	6000 f276      	braw 115a <draw_seg+0xbe2>
+    1ee6:	2002           	movel %d2,%d0
+    1ee8:	d082           	addl %d2,%d0
+    1eea:	d080           	addl %d0,%d0
+    1eec:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1eee: R_68K_32	divisor_inverse
+    1ef2:	2f70 0800 0040 	movel %a0@(0,%d0:l),%sp@(64)
+    1ef8:	93c9           	subal %a1,%a1
+    1efa:	2009           	movel %a1,%d0
+    1efc:	322f 0042      	movew %sp@(66),%d1
+    1f00:	c0c1           	muluw %d1,%d0
+    1f02:	2040           	moveal %d0,%a0
+    1f04:	202f 0040      	movel %sp@(64),%d0
+    1f08:	4240           	clrw %d0
+    1f0a:	4840           	swap %d0
+    1f0c:	2f40 004c      	movel %d0,%sp@(76)
+    1f10:	2209           	movel %a1,%d1
+    1f12:	c2c0           	muluw %d0,%d1
+    1f14:	2241           	moveal %d1,%a1
+    1f16:	347c 0010      	moveaw #16,%a2
+    1f1a:	200a           	movel %a2,%d0
+    1f1c:	322f 0042      	movew %sp@(66),%d1
+    1f20:	c0c1           	muluw %d1,%d0
+    1f22:	2440           	moveal %d0,%a2
+    1f24:	7010           	moveq #16,%d0
+    1f26:	322f 004e      	movew %sp@(78),%d1
+    1f2a:	c0c1           	muluw %d1,%d0
+    1f2c:	2f40 0040      	movel %d0,%sp@(64)
+    1f30:	2008           	movel %a0,%d0
+    1f32:	4240           	clrw %d0
+    1f34:	4840           	swap %d0
+    1f36:	2209           	movel %a1,%d1
+    1f38:	0281 0000 ffff 	andil #65535,%d1
+    1f3e:	d280           	addl %d0,%d1
+    1f40:	200a           	movel %a2,%d0
+    1f42:	0280 0000 ffff 	andil #65535,%d0
+    1f48:	d081           	addl %d1,%d0
+    1f4a:	4240           	clrw %d0
+    1f4c:	4840           	swap %d0
+    1f4e:	2040           	moveal %d0,%a0
+    1f50:	2009           	movel %a1,%d0
+    1f52:	4240           	clrw %d0
+    1f54:	4840           	swap %d0
+    1f56:	220a           	movel %a2,%d1
+    1f58:	4241           	clrw %d1
+    1f5a:	4841           	swap %d1
+    1f5c:	d081           	addl %d1,%d0
+    1f5e:	d0af 0040      	addl %sp@(64),%d0
+    1f62:	2208           	movel %a0,%d1
+    1f64:	d280           	addl %d0,%d1
+    1f66:	2001           	movel %d1,%d0
+    1f68:	0280 0000 ffff 	andil #65535,%d0
+    1f6e:	c0c2           	muluw %d2,%d0
+    1f70:	2040           	moveal %d0,%a0
+    1f72:	2001           	movel %d1,%d0
+    1f74:	4240           	clrw %d0
+    1f76:	4840           	swap %d0
+    1f78:	c0c2           	muluw %d2,%d0
+    1f7a:	227c 0010 0000 	moveal #1048576,%a1
+    1f80:	93c8           	subal %a0,%a1
+    1f82:	4840           	swap %d0
+    1f84:	4240           	clrw %d0
+    1f86:	2049           	moveal %a1,%a0
+    1f88:	91c0           	subal %d0,%a0
+    1f8a:	b1c2           	cmpal %d2,%a0
+    1f8c:	54c0           	scc %d0
+    1f8e:	4880           	extw %d0
+    1f90:	3040           	moveaw %d0,%a0
+    1f92:	9288           	subl %a0,%d1
+    1f94:	0c84 0000 4000 	cmpil #16384,%d4
+    1f9a:	6e00 f5ba      	bgtw 1556 <draw_seg+0xfde>
+    1f9e:	2401           	movel %d1,%d2
+    1fa0:	e98a           	lsll #4,%d2
+    1fa2:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1fa4: R_68K_32	depth_inverse
+    1fa8:	d884           	addl %d4,%d4
+    1faa:	7000           	moveq #0,%d0
+    1fac:	3030 4800      	movew %a0@(0,%d4:l),%d0
+    1fb0:	6000 ea20      	braw 9d2 <draw_seg+0x45a>
+    1fb4:	7210           	moveq #16,%d1
+    1fb6:	2004           	movel %d4,%d0
+    1fb8:	d084           	addl %d4,%d0
+    1fba:	d080           	addl %d0,%d0
+    1fbc:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			1fbe: R_68K_32	divisor_inverse
+    1fc2:	2f70 0800 004c 	movel %a0@(0,%d0:l),%sp@(76)
+    1fc8:	93c9           	subal %a1,%a1
+    1fca:	2409           	movel %a1,%d2
+    1fcc:	302f 004e      	movew %sp@(78),%d0
+    1fd0:	c4c0           	muluw %d0,%d2
+    1fd2:	2042           	moveal %d2,%a0
+    1fd4:	242f 004c      	movel %sp@(76),%d2
+    1fd8:	4242           	clrw %d2
+    1fda:	4842           	swap %d2
+    1fdc:	2f42 0040      	movel %d2,%sp@(64)
+    1fe0:	2009           	movel %a1,%d0
+    1fe2:	c0c2           	muluw %d2,%d0
+    1fe4:	2240           	moveal %d0,%a1
+    1fe6:	347c 0010      	moveaw #16,%a2
+    1fea:	240a           	movel %a2,%d2
+    1fec:	302f 004e      	movew %sp@(78),%d0
+    1ff0:	c4c0           	muluw %d0,%d2
+    1ff2:	2442           	moveal %d2,%a2
+    1ff4:	7410           	moveq #16,%d2
+    1ff6:	302f 0042      	movew %sp@(66),%d0
+    1ffa:	c4c0           	muluw %d0,%d2
+    1ffc:	2008           	movel %a0,%d0
+    1ffe:	4240           	clrw %d0
+    2000:	4840           	swap %d0
+    2002:	2f40 0040      	movel %d0,%sp@(64)
+    2006:	2009           	movel %a1,%d0
+    2008:	0280 0000 ffff 	andil #65535,%d0
+    200e:	2040           	moveal %d0,%a0
+    2010:	d1ef 0040      	addal %sp@(64),%a0
+    2014:	200a           	movel %a2,%d0
+    2016:	0280 0000 ffff 	andil #65535,%d0
+    201c:	d088           	addl %a0,%d0
+    201e:	4240           	clrw %d0
+    2020:	4840           	swap %d0
+    2022:	2040           	moveal %d0,%a0
+    2024:	2009           	movel %a1,%d0
+    2026:	4240           	clrw %d0
+    2028:	4840           	swap %d0
+    202a:	2f40 0040      	movel %d0,%sp@(64)
+    202e:	200a           	movel %a2,%d0
+    2030:	4240           	clrw %d0
+    2032:	4840           	swap %d0
+    2034:	2240           	moveal %d0,%a1
+    2036:	202f 0040      	movel %sp@(64),%d0
+    203a:	d089           	addl %a1,%d0
+    203c:	d082           	addl %d2,%d0
+    203e:	2408           	movel %a0,%d2
+    2040:	d480           	addl %d0,%d2
+    2042:	2002           	movel %d2,%d0
+    2044:	0280 0000 ffff 	andil #65535,%d0
+    204a:	c0c4           	muluw %d4,%d0
+    204c:	2040           	moveal %d0,%a0
+    204e:	2002           	movel %d2,%d0
+    2050:	4240           	clrw %d0
+    2052:	4840           	swap %d0
+    2054:	c0c4           	muluw %d4,%d0
+    2056:	227c 0010 0000 	moveal #1048576,%a1
+    205c:	93c8           	subal %a0,%a1
+    205e:	4840           	swap %d0
+    2060:	4240           	clrw %d0
+    2062:	2049           	moveal %a1,%a0
+    2064:	91c0           	subal %d0,%a0
+    2066:	b1c4           	cmpal %d4,%a0
+    2068:	54c0           	scc %d0
+    206a:	4880           	extw %d0
+    206c:	3040           	moveaw %d0,%a0
+    206e:	2002           	movel %d2,%d0
+    2070:	9088           	subl %a0,%d0
+    2072:	2401           	movel %d1,%d2
+    2074:	e98a           	lsll #4,%d2
+    2076:	6000 e95a      	braw 9d2 <draw_seg+0x45a>
+    207a:	720e           	moveq #14,%d1
+    207c:	6000 eb80      	braw bfe <draw_seg+0x686>
+    2080:	7602           	moveq #2,%d3
+    2082:	6000 f5ae      	braw 1632 <draw_seg+0x10ba>
+    2086:	3888           	movew %a0,%a4@
+    2088:	3688           	movew %a0,%a3@
+    208a:	53b9 0000 0000 	subql #1,0 <edge_tracer_init>
+			208c: R_68K_32	.bss+0x231c
+    2090:	6000 f282      	braw 1314 <draw_seg+0xd9c>
+    2094:	202f 0054      	movel %sp@(84),%d0
+    2098:	d1af 0038      	addl %d0,%sp@(56)
+    209c:	222f 0050      	movel %sp@(80),%d1
+    20a0:	d3af 0034      	addl %d1,%sp@(52)
+    20a4:	54af 0044      	addql #2,%sp@(68)
+    20a8:	588c           	addql #4,%a4
+    20aa:	588b           	addql #4,%a3
+    20ac:	588a           	addql #4,%a2
+    20ae:	242f 0058      	movel %sp@(88),%d2
+    20b2:	b4af 0044      	cmpl %sp@(68),%d2
+    20b6:	6e00 f664      	bgtw 171c <draw_seg+0x11a4>
+    20ba:	6000 f95a      	braw 1a16 <draw_seg+0x149e>
+    20be:	3f4d 0048      	movew %a5,%sp@(72)
+    20c2:	2404           	movel %d4,%d2
+    20c4:	6000 f6d2      	braw 1798 <draw_seg+0x1220>
+    20c8:	ddc2           	addal %d2,%fp
+    20ca:	6000 f6ba      	braw 1786 <draw_seg+0x120e>
+    20ce:	2004           	movel %d4,%d0
+    20d0:	6000 f69e      	braw 1770 <draw_seg+0x11f8>
+    20d4:	ddc0           	addal %d0,%fp
+    20d6:	6000 f68a      	braw 1762 <draw_seg+0x11ea>
+    20da:	3a41           	moveaw %d1,%a5
+    20dc:	2809           	movel %a1,%d4
+    20de:	6000 f66c      	braw 174c <draw_seg+0x11d4>
+    20e2:	dbc0           	addal %d0,%a5
+    20e4:	6000 f656      	braw 173c <draw_seg+0x11c4>
+    20e8:	2608           	movel %a0,%d3
+    20ea:	3883           	movew %d3,%a4@
+    20ec:	3681           	movew %d1,%a3@
+    20ee:	b283           	cmpl %d3,%d1
+    20f0:	6e00 ee0e      	bgtw f00 <draw_seg+0x988>
+    20f4:	6000 f218      	braw 130e <draw_seg+0xd96>
+
+000020f8 <pixel_at>:
+    20f8:	2f02           	movel %d2,%sp@-
+    20fa:	202f 000c      	movel %sp@(12),%d0
+    20fe:	d080           	addl %d0,%d0
+    2100:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			2102: R_68K_32	tile_rows
+    2106:	7200           	moveq #0,%d1
+    2108:	3230 0800      	movew %a0@(0,%d0:l),%d1
+    210c:	202f 0008      	movel %sp@(8),%d0
+    2110:	d080           	addl %d0,%d0
+    2112:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			2114: R_68K_32	tile_columns
+    2118:	7400           	moveq #0,%d2
+    211a:	3430 0800      	movew %a0@(0,%d0:l),%d2
+    211e:	0681 0000 0000 	addil #0,%d1
+			2120: R_68K_32	tiles
+    2124:	2041           	moveal %d1,%a0
+    2126:	1030 2800      	moveb %a0@(0,%d2:l),%d0
+    212a:	0200 000f      	andib #15,%d0
+    212e:	241f           	movel %sp@+,%d2
+    2130:	4e75           	rts
+
+00002132 <render_options>:
+    2132:	4fef ff48      	lea %sp@(-184),%sp
+    2136:	48e7 3f3e      	moveml %d2-%d7/%a2-%fp,%sp@-
+    213a:	206f 00e8      	moveal %sp@(232),%a0
+    213e:	3c39 0000 0000 	movew 0 <edge_tracer_init>,%d6
+			2140: R_68K_32	map_info+0xe
+    2144:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			2146: R_68K_32	render_stats
+    214a:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			214c: R_68K_32	render_stats+0x4
+    2150:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			2152: R_68K_32	render_stats+0x8
+    2156:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			2158: R_68K_32	render_stats+0xc
+    215c:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			215e: R_68K_32	render_stats+0x10
+    2162:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			2164: R_68K_32	render_stats+0x14
+    2168:	42b9 0000 0000 	clrl 0 <edge_tracer_init>
+			216a: R_68K_32	render_stats+0x18
+    216e:	2a10           	movel %a0@,%d5
+    2170:	6b00 0ab8      	bmiw 2c2a <render_options+0xaf8>
+    2174:	e085           	asrl #8,%d5
+    2176:	23c5 0000 0000 	movel %d5,0 <edge_tracer_init>
+			2178: R_68K_32	.bss+0x2348
+    217c:	2028 0004      	movel %a0@(4),%d0
+    2180:	6b00 097a      	bmiw 2afc <render_options+0x9ca>
+    2184:	2800           	movel %d0,%d4
+    2186:	e084           	asrl #8,%d4
+    2188:	23c4 0000 0000 	movel %d4,0 <edge_tracer_init>
+			218a: R_68K_32	.bss+0x2344
+    218e:	3028 0008      	movew %a0@(8),%d0
+    2192:	2200           	movel %d0,%d1
+    2194:	0281 0000 03ff 	andil #1023,%d1
+    219a:	d281           	addl %d1,%d1
+    219c:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			219e: R_68K_32	cos_table
+    21a2:	3f71 1800 0050 	movew %a1@(0,%d1:l),%sp@(80)
+    21a8:	326f 0050      	moveaw %sp@(80),%a1
+    21ac:	2f49 0054      	movel %a1,%sp@(84)
+    21b0:	23c9 0000 0000 	movel %a1,0 <edge_tracer_init>
+			21b2: R_68K_32	.bss+0x233c
+    21b6:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			21b8: R_68K_32	sin_table
+    21bc:	3f71 1800 0052 	movew %a1@(0,%d1:l),%sp@(82)
+    21c2:	386f 0052      	moveaw %sp@(82),%a4
+    21c6:	2f4c 0058      	movel %a4,%sp@(88)
+    21ca:	23cc 0000 0000 	movel %a4,0 <edge_tracer_init>
+			21cc: R_68K_32	.bss+0x2338
+    21d0:	3205           	movew %d5,%d1
+    21d2:	48c1           	extl %d1
+    21d4:	2401           	movel %d1,%d2
+    21d6:	362f 0050      	movew %sp@(80),%d3
+    21da:	c5c3           	mulsw %d3,%d2
+    21dc:	3244           	moveaw %d4,%a1
+    21de:	2609           	movel %a1,%d3
+    21e0:	3e2f 0052      	movew %sp@(82),%d7
+    21e4:	c7c7           	mulsw %d7,%d3
+    21e6:	d682           	addl %d2,%d3
+    21e8:	2f43 0044      	movel %d3,%sp@(68)
+    21ec:	23c3 0000 0000 	movel %d3,0 <edge_tracer_init>
+			21ee: R_68K_32	.bss+0x2334
+    21f2:	2409           	movel %a1,%d2
+    21f4:	362f 0050      	movew %sp@(80),%d3
+    21f8:	c5c3           	mulsw %d3,%d2
+    21fa:	c3c7           	mulsw %d7,%d1
+    21fc:	9481           	subl %d1,%d2
+    21fe:	2f42 0048      	movel %d2,%sp@(72)
+    2202:	23c2 0000 0000 	movel %d2,0 <edge_tracer_init>
+			2204: R_68K_32	.bss+0x2330
+    2208:	3200           	movew %d0,%d1
+    220a:	0241 00ff      	andiw #255,%d1
+    220e:	c2f9 0000 0000 	muluw 0 <edge_tracer_init>,%d1
+			2210: R_68K_32	map_rotation_stride
+    2214:	e789           	lsll #3,%d1
+    2216:	0681 0000 0000 	addil #0,%d1
+			2218: R_68K_32	map_rotations
+    221c:	2f41 003e      	movel %d1,%sp@(62)
+    2220:	23c1 0000 0000 	movel %d1,0 <edge_tracer_init>
+			2222: R_68K_32	.bss+0x232c
+    2226:	e048           	lsrw #8,%d0
+    2228:	3e00           	movew %d0,%d7
+    222a:	0247 0001      	andiw #1,%d7
+    222e:	3f47 004e      	movew %d7,%sp@(78)
+    2232:	7201           	moveq #1,%d1
+    2234:	c280           	andl %d0,%d1
+    2236:	23c1 0000 0000 	movel %d1,0 <edge_tracer_init>
+			2238: R_68K_32	.bss+0x2328
+    223c:	3400           	movew %d0,%d2
+    223e:	0242 0002      	andiw #2,%d2
+    2242:	3f42 0042      	movew %d2,%sp@(66)
+    2246:	56c1           	sne %d1
+    2248:	4881           	extw %d1
+    224a:	48c1           	extl %d1
+    224c:	4481           	negl %d1
+    224e:	23c1 0000 0000 	movel %d1,0 <edge_tracer_init>
+			2250: R_68K_32	.bss+0x2324
+    2254:	5240           	addqw #1,%d0
+    2256:	0240 0002      	andiw #2,%d0
+    225a:	3f40 004c      	movew %d0,%sp@(76)
+    225e:	56c0           	sne %d0
+    2260:	4880           	extw %d0
+    2262:	48c0           	extl %d0
+    2264:	4480           	negl %d0
+    2266:	23c0 0000 0000 	movel %d0,0 <edge_tracer_init>
+			2268: R_68K_32	.bss+0x2320
+    226c:	7000           	moveq #0,%d0
+    226e:	3028 000a      	movew %a0@(10),%d0
+    2272:	2200           	movel %d0,%d1
+    2274:	d280           	addl %d0,%d1
+    2276:	d081           	addl %d1,%d0
+    2278:	d080           	addl %d0,%d0
+    227a:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			227c: R_68K_32	map_sectors
+    2280:	3030 0800      	movew %a0@(0,%d0:l),%d0
+    2284:	48c0           	extl %d0
+    2286:	7628           	moveq #40,%d3
+    2288:	d680           	addl %d0,%d3
+    228a:	23c3 0000 0000 	movel %d3,0 <edge_tracer_init>
+			228c: R_68K_32	.bss+0x2340
+    2290:	7e28           	moveq #40,%d7
+    2292:	23c7 0000 0000 	movel %d7,0 <edge_tracer_init>
+			2294: R_68K_32	.bss+0x231c
+    2298:	49f9 0000 0000 	lea 0 <edge_tracer_init>,%a4
+			229a: R_68K_32	.bss+0x23ec
+    229e:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			22a0: R_68K_32	.bss+0x234c
+    22a4:	224a           	moveal %a2,%a1
+    22a6:	204c           	moveal %a4,%a0
+    22a8:	4258           	clrw %a0@+
+    22aa:	32fc 0070      	movew #112,%a1@+
+    22ae:	b1fc 0000 0000 	cmpal #0,%a0
+			22b0: R_68K_32	.bss+0x248c
+    22b4:	66f2           	bnes 22a8 <render_options+0x176>
+    22b6:	7400           	moveq #0,%d2
+    22b8:	42af 0036      	clrl %sp@(54)
+    22bc:	47fa e2ba      	lea %pc@(578 <draw_seg>),%a3
+    22c0:	2f4a 005c      	movel %a2,%sp@(92)
+    22c4:	2f4c 0060      	movel %a4,%sp@(96)
+    22c8:	4a46           	tstw %d6
+    22ca:	6d00 0292      	bltw 255e <render_options+0x42c>
+    22ce:	4aaf 00f0      	tstl %sp@(240)
+    22d2:	6700 030a      	beqw 25de <render_options+0x4ac>
+    22d6:	7000           	moveq #0,%d0
+    22d8:	3006           	movew %d6,%d0
+    22da:	e988           	lsll #4,%d0
+    22dc:	2040           	moveal %d0,%a0
+    22de:	d1fc 0000 0000 	addal #0,%a0
+			22e0: R_68K_32	map_node_bounds
+    22e4:	3250           	moveaw %a0@,%a1
+    22e6:	3468 0002      	moveaw %a0@(2),%a2
+    22ea:	b3c5           	cmpal %d5,%a1
+    22ec:	6f00 028e      	blew 257c <render_options+0x44a>
+    22f0:	2009           	movel %a1,%d0
+    22f2:	9085           	subl %d5,%d0
+    22f4:	b5c4           	cmpal %d4,%a2
+    22f6:	6f00 06e2      	blew 29da <render_options+0x8a8>
+    22fa:	220a           	movel %a2,%d1
+    22fc:	9284           	subl %d4,%d1
+    22fe:	0c80 0000 0320 	cmpil #800,%d0
+    2304:	6e00 0296      	bgtw 259c <render_options+0x46a>
+    2308:	0c81 0000 0320 	cmpil #800,%d1
+    230e:	6e00 028c      	bgtw 259c <render_options+0x46a>
+    2312:	3e00           	movew %d0,%d7
+    2314:	3601           	movew %d1,%d3
+    2316:	c1c7           	mulsw %d7,%d0
+    2318:	c3c3           	mulsw %d3,%d1
+    231a:	d081           	addl %d1,%d0
+    231c:	0c80 0009 c400 	cmpil #640000,%d0
+    2322:	6e00 0278      	bgtw 259c <render_options+0x46a>
+    2326:	4aaf 00f0      	tstl %sp@(240)
+    232a:	6700 02ac      	beqw 25d8 <render_options+0x4a6>
+    232e:	4a82           	tstl %d2
+    2330:	6700 02a6      	beqw 25d8 <render_options+0x4a6>
+    2334:	3a68 0006      	moveaw %a0@(6),%a5
+    2338:	3c68 0004      	moveaw %a0@(4),%fp
+    233c:	b3c5           	cmpal %d5,%a1
+    233e:	6f00 0772      	blew 2ab2 <render_options+0x980>
+    2342:	2f4d 003a      	movel %a5,%sp@(58)
+    2346:	220a           	movel %a2,%d1
+    2348:	b5c4           	cmpal %d4,%a2
+    234a:	6e00 077c      	bgtw 2ac8 <render_options+0x996>
+    234e:	bbc4           	cmpal %d4,%a5
+    2350:	6c00 0900      	bgew 2c52 <render_options+0xb20>
+    2354:	2e0e           	movel %fp,%d7
+    2356:	2009           	movel %a1,%d0
+    2358:	bdc0           	cmpal %d0,%fp
+    235a:	57c0           	seq %d0
+    235c:	4880           	extw %d0
+    235e:	48c0           	extl %d0
+    2360:	4480           	negl %d0
+    2362:	d080           	addl %d0,%d0
+    2364:	bbc1           	cmpal %d1,%a5
+    2366:	57c1           	seq %d1
+    2368:	4881           	extw %d1
+    236a:	3841           	moveaw %d1,%a4
+    236c:	908c           	subl %a4,%d0
+    236e:	5880           	addql #4,%d0
+    2370:	d080           	addl %d0,%d0
+    2372:	3030 0800      	movew %a0@(0,%d0:l),%d0
+    2376:	0280 0000 ffff 	andil #65535,%d0
+    237c:	e788           	lsll #3,%d0
+    237e:	286f 003e      	moveal %sp@(62),%a4
+    2382:	d9c0           	addal %d0,%a4
+    2384:	2214           	movel %a4@,%d1
+    2386:	202c 0004      	movel %a4@(4),%d0
+    238a:	4a6f 004e      	tstw %sp@(78)
+    238e:	6606           	bnes 2396 <render_options+0x264>
+    2390:	2401           	movel %d1,%d2
+    2392:	2200           	movel %d0,%d1
+    2394:	2002           	movel %d2,%d0
+    2396:	4a6f 0042      	tstw %sp@(66)
+    239a:	6702           	beqs 239e <render_options+0x26c>
+    239c:	4480           	negl %d0
+    239e:	4a6f 004c      	tstw %sp@(76)
+    23a2:	6702           	beqs 23a6 <render_options+0x274>
+    23a4:	4481           	negl %d1
+    23a6:	90af 0044      	subl %sp@(68),%d0
+    23aa:	2400           	movel %d0,%d2
+    23ac:	d482           	addl %d2,%d2
+    23ae:	9582           	subxl %d2,%d2
+    23b0:	0282 0000 03ff 	andil #1023,%d2
+    23b6:	d480           	addl %d0,%d2
+    23b8:	2602           	movel %d2,%d3
+    23ba:	700a           	moveq #10,%d0
+    23bc:	e0a3           	asrl %d0,%d3
+    23be:	bdc7           	cmpal %d7,%fp
+    23c0:	57c0           	seq %d0
+    23c2:	4880           	extw %d0
+    23c4:	48c0           	extl %d0
+    23c6:	4480           	negl %d0
+    23c8:	d080           	addl %d0,%d0
+    23ca:	bbef 003a      	cmpal %sp@(58),%a5
+    23ce:	57c2           	seq %d2
+    23d0:	4882           	extw %d2
+    23d2:	3842           	moveaw %d2,%a4
+    23d4:	908c           	subl %a4,%d0
+    23d6:	5880           	addql #4,%d0
+    23d8:	d080           	addl %d0,%d0
+    23da:	3030 0800      	movew %a0@(0,%d0:l),%d0
+    23de:	0280 0000 ffff 	andil #65535,%d0
+    23e4:	e788           	lsll #3,%d0
+    23e6:	206f 003e      	moveal %sp@(62),%a0
+    23ea:	d1c0           	addal %d0,%a0
+    23ec:	2e10           	movel %a0@,%d7
+    23ee:	2028 0004      	movel %a0@(4),%d0
+    23f2:	4a6f 004e      	tstw %sp@(78)
+    23f6:	6606           	bnes 23fe <render_options+0x2cc>
+    23f8:	2047           	moveal %d7,%a0
+    23fa:	2e00           	movel %d0,%d7
+    23fc:	2008           	movel %a0,%d0
+    23fe:	4a6f 0042      	tstw %sp@(66)
+    2402:	6702           	beqs 2406 <render_options+0x2d4>
+    2404:	4480           	negl %d0
+    2406:	4a6f 004c      	tstw %sp@(76)
+    240a:	6702           	beqs 240e <render_options+0x2dc>
+    240c:	4487           	negl %d7
+    240e:	4a83           	tstl %d3
+    2410:	6f00 0192      	blew 25a4 <render_options+0x472>
+    2414:	90af 0044      	subl %sp@(68),%d0
+    2418:	2400           	movel %d0,%d2
+    241a:	d482           	addl %d2,%d2
+    241c:	9582           	subxl %d2,%d2
+    241e:	0282 0000 03ff 	andil #1023,%d2
+    2424:	d480           	addl %d0,%d2
+    2426:	700a           	moveq #10,%d0
+    2428:	e0a2           	asrl %d0,%d2
+    242a:	4a82           	tstl %d2
+    242c:	6f00 0176      	blew 25a4 <render_options+0x472>
+    2430:	2001           	movel %d1,%d0
+    2432:	90af 0048      	subl %sp@(72),%d0
+    2436:	2200           	movel %d0,%d1
+    2438:	d281           	addl %d1,%d1
+    243a:	9381           	subxl %d1,%d1
+    243c:	0281 0000 03ff 	andil #1023,%d1
+    2442:	d280           	addl %d0,%d1
+    2444:	700a           	moveq #10,%d0
+    2446:	e0a1           	asrl %d0,%d1
+    2448:	2001           	movel %d1,%d0
+    244a:	d081           	addl %d1,%d0
+    244c:	d080           	addl %d0,%d0
+    244e:	d280           	addl %d0,%d1
+    2450:	e789           	lsll #3,%d1
+    2452:	2041           	moveal %d1,%a0
+    2454:	2f41 003a      	movel %d1,%sp@(58)
+    2458:	6b00 0800      	bmiw 2c5a <render_options+0xb28>
+    245c:	7001           	moveq #1,%d0
+    245e:	b083           	cmpl %d3,%d0
+    2460:	6722           	beqs 2484 <render_options+0x352>
+    2462:	0c83 0001 0000 	cmpil #65536,%d3
+    2468:	6700 0a34      	beqw 2e9e <render_options+0xd6c>
+    246c:	0c83 0000 ffff 	cmpil #65535,%d3
+    2472:	6300 088e      	blsw 2d02 <render_options+0xbd0>
+    2476:	2f03           	movel %d3,%sp@-
+    2478:	2f01           	movel %d1,%sp@-
+    247a:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			247c: R_68K_32	__udivsi3
+    2480:	508f           	addql #8,%sp
+    2482:	2200           	movel %d0,%d1
+    2484:	2007           	movel %d7,%d0
+    2486:	90af 0048      	subl %sp@(72),%d0
+    248a:	7628           	moveq #40,%d3
+    248c:	9681           	subl %d1,%d3
+    248e:	2e00           	movel %d0,%d7
+    2490:	de87           	addl %d7,%d7
+    2492:	9f87           	subxl %d7,%d7
+    2494:	0287 0000 03ff 	andil #1023,%d7
+    249a:	de80           	addl %d0,%d7
+    249c:	700a           	moveq #10,%d0
+    249e:	e0a7           	asrl %d0,%d7
+    24a0:	2007           	movel %d7,%d0
+    24a2:	d087           	addl %d7,%d0
+    24a4:	d080           	addl %d0,%d0
+    24a6:	de80           	addl %d0,%d7
+    24a8:	e78f           	lsll #3,%d7
+    24aa:	2047           	moveal %d7,%a0
+    24ac:	2f47 003a      	movel %d7,%sp@(58)
+    24b0:	6b00 080e      	bmiw 2cc0 <render_options+0xb8e>
+    24b4:	7001           	moveq #1,%d0
+    24b6:	b082           	cmpl %d2,%d0
+    24b8:	672a           	beqs 24e4 <render_options+0x3b2>
+    24ba:	0c82 0001 0000 	cmpil #65536,%d2
+    24c0:	6700 09e4      	beqw 2ea6 <render_options+0xd74>
+    24c4:	0c82 0000 ffff 	cmpil #65535,%d2
+    24ca:	6300 0900      	blsw 2dcc <render_options+0xc9a>
+    24ce:	2f02           	movel %d2,%sp@-
+    24d0:	2f07           	movel %d7,%sp@-
+    24d2:	2f41 003a      	movel %d1,%sp@(58)
+    24d6:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			24d8: R_68K_32	__udivsi3
+    24dc:	508f           	addql #8,%sp
+    24de:	2e00           	movel %d0,%d7
+    24e0:	222f 0032      	movel %sp@(50),%d1
+    24e4:	7028           	moveq #40,%d0
+    24e6:	9087           	subl %d7,%d0
+    24e8:	be81           	cmpl %d1,%d7
+    24ea:	6e06           	bgts 24f2 <render_options+0x3c0>
+    24ec:	2200           	movel %d0,%d1
+    24ee:	2003           	movel %d3,%d0
+    24f0:	2601           	movel %d1,%d3
+    24f2:	5683           	addql #3,%d3
+    24f4:	7250           	moveq #80,%d1
+    24f6:	b283           	cmpl %d3,%d1
+    24f8:	6c00 05ac      	bgew 2aa6 <render_options+0x974>
+    24fc:	7650           	moveq #80,%d3
+    24fe:	5580           	subql #2,%d0
+    2500:	7450           	moveq #80,%d2
+    2502:	b480           	cmpl %d0,%d2
+    2504:	6c00 0594      	bgew 2a9a <render_options+0x968>
+    2508:	7050           	moveq #80,%d0
+    250a:	7efe           	moveq #-2,%d7
+    250c:	c087           	andl %d7,%d0
+    250e:	b083           	cmpl %d3,%d0
+    2510:	6c24           	bges 2536 <render_options+0x404>
+    2512:	2040           	moveal %d0,%a0
+    2514:	d1c0           	addal %d0,%a0
+    2516:	2248           	moveal %a0,%a1
+    2518:	d3fc 0000 0000 	addal #0,%a1
+			251a: R_68K_32	.bss+0x23ec
+    251e:	d1fc 0000 0000 	addal #0,%a0
+			2520: R_68K_32	.bss+0x234c
+    2524:	3210           	movew %a0@,%d1
+    2526:	b251           	cmpw %a1@,%d1
+    2528:	6e00 00ae      	bgtw 25d8 <render_options+0x4a6>
+    252c:	5480           	addql #2,%d0
+    252e:	5889           	addql #4,%a1
+    2530:	5888           	addql #4,%a0
+    2532:	b083           	cmpl %d3,%d0
+    2534:	6dee           	blts 2524 <render_options+0x3f2>
+    2536:	4aaf 0036      	tstl %sp@(54)
+    253a:	6700 029e      	beqw 27da <render_options+0x6a8>
+    253e:	4ab9 0000 0000 	tstl 0 <edge_tracer_init>
+			2540: R_68K_32	.bss+0x231c
+    2544:	6700 0294      	beqw 27da <render_options+0x6a8>
+    2548:	53af 0036      	subql #1,%sp@(54)
+    254c:	202f 0036      	movel %sp@(54),%d0
+    2550:	d080           	addl %d0,%d0
+    2552:	3c37 0864      	movew %sp@(64,%d0:l),%d6
+    2556:	7401           	moveq #1,%d2
+    2558:	4a46           	tstw %d6
+    255a:	6c00 fd72      	bgew 22ce <render_options+0x19c>
+    255e:	2006           	movel %d6,%d0
+    2560:	0280 0000 7fff 	andil #32767,%d0
+    2566:	e988           	lsll #4,%d0
+    2568:	2040           	moveal %d0,%a0
+    256a:	d1fc 0000 0000 	addal #0,%a0
+			256c: R_68K_32	map_leaf_bounds
+    2570:	3250           	moveaw %a0@,%a1
+    2572:	3468 0002      	moveaw %a0@(2),%a2
+    2576:	b3c5           	cmpal %d5,%a1
+    2578:	6e00 fd76      	bgtw 22f0 <render_options+0x1be>
+    257c:	3868 0004      	moveaw %a0@(4),%a4
+    2580:	b9c5           	cmpal %d5,%a4
+    2582:	6d00 0484      	bltw 2a08 <render_options+0x8d6>
+    2586:	b5c4           	cmpal %d4,%a2
+    2588:	6f00 04fc      	blew 2a86 <render_options+0x954>
+    258c:	220a           	movel %a2,%d1
+    258e:	9284           	subl %d4,%d1
+    2590:	7000           	moveq #0,%d0
+    2592:	0c81 0000 0320 	cmpil #800,%d1
+    2598:	6f00 fd78      	blew 2312 <render_options+0x1e0>
+    259c:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			259e: R_68K_32	render_stats+0x18
+    25a2:	6092           	bras 2536 <render_options+0x404>
+    25a4:	4aaf 0054      	tstl %sp@(84)
+    25a8:	6d02           	blts 25ac <render_options+0x47a>
+    25aa:	224e           	moveal %fp,%a1
+    25ac:	93c5           	subal %d5,%a1
+    25ae:	4aaf 0058      	tstl %sp@(88)
+    25b2:	6d02           	blts 25b6 <render_options+0x484>
+    25b4:	244d           	moveal %a5,%a2
+    25b6:	3249           	moveaw %a1,%a1
+    25b8:	2009           	movel %a1,%d0
+    25ba:	322f 0050      	movew %sp@(80),%d1
+    25be:	c1c1           	mulsw %d1,%d0
+    25c0:	95c4           	subal %d4,%a2
+    25c2:	344a           	moveaw %a2,%a2
+    25c4:	220a           	movel %a2,%d1
+    25c6:	342f 0052      	movew %sp@(82),%d2
+    25ca:	c3c2           	mulsw %d2,%d1
+    25cc:	d081           	addl %d1,%d0
+    25ce:	0c80 0000 03ff 	cmpil #1023,%d0
+    25d4:	6f00 ff60      	blew 2536 <render_options+0x404>
+    25d8:	4a46           	tstw %d6
+    25da:	6d00 032e      	bltw 290a <render_options+0x7d8>
+    25de:	0286 0000 ffff 	andil #65535,%d6
+    25e4:	2046           	moveal %d6,%a0
+    25e6:	d1c6           	addal %d6,%a0
+    25e8:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			25ea: R_68K_32	map_node_packet
+    25ee:	4a71 8800      	tstw %a1@(0,%a0:l)
+    25f2:	6700 0362      	beqw 2956 <render_options+0x824>
+    25f6:	7600           	moveq #0,%d3
+    25f8:	3630 9800      	movew %a0@(0,%a1:l),%d3
+    25fc:	5383           	subql #1,%d3
+    25fe:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			2600: R_68K_32	map_stair_packets
+    2604:	2203           	movel %d3,%d1
+    2606:	d283           	addl %d3,%d1
+    2608:	2001           	movel %d1,%d0
+    260a:	d083           	addl %d3,%d0
+    260c:	d080           	addl %d0,%d0
+    260e:	d080           	addl %d0,%d0
+    2610:	4a72 0804      	tstw %a2@(4,%d0:l)
+    2614:	6700 045e      	beqw 2a74 <render_options+0x942>
+    2618:	2244           	moveal %d4,%a1
+    261a:	2001           	movel %d1,%d0
+    261c:	d083           	addl %d3,%d0
+    261e:	d080           	addl %d0,%d0
+    2620:	d080           	addl %d0,%d0
+    2622:	3872 0800      	moveaw %a2@(0,%d0:l),%a4
+    2626:	b3cc           	cmpal %a4,%a1
+    2628:	6d00 0428      	bltw 2a52 <render_options+0x920>
+    262c:	3872 0802      	moveaw %a2@(2,%d0:l),%a4
+    2630:	b9c9           	cmpal %a1,%a4
+    2632:	6c00 0322      	bgew 2956 <render_options+0x824>
+    2636:	327c 0001      	moveaw #1,%a1
+    263a:	e98e           	lsll #4,%d6
+    263c:	2846           	moveal %d6,%a4
+    263e:	d9fc 0000 0000 	addal #0,%a4
+			2640: R_68K_32	map_node_bounds+0x8
+    2644:	0686 0000 0000 	addil #0,%d6
+			2646: R_68K_32	map_node_bounds+0x10
+    264a:	3e2f 004c      	movew %sp@(76),%d7
+    264e:	2046           	moveal %d6,%a0
+    2650:	3c2f 004e      	movew %sp@(78),%d6
+    2654:	2a41           	moveal %d1,%a5
+    2656:	7000           	moveq #0,%d0
+    2658:	301c           	movew %a4@+,%d0
+    265a:	e788           	lsll #3,%d0
+    265c:	2c6f 003e      	moveal %sp@(62),%fp
+    2660:	ddc0           	addal %d0,%fp
+    2662:	2216           	movel %fp@,%d1
+    2664:	242e 0004      	movel %fp@(4),%d2
+    2668:	4a46           	tstw %d6
+    266a:	6606           	bnes 2672 <render_options+0x540>
+    266c:	2001           	movel %d1,%d0
+    266e:	2202           	movel %d2,%d1
+    2670:	2400           	movel %d0,%d2
+    2672:	4a6f 0042      	tstw %sp@(66)
+    2676:	6702           	beqs 267a <render_options+0x548>
+    2678:	4482           	negl %d2
+    267a:	4a47           	tstw %d7
+    267c:	6702           	beqs 2680 <render_options+0x54e>
+    267e:	4481           	negl %d1
+    2680:	94af 0044      	subl %sp@(68),%d2
+    2684:	2002           	movel %d2,%d0
+    2686:	d080           	addl %d0,%d0
+    2688:	9180           	subxl %d0,%d0
+    268a:	0280 0000 03ff 	andil #1023,%d0
+    2690:	d082           	addl %d2,%d0
+    2692:	740a           	moveq #10,%d2
+    2694:	e4a0           	asrl %d2,%d0
+    2696:	92af 0048      	subl %sp@(72),%d1
+    269a:	2401           	movel %d1,%d2
+    269c:	d482           	addl %d2,%d2
+    269e:	9582           	subxl %d2,%d2
+    26a0:	0282 0000 03ff 	andil #1023,%d2
+    26a6:	d481           	addl %d1,%d2
+    26a8:	720a           	moveq #10,%d1
+    26aa:	e2a2           	asrl %d1,%d2
+    26ac:	7203           	moveq #3,%d1
+    26ae:	b280           	cmpl %d0,%d1
+    26b0:	6c00 041e      	bgew 2ad0 <render_options+0x99e>
+    26b4:	2c40           	moveal %d0,%fp
+    26b6:	ddc2           	addal %d2,%fp
+    26b8:	b28e           	cmpl %fp,%d1
+    26ba:	6c00 0414      	bgew 2ad0 <render_options+0x99e>
+    26be:	9082           	subl %d2,%d0
+    26c0:	b280           	cmpl %d0,%d1
+    26c2:	6c00 040c      	bgew 2ad0 <render_options+0x99e>
+    26c6:	b1cc           	cmpal %a4,%a0
+    26c8:	668c           	bnes 2656 <render_options+0x524>
+    26ca:	220d           	movel %a5,%d1
+    26cc:	7401           	moveq #1,%d2
+    26ce:	4842           	swap %d2
+    26d0:	2041           	moveal %d1,%a0
+    26d2:	d1c3           	addal %d3,%a0
+    26d4:	d1c8           	addal %a0,%a0
+    26d6:	2008           	movel %a0,%d0
+    26d8:	d088           	addl %a0,%d0
+    26da:	3032 0806      	movew %a2@(6,%d0:l),%d0
+    26de:	7600           	moveq #0,%d3
+    26e0:	3600           	movew %d0,%d3
+    26e2:	2f43 003a      	movel %d3,%sp@(58)
+    26e6:	7600           	moveq #0,%d3
+    26e8:	4a40           	tstw %d0
+    26ea:	6700 fe4a      	beqw 2536 <render_options+0x404>
+    26ee:	41f1 8804      	lea %a1@(4,%a0:l),%a0
+    26f2:	2c08           	movel %a0,%d6
+    26f4:	dc88           	addl %a0,%d6
+    26f6:	2a43           	moveal %d3,%a5
+    26f8:	2602           	movel %d2,%d3
+    26fa:	4ab9 0000 0000 	tstl 0 <edge_tracer_init>
+			26fc: R_68K_32	.bss+0x231c
+    2700:	6700 00d8      	beqw 27da <render_options+0x6a8>
+    2704:	7000           	moveq #0,%d0
+    2706:	3032 6800      	movew %a2@(0,%d6:l),%d0
+    270a:	41f5 0800      	lea %a5@(0,%d0:l),%a0
+    270e:	43f0 8800      	lea %a0@(0,%a0:l),%a1
+    2712:	2209           	movel %a1,%d1
+    2714:	d288           	addl %a0,%d1
+    2716:	d281           	addl %d1,%d1
+    2718:	49f9 0000 0000 	lea 0 <edge_tracer_init>,%a4
+			271a: R_68K_32	map_stair_leaves
+    271e:	3234 1800      	movew %a4@(0,%d1:l),%d1
+    2722:	0281 0000 ffff 	andil #65535,%d1
+    2728:	49f9 0000 0000 	lea 0 <edge_tracer_init>,%a4
+			272a: R_68K_32	map_leaf_bounds
+    272e:	e989           	lsll #4,%d1
+    2730:	3034 1800      	movew %a4@(0,%d1:l),%d0
+    2734:	48c0           	extl %d0
+    2736:	4df4 1800      	lea %a4@(0,%d1:l),%fp
+    273a:	342e 0002      	movew %fp@(2),%d2
+    273e:	48c2           	extl %d2
+    2740:	b085           	cmpl %d5,%d0
+    2742:	6f00 0188      	blew 28cc <render_options+0x79a>
+    2746:	9085           	subl %d5,%d0
+    2748:	b484           	cmpl %d4,%d2
+    274a:	6f00 019a      	blew 28e6 <render_options+0x7b4>
+    274e:	2202           	movel %d2,%d1
+    2750:	9284           	subl %d4,%d1
+    2752:	0c80 0000 0320 	cmpil #800,%d0
+    2758:	6e00 015e      	bgtw 28b8 <render_options+0x786>
+    275c:	0c81 0000 0320 	cmpil #800,%d1
+    2762:	6e00 0154      	bgtw 28b8 <render_options+0x786>
+    2766:	3e00           	movew %d0,%d7
+    2768:	3401           	movew %d1,%d2
+    276a:	c1c7           	mulsw %d7,%d0
+    276c:	c3c2           	mulsw %d2,%d1
+    276e:	d081           	addl %d1,%d0
+    2770:	0c80 0009 c400 	cmpil #640000,%d0
+    2776:	6e00 0140      	bgtw 28b8 <render_options+0x786>
+    277a:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			277c: R_68K_32	render_stats
+    2780:	2009           	movel %a1,%d0
+    2782:	d088           	addl %a0,%d0
+    2784:	d080           	addl %d0,%d0
+    2786:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			2788: R_68K_32	map_stair_leaves
+    278c:	d1c0           	addal %d0,%a0
+    278e:	3028 0004      	movew %a0@(4),%d0
+    2792:	7e00           	moveq #0,%d7
+    2794:	3e00           	movew %d0,%d7
+    2796:	672e           	beqs 27c6 <render_options+0x694>
+    2798:	9dce           	subal %fp,%fp
+    279a:	49f9 0000 0000 	lea 0 <edge_tracer_init>,%a4
+			279c: R_68K_32	map_stair_segs
+    27a0:	7400           	moveq #0,%d2
+    27a2:	3428 0002      	movew %a0@(2),%d2
+    27a6:	2002           	movel %d2,%d0
+    27a8:	d08e           	addl %fp,%d0
+    27aa:	d080           	addl %d0,%d0
+    27ac:	2203           	movel %d3,%d1
+    27ae:	8274 0800      	orw %a4@(0,%d0:l),%d1
+    27b2:	2f01           	movel %d1,%sp@-
+    27b4:	4e93           	jsr %a3@
+    27b6:	528e           	addql #1,%fp
+    27b8:	588f           	addql #4,%sp
+    27ba:	be8e           	cmpl %fp,%d7
+    27bc:	6708           	beqs 27c6 <render_options+0x694>
+    27be:	4ab9 0000 0000 	tstl 0 <edge_tracer_init>
+			27c0: R_68K_32	.bss+0x231c
+    27c4:	66e0           	bnes 27a6 <render_options+0x674>
+    27c6:	528d           	addql #1,%a5
+    27c8:	bbef 003a      	cmpal %sp@(58),%a5
+    27cc:	6700 fd68      	beqw 2536 <render_options+0x404>
+    27d0:	4ab9 0000 0000 	tstl 0 <edge_tracer_init>
+			27d2: R_68K_32	.bss+0x231c
+    27d6:	6600 ff2c      	bnew 2704 <render_options+0x5d2>
+    27da:	246f 005c      	moveal %sp@(92),%a2
+    27de:	286f 0060      	moveal %sp@(96),%a4
+    27e2:	47f9 0000 0000 	lea 0 <edge_tracer_init>,%a3
+			27e4: R_68K_32	tile_columns
+    27e8:	4bf9 0000 0000 	lea 0 <edge_tracer_init>,%a5
+			27ea: R_68K_32	tile_rows
+    27ee:	243c 0000 1111 	movel #4369,%d2
+    27f4:	3052           	moveaw %a2@,%a0
+    27f6:	3214           	movew %a4@,%d1
+    27f8:	3241           	moveaw %d1,%a1
+    27fa:	b3c8           	cmpal %a0,%a1
+    27fc:	6c00 00a0      	bgew 289e <render_options+0x76c>
+    2800:	91c9           	subal %a1,%a0
+    2802:	2008           	movel %a0,%d0
+    2804:	d088           	addl %a0,%d0
+    2806:	d1b9 0000 0000 	addl %d0,0 <edge_tracer_init>
+			2808: R_68K_32	render_stats+0xc
+    280c:	7007           	moveq #7,%d0
+    280e:	c280           	andl %d0,%d1
+    2810:	d3c9           	addal %a1,%a1
+    2812:	7600           	moveq #0,%d3
+    2814:	3631 d800      	movew %a1@(0,%a5:l),%d3
+    2818:	2243           	moveal %d3,%a1
+    281a:	7000           	moveq #0,%d0
+    281c:	3013           	movew %a3@,%d0
+    281e:	d3c0           	addal %d0,%a1
+    2820:	d3fc 0000 0000 	addal #0,%a1
+			2822: R_68K_32	tiles
+    2826:	7e03           	moveq #3,%d7
+    2828:	be88           	cmpl %a0,%d7
+    282a:	6d0c           	blts 2838 <render_options+0x706>
+    282c:	2001           	movel %d1,%d0
+    282e:	d088           	addl %a0,%d0
+    2830:	7608           	moveq #8,%d3
+    2832:	b680           	cmpl %d0,%d3
+    2834:	6c00 01da      	bgew 2a10 <render_options+0x8de>
+    2838:	2008           	movel %a0,%d0
+    283a:	4a41           	tstw %d1
+    283c:	6700 001e      	beqw 285c <render_options+0x72a>
+    2840:	3282           	movew %d2,%a1@
+    2842:	5340           	subqw #1,%d0
+    2844:	6700 0058      	beqw 289e <render_options+0x76c>
+    2848:	5241           	addqw #1,%d1
+    284a:	0c41 0008      	cmpiw #8,%d1
+    284e:	6700 0008      	beqw 2858 <render_options+0x726>
+    2852:	5889           	addql #4,%a1
+    2854:	6000 ffea      	braw 2840 <render_options+0x70e>
+    2858:	d2fc 0264      	addaw #612,%a1
+    285c:	0c40 0008      	cmpiw #8,%d0
+    2860:	6500 002e      	bcsw 2890 <render_options+0x75e>
+    2864:	3282           	movew %d2,%a1@
+    2866:	3342 0004      	movew %d2,%a1@(4)
+    286a:	3342 0008      	movew %d2,%a1@(8)
+    286e:	3342 000c      	movew %d2,%a1@(12)
+    2872:	3342 0010      	movew %d2,%a1@(16)
+    2876:	3342 0014      	movew %d2,%a1@(20)
+    287a:	3342 0018      	movew %d2,%a1@(24)
+    287e:	3342 001c      	movew %d2,%a1@(28)
+    2882:	5140           	subqw #8,%d0
+    2884:	6700 0018      	beqw 289e <render_options+0x76c>
+    2888:	d2fc 0280      	addaw #640,%a1
+    288c:	6000 ffce      	braw 285c <render_options+0x72a>
+    2890:	3282           	movew %d2,%a1@
+    2892:	5340           	subqw #1,%d0
+    2894:	6700 0008      	beqw 289e <render_options+0x76c>
+    2898:	5889           	addql #4,%a1
+    289a:	6000 fff4      	braw 2890 <render_options+0x75e>
+    289e:	588a           	addql #4,%a2
+    28a0:	588c           	addql #4,%a4
+    28a2:	588b           	addql #4,%a3
+    28a4:	b5fc 0000 0000 	cmpal #0,%a2
+			28a6: R_68K_32	.bss+0x23ec
+    28aa:	6600 ff48      	bnew 27f4 <render_options+0x6c2>
+    28ae:	4cdf 7cfc      	moveml %sp@+,%d2-%d7/%a2-%fp
+    28b2:	4fef 00b8      	lea %sp@(184),%sp
+    28b6:	4e75           	rts
+    28b8:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			28ba: R_68K_32	render_stats+0x18
+    28be:	528d           	addql #1,%a5
+    28c0:	bbef 003a      	cmpal %sp@(58),%a5
+    28c4:	6600 ff0a      	bnew 27d0 <render_options+0x69e>
+    28c8:	6000 fc6c      	braw 2536 <render_options+0x404>
+    28cc:	3e2e 0004      	movew %fp@(4),%d7
+    28d0:	48c7           	extl %d7
+    28d2:	be85           	cmpl %d5,%d7
+    28d4:	6d2c           	blts 2902 <render_options+0x7d0>
+    28d6:	b484           	cmpl %d4,%d2
+    28d8:	6f00 011c      	blew 29f6 <render_options+0x8c4>
+    28dc:	2202           	movel %d2,%d1
+    28de:	9284           	subl %d4,%d1
+    28e0:	7000           	moveq #0,%d0
+    28e2:	6000 fe78      	braw 275c <render_options+0x62a>
+    28e6:	3874 1806      	moveaw %a4@(6,%d1:l),%a4
+    28ea:	b9c4           	cmpal %d4,%a4
+    28ec:	6d00 00da      	bltw 29c8 <render_options+0x896>
+    28f0:	0c80 0000 0320 	cmpil #800,%d0
+    28f6:	6ec0           	bgts 28b8 <render_options+0x786>
+    28f8:	3e00           	movew %d0,%d7
+    28fa:	4242           	clrw %d2
+    28fc:	7200           	moveq #0,%d1
+    28fe:	6000 fe6a      	braw 276a <render_options+0x638>
+    2902:	2005           	movel %d5,%d0
+    2904:	9087           	subl %d7,%d0
+    2906:	6000 fe40      	braw 2748 <render_options+0x616>
+    290a:	0286 0000 7fff 	andil #32767,%d6
+    2910:	52b9 0000 0000 	addql #1,0 <edge_tracer_init>
+			2912: R_68K_32	render_stats
+    2916:	49f9 0000 0000 	lea 0 <edge_tracer_init>,%a4
+			2918: R_68K_32	map_leaves
+    291c:	2006           	movel %d6,%d0
+    291e:	d086           	addl %d6,%d0
+    2920:	dc80           	addl %d0,%d6
+    2922:	dc86           	addl %d6,%d6
+    2924:	3034 6802      	movew %a4@(2,%d6:l),%d0
+    2928:	7600           	moveq #0,%d3
+    292a:	3600           	movew %d0,%d3
+    292c:	95ca           	subal %a2,%a2
+    292e:	4a40           	tstw %d0
+    2930:	6700 fc04      	beqw 2536 <render_options+0x404>
+    2934:	4ab9 0000 0000 	tstl 0 <edge_tracer_init>
+			2936: R_68K_32	.bss+0x231c
+    293a:	6700 fe9e      	beqw 27da <render_options+0x6a8>
+    293e:	7000           	moveq #0,%d0
+    2940:	3034 6800      	movew %a4@(0,%d6:l),%d0
+    2944:	4872 0800      	pea %a2@(0,%d0:l)
+    2948:	4e93           	jsr %a3@
+    294a:	528a           	addql #1,%a2
+    294c:	588f           	addql #4,%sp
+    294e:	b68a           	cmpl %a2,%d3
+    2950:	66e2           	bnes 2934 <render_options+0x802>
+    2952:	6000 fbe2      	braw 2536 <render_options+0x404>
+    2956:	dc88           	addl %a0,%d6
+    2958:	dc86           	addl %d6,%d6
+    295a:	2246           	moveal %d6,%a1
+    295c:	d3c6           	addal %d6,%a1
+    295e:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			2960: R_68K_32	map_nodes
+    2964:	d1c9           	addal %a1,%a0
+    2966:	3028 0004      	movew %a0@(4),%d0
+    296a:	48c0           	extl %d0
+    296c:	3204           	movew %d4,%d1
+    296e:	9268 0002      	subw %a0@(2),%d1
+    2972:	c1c1           	mulsw %d1,%d0
+    2974:	3228 0006      	movew %a0@(6),%d1
+    2978:	48c1           	extl %d1
+    297a:	3405           	movew %d5,%d2
+    297c:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			297e: R_68K_32	map_nodes
+    2982:	9470 9800      	subw %a0@(0,%a1:l),%d2
+    2986:	c3c2           	mulsw %d2,%d1
+    2988:	9081           	subl %d1,%d0
+    298a:	206f 0036      	moveal %sp@(54),%a0
+    298e:	d1c8           	addal %a0,%a0
+    2990:	4a80           	tstl %d0
+    2992:	5fc1           	sle %d1
+    2994:	4881           	extw %d1
+    2996:	3241           	moveaw %d1,%a1
+    2998:	2206           	movel %d6,%d1
+    299a:	9289           	subl %a1,%d1
+    299c:	5881           	addql #4,%d1
+    299e:	d281           	addl %d1,%d1
+    29a0:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			29a2: R_68K_32	map_nodes
+    29a6:	3fb1 1800 8864 	movew %a1@(0,%d1:l),%sp@(64,%a0:l)
+    29ac:	4a80           	tstl %d0
+    29ae:	5ec0           	sgt %d0
+    29b0:	4880           	extw %d0
+    29b2:	3040           	moveaw %d0,%a0
+    29b4:	9c88           	subl %a0,%d6
+    29b6:	5886           	addql #4,%d6
+    29b8:	dc86           	addl %d6,%d6
+    29ba:	3c31 6800      	movew %a1@(0,%d6:l),%d6
+    29be:	52af 0036      	addql #1,%sp@(54)
+    29c2:	7400           	moveq #0,%d2
+    29c4:	6000 f902      	braw 22c8 <render_options+0x196>
+    29c8:	2204           	movel %d4,%d1
+    29ca:	928c           	subl %a4,%d1
+    29cc:	0c80 0000 0320 	cmpil #800,%d0
+    29d2:	6f00 fd88      	blew 275c <render_options+0x62a>
+    29d6:	6000 fee0      	braw 28b8 <render_options+0x786>
+    29da:	3868 0006      	moveaw %a0@(6),%a4
+    29de:	b9c4           	cmpal %d4,%a4
+    29e0:	6d5e           	blts 2a40 <render_options+0x90e>
+    29e2:	0c80 0000 0320 	cmpil #800,%d0
+    29e8:	6e00 fbb2      	bgtw 259c <render_options+0x46a>
+    29ec:	3e00           	movew %d0,%d7
+    29ee:	4243           	clrw %d3
+    29f0:	7200           	moveq #0,%d1
+    29f2:	6000 f922      	braw 2316 <render_options+0x1e4>
+    29f6:	386e 0006      	moveaw %fp@(6),%a4
+    29fa:	b9c4           	cmpal %d4,%a4
+    29fc:	6c7c           	bges 2a7a <render_options+0x948>
+    29fe:	2204           	movel %d4,%d1
+    2a00:	928c           	subl %a4,%d1
+    2a02:	7000           	moveq #0,%d0
+    2a04:	6000 fd56      	braw 275c <render_options+0x62a>
+    2a08:	2005           	movel %d5,%d0
+    2a0a:	908c           	subl %a4,%d0
+    2a0c:	6000 f8e6      	braw 22f4 <render_options+0x1c2>
+    2a10:	2e08           	movel %a0,%d7
+    2a12:	3282           	movew %d2,%a1@
+    2a14:	0c47 0001      	cmpiw #1,%d7
+    2a18:	6700 0012      	beqw 2a2c <render_options+0x8fa>
+    2a1c:	3342 0004      	movew %d2,%a1@(4)
+    2a20:	0c47 0002      	cmpiw #2,%d7
+    2a24:	6700 0006      	beqw 2a2c <render_options+0x8fa>
+    2a28:	3342 0008      	movew %d2,%a1@(8)
+    2a2c:	588a           	addql #4,%a2
+    2a2e:	588c           	addql #4,%a4
+    2a30:	588b           	addql #4,%a3
+    2a32:	b5fc 0000 0000 	cmpal #0,%a2
+			2a34: R_68K_32	.bss+0x23ec
+    2a38:	6600 fdba      	bnew 27f4 <render_options+0x6c2>
+    2a3c:	6000 fe70      	braw 28ae <render_options+0x77c>
+    2a40:	2204           	movel %d4,%d1
+    2a42:	928c           	subl %a4,%d1
+    2a44:	0c80 0000 0320 	cmpil #800,%d0
+    2a4a:	6f00 f8bc      	blew 2308 <render_options+0x1d6>
+    2a4e:	6000 fb4c      	braw 259c <render_options+0x46a>
+    2a52:	93c9           	subal %a1,%a1
+    2a54:	e98e           	lsll #4,%d6
+    2a56:	2846           	moveal %d6,%a4
+    2a58:	d9fc 0000 0000 	addal #0,%a4
+			2a5a: R_68K_32	map_node_bounds+0x8
+    2a5e:	0686 0000 0000 	addil #0,%d6
+			2a60: R_68K_32	map_node_bounds+0x10
+    2a64:	3e2f 004c      	movew %sp@(76),%d7
+    2a68:	2046           	moveal %d6,%a0
+    2a6a:	3c2f 004e      	movew %sp@(78),%d6
+    2a6e:	2a41           	moveal %d1,%a5
+    2a70:	6000 fbe4      	braw 2656 <render_options+0x524>
+    2a74:	2245           	moveal %d5,%a1
+    2a76:	6000 fba2      	braw 261a <render_options+0x4e8>
+    2a7a:	4242           	clrw %d2
+    2a7c:	4247           	clrw %d7
+    2a7e:	7200           	moveq #0,%d1
+    2a80:	7000           	moveq #0,%d0
+    2a82:	6000 fce6      	braw 276a <render_options+0x638>
+    2a86:	3868 0006      	moveaw %a0@(6),%a4
+    2a8a:	b9c4           	cmpal %d4,%a4
+    2a8c:	6d4a           	blts 2ad8 <render_options+0x9a6>
+    2a8e:	4243           	clrw %d3
+    2a90:	4247           	clrw %d7
+    2a92:	7200           	moveq #0,%d1
+    2a94:	7000           	moveq #0,%d0
+    2a96:	6000 f87e      	braw 2316 <render_options+0x1e4>
+    2a9a:	4a80           	tstl %d0
+    2a9c:	6c00 fa6c      	bgew 250a <render_options+0x3d8>
+    2aa0:	7000           	moveq #0,%d0
+    2aa2:	6000 fa66      	braw 250a <render_options+0x3d8>
+    2aa6:	4a83           	tstl %d3
+    2aa8:	6c00 fa54      	bgew 24fe <render_options+0x3cc>
+    2aac:	7600           	moveq #0,%d3
+    2aae:	6000 fa4e      	braw 24fe <render_options+0x3cc>
+    2ab2:	bdc5           	cmpal %d5,%fp
+    2ab4:	6c2c           	bges 2ae2 <render_options+0x9b0>
+    2ab6:	2f4d 003a      	movel %a5,%sp@(58)
+    2aba:	220a           	movel %a2,%d1
+    2abc:	b5c4           	cmpal %d4,%a2
+    2abe:	6e00 f894      	bgtw 2354 <render_options+0x222>
+    2ac2:	bbc4           	cmpal %d4,%a5
+    2ac4:	6c00 03d0      	bgew 2e96 <render_options+0xd64>
+    2ac8:	2e09           	movel %a1,%d7
+    2aca:	200e           	movel %fp,%d0
+    2acc:	6000 f88a      	braw 2358 <render_options+0x226>
+    2ad0:	220d           	movel %a5,%d1
+    2ad2:	7400           	moveq #0,%d2
+    2ad4:	6000 fbfa      	braw 26d0 <render_options+0x59e>
+    2ad8:	2204           	movel %d4,%d1
+    2ada:	928c           	subl %a4,%d1
+    2adc:	7000           	moveq #0,%d0
+    2ade:	6000 f828      	braw 2308 <render_options+0x1d6>
+    2ae2:	b5c4           	cmpal %d4,%a2
+    2ae4:	6e00 015e      	bgtw 2c44 <render_options+0xb12>
+    2ae8:	bbc4           	cmpal %d4,%a5
+    2aea:	6c00 faec      	bgew 25d8 <render_options+0x4a6>
+    2aee:	2f4d 003a      	movel %a5,%sp@(58)
+    2af2:	220d           	movel %a5,%d1
+    2af4:	2e0e           	movel %fp,%d7
+    2af6:	2009           	movel %a1,%d0
+    2af8:	6000 f85e      	braw 2358 <render_options+0x226>
+    2afc:	0680 0000 00ff 	addil #255,%d0
+    2b02:	2800           	movel %d0,%d4
+    2b04:	e084           	asrl #8,%d4
+    2b06:	23c4 0000 0000 	movel %d4,0 <edge_tracer_init>
+			2b08: R_68K_32	.bss+0x2344
+    2b0c:	3028 0008      	movew %a0@(8),%d0
+    2b10:	2200           	movel %d0,%d1
+    2b12:	0281 0000 03ff 	andil #1023,%d1
+    2b18:	d281           	addl %d1,%d1
+    2b1a:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			2b1c: R_68K_32	cos_table
+    2b20:	3f71 1800 0050 	movew %a1@(0,%d1:l),%sp@(80)
+    2b26:	326f 0050      	moveaw %sp@(80),%a1
+    2b2a:	2f49 0054      	movel %a1,%sp@(84)
+    2b2e:	23c9 0000 0000 	movel %a1,0 <edge_tracer_init>
+			2b30: R_68K_32	.bss+0x233c
+    2b34:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			2b36: R_68K_32	sin_table
+    2b3a:	3f71 1800 0052 	movew %a1@(0,%d1:l),%sp@(82)
+    2b40:	386f 0052      	moveaw %sp@(82),%a4
+    2b44:	2f4c 0058      	movel %a4,%sp@(88)
+    2b48:	23cc 0000 0000 	movel %a4,0 <edge_tracer_init>
+			2b4a: R_68K_32	.bss+0x2338
+    2b4e:	3205           	movew %d5,%d1
+    2b50:	48c1           	extl %d1
+    2b52:	2401           	movel %d1,%d2
+    2b54:	362f 0050      	movew %sp@(80),%d3
+    2b58:	c5c3           	mulsw %d3,%d2
+    2b5a:	3244           	moveaw %d4,%a1
+    2b5c:	2609           	movel %a1,%d3
+    2b5e:	3e2f 0052      	movew %sp@(82),%d7
+    2b62:	c7c7           	mulsw %d7,%d3
+    2b64:	d682           	addl %d2,%d3
+    2b66:	2f43 0044      	movel %d3,%sp@(68)
+    2b6a:	23c3 0000 0000 	movel %d3,0 <edge_tracer_init>
+			2b6c: R_68K_32	.bss+0x2334
+    2b70:	2409           	movel %a1,%d2
+    2b72:	362f 0050      	movew %sp@(80),%d3
+    2b76:	c5c3           	mulsw %d3,%d2
+    2b78:	c3c7           	mulsw %d7,%d1
+    2b7a:	9481           	subl %d1,%d2
+    2b7c:	2f42 0048      	movel %d2,%sp@(72)
+    2b80:	23c2 0000 0000 	movel %d2,0 <edge_tracer_init>
+			2b82: R_68K_32	.bss+0x2330
+    2b86:	3200           	movew %d0,%d1
+    2b88:	0241 00ff      	andiw #255,%d1
+    2b8c:	c2f9 0000 0000 	muluw 0 <edge_tracer_init>,%d1
+			2b8e: R_68K_32	map_rotation_stride
+    2b92:	e789           	lsll #3,%d1
+    2b94:	0681 0000 0000 	addil #0,%d1
+			2b96: R_68K_32	map_rotations
+    2b9a:	2f41 003e      	movel %d1,%sp@(62)
+    2b9e:	23c1 0000 0000 	movel %d1,0 <edge_tracer_init>
+			2ba0: R_68K_32	.bss+0x232c
+    2ba4:	e048           	lsrw #8,%d0
+    2ba6:	3e00           	movew %d0,%d7
+    2ba8:	0247 0001      	andiw #1,%d7
+    2bac:	3f47 004e      	movew %d7,%sp@(78)
+    2bb0:	7201           	moveq #1,%d1
+    2bb2:	c280           	andl %d0,%d1
+    2bb4:	23c1 0000 0000 	movel %d1,0 <edge_tracer_init>
+			2bb6: R_68K_32	.bss+0x2328
+    2bba:	3400           	movew %d0,%d2
+    2bbc:	0242 0002      	andiw #2,%d2
+    2bc0:	3f42 0042      	movew %d2,%sp@(66)
+    2bc4:	56c1           	sne %d1
+    2bc6:	4881           	extw %d1
+    2bc8:	48c1           	extl %d1
+    2bca:	4481           	negl %d1
+    2bcc:	23c1 0000 0000 	movel %d1,0 <edge_tracer_init>
+			2bce: R_68K_32	.bss+0x2324
+    2bd2:	5240           	addqw #1,%d0
+    2bd4:	0240 0002      	andiw #2,%d0
+    2bd8:	3f40 004c      	movew %d0,%sp@(76)
+    2bdc:	56c0           	sne %d0
+    2bde:	4880           	extw %d0
+    2be0:	48c0           	extl %d0
+    2be2:	4480           	negl %d0
+    2be4:	23c0 0000 0000 	movel %d0,0 <edge_tracer_init>
+			2be6: R_68K_32	.bss+0x2320
+    2bea:	7000           	moveq #0,%d0
+    2bec:	3028 000a      	movew %a0@(10),%d0
+    2bf0:	2200           	movel %d0,%d1
+    2bf2:	d280           	addl %d0,%d1
+    2bf4:	d081           	addl %d1,%d0
+    2bf6:	d080           	addl %d0,%d0
+    2bf8:	41f9 0000 0000 	lea 0 <edge_tracer_init>,%a0
+			2bfa: R_68K_32	map_sectors
+    2bfe:	3030 0800      	movew %a0@(0,%d0:l),%d0
+    2c02:	48c0           	extl %d0
+    2c04:	7628           	moveq #40,%d3
+    2c06:	d680           	addl %d0,%d3
+    2c08:	23c3 0000 0000 	movel %d3,0 <edge_tracer_init>
+			2c0a: R_68K_32	.bss+0x2340
+    2c0e:	7e28           	moveq #40,%d7
+    2c10:	23c7 0000 0000 	movel %d7,0 <edge_tracer_init>
+			2c12: R_68K_32	.bss+0x231c
+    2c16:	49f9 0000 0000 	lea 0 <edge_tracer_init>,%a4
+			2c18: R_68K_32	.bss+0x23ec
+    2c1c:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			2c1e: R_68K_32	.bss+0x234c
+    2c22:	224a           	moveal %a2,%a1
+    2c24:	204c           	moveal %a4,%a0
+    2c26:	6000 f680      	braw 22a8 <render_options+0x176>
+    2c2a:	0685 0000 00ff 	addil #255,%d5
+    2c30:	e085           	asrl #8,%d5
+    2c32:	23c5 0000 0000 	movel %d5,0 <edge_tracer_init>
+			2c34: R_68K_32	.bss+0x2348
+    2c38:	2028 0004      	movel %a0@(4),%d0
+    2c3c:	6a00 f546      	bplw 2184 <render_options+0x52>
+    2c40:	6000 feba      	braw 2afc <render_options+0x9ca>
+    2c44:	2f4a 003a      	movel %a2,%sp@(58)
+    2c48:	220a           	movel %a2,%d1
+    2c4a:	2e0e           	movel %fp,%d7
+    2c4c:	2009           	movel %a1,%d0
+    2c4e:	6000 f708      	braw 2358 <render_options+0x226>
+    2c52:	2e09           	movel %a1,%d7
+    2c54:	2009           	movel %a1,%d0
+    2c56:	6000 f700      	braw 2358 <render_options+0x226>
+    2c5a:	2001           	movel %d1,%d0
+    2c5c:	4480           	negl %d0
+    2c5e:	2f40 003a      	movel %d0,%sp@(58)
+    2c62:	7001           	moveq #1,%d0
+    2c64:	b083           	cmpl %d3,%d0
+    2c66:	6700 f81c      	beqw 2484 <render_options+0x352>
+    2c6a:	0c83 0001 0000 	cmpil #65536,%d3
+    2c70:	6700 024a      	beqw 2ebc <render_options+0xd8a>
+    2c74:	0c83 0000 ffff 	cmpil #65535,%d3
+    2c7a:	6300 0086      	blsw 2d02 <render_options+0xbd0>
+    2c7e:	2f03           	movel %d3,%sp@-
+    2c80:	2f2f 003e      	movel %sp@(62),%sp@-
+    2c84:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			2c86: R_68K_32	__udivsi3
+    2c8a:	508f           	addql #8,%sp
+    2c8c:	2200           	movel %d0,%d1
+    2c8e:	4481           	negl %d1
+    2c90:	2007           	movel %d7,%d0
+    2c92:	90af 0048      	subl %sp@(72),%d0
+    2c96:	7628           	moveq #40,%d3
+    2c98:	9681           	subl %d1,%d3
+    2c9a:	2e00           	movel %d0,%d7
+    2c9c:	de87           	addl %d7,%d7
+    2c9e:	9f87           	subxl %d7,%d7
+    2ca0:	0287 0000 03ff 	andil #1023,%d7
+    2ca6:	de80           	addl %d0,%d7
+    2ca8:	700a           	moveq #10,%d0
+    2caa:	e0a7           	asrl %d0,%d7
+    2cac:	2007           	movel %d7,%d0
+    2cae:	d087           	addl %d7,%d0
+    2cb0:	d080           	addl %d0,%d0
+    2cb2:	de80           	addl %d0,%d7
+    2cb4:	e78f           	lsll #3,%d7
+    2cb6:	2047           	moveal %d7,%a0
+    2cb8:	2f47 003a      	movel %d7,%sp@(58)
+    2cbc:	6a00 f7f6      	bplw 24b4 <render_options+0x382>
+    2cc0:	2007           	movel %d7,%d0
+    2cc2:	4480           	negl %d0
+    2cc4:	2f40 003a      	movel %d0,%sp@(58)
+    2cc8:	7001           	moveq #1,%d0
+    2cca:	b082           	cmpl %d2,%d0
+    2ccc:	6700 f816      	beqw 24e4 <render_options+0x3b2>
+    2cd0:	0c82 0001 0000 	cmpil #65536,%d2
+    2cd6:	6700 01d6      	beqw 2eae <render_options+0xd7c>
+    2cda:	0c82 0000 ffff 	cmpil #65535,%d2
+    2ce0:	6300 00ea      	blsw 2dcc <render_options+0xc9a>
+    2ce4:	2f02           	movel %d2,%sp@-
+    2ce6:	2f2f 003e      	movel %sp@(62),%sp@-
+    2cea:	2f41 003a      	movel %d1,%sp@(58)
+    2cee:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			2cf0: R_68K_32	__udivsi3
+    2cf4:	508f           	addql #8,%sp
+    2cf6:	2e00           	movel %d0,%d7
+    2cf8:	222f 0032      	movel %sp@(50),%d1
+    2cfc:	4487           	negl %d7
+    2cfe:	6000 f7e4      	braw 24e4 <render_options+0x3b2>
+    2d02:	2203           	movel %d3,%d1
+    2d04:	d283           	addl %d3,%d1
+    2d06:	d281           	addl %d1,%d1
+    2d08:	43f9 0000 0000 	lea 0 <edge_tracer_init>,%a1
+			2d0a: R_68K_32	divisor_inverse
+    2d0e:	2471 1800      	moveal %a1@(0,%d1:l),%a2
+    2d12:	222f 003a      	movel %sp@(58),%d1
+    2d16:	0281 0000 ffff 	andil #65535,%d1
+    2d1c:	2841           	moveal %d1,%a4
+    2d1e:	2001           	movel %d1,%d0
+    2d20:	320a           	movew %a2,%d1
+    2d22:	c0c1           	muluw %d1,%d0
+    2d24:	2a40           	moveal %d0,%a5
+    2d26:	200a           	movel %a2,%d0
+    2d28:	4240           	clrw %d0
+    2d2a:	4840           	swap %d0
+    2d2c:	2240           	moveal %d0,%a1
+    2d2e:	220c           	movel %a4,%d1
+    2d30:	c2c0           	muluw %d0,%d1
+    2d32:	2f41 002e      	movel %d1,%sp@(46)
+    2d36:	202f 003a      	movel %sp@(58),%d0
+    2d3a:	4240           	clrw %d0
+    2d3c:	4840           	swap %d0
+    2d3e:	2c40           	moveal %d0,%fp
+    2d40:	2200           	movel %d0,%d1
+    2d42:	300a           	movew %a2,%d0
+    2d44:	c2c0           	muluw %d0,%d1
+    2d46:	2841           	moveal %d1,%a4
+    2d48:	220e           	movel %fp,%d1
+    2d4a:	3009           	movew %a1,%d0
+    2d4c:	c2c0           	muluw %d0,%d1
+    2d4e:	2c41           	moveal %d1,%fp
+    2d50:	220d           	movel %a5,%d1
+    2d52:	4241           	clrw %d1
+    2d54:	4841           	swap %d1
+    2d56:	2a41           	moveal %d1,%a5
+    2d58:	202f 002e      	movel %sp@(46),%d0
+    2d5c:	0280 0000 ffff 	andil #65535,%d0
+    2d62:	45f5 0800      	lea %a5@(0,%d0:l),%a2
+    2d66:	220c           	movel %a4,%d1
+    2d68:	0281 0000 ffff 	andil #65535,%d1
+    2d6e:	43f2 1800      	lea %a2@(0,%d1:l),%a1
+    2d72:	2009           	movel %a1,%d0
+    2d74:	4240           	clrw %d0
+    2d76:	4840           	swap %d0
+    2d78:	2240           	moveal %d0,%a1
+    2d7a:	222f 002e      	movel %sp@(46),%d1
+    2d7e:	4241           	clrw %d1
+    2d80:	4841           	swap %d1
+    2d82:	200c           	movel %a4,%d0
+    2d84:	4240           	clrw %d0
+    2d86:	4840           	swap %d0
+    2d88:	d280           	addl %d0,%d1
+    2d8a:	ddc1           	addal %d1,%fp
+    2d8c:	2209           	movel %a1,%d1
+    2d8e:	d28e           	addl %fp,%d1
+    2d90:	2001           	movel %d1,%d0
+    2d92:	0280 0000 ffff 	andil #65535,%d0
+    2d98:	c0c3           	muluw %d3,%d0
+    2d9a:	2440           	moveal %d0,%a2
+    2d9c:	2001           	movel %d1,%d0
+    2d9e:	4240           	clrw %d0
+    2da0:	4840           	swap %d0
+    2da2:	c0c3           	muluw %d3,%d0
+    2da4:	286f 003a      	moveal %sp@(58),%a4
+    2da8:	99ca           	subal %a2,%a4
+    2daa:	4840           	swap %d0
+    2dac:	4240           	clrw %d0
+    2dae:	2240           	moveal %d0,%a1
+    2db0:	200c           	movel %a4,%d0
+    2db2:	9089           	subl %a1,%d0
+    2db4:	b083           	cmpl %d3,%d0
+    2db6:	54c0           	scc %d0
+    2db8:	4880           	extw %d0
+    2dba:	3240           	moveaw %d0,%a1
+    2dbc:	9289           	subl %a1,%d1
+    2dbe:	b0fc 0000      	cmpaw #0,%a0
+    2dc2:	6c00 f6c0      	bgew 2484 <render_options+0x352>
+    2dc6:	4481           	negl %d1
+    2dc8:	6000 fec6      	braw 2c90 <render_options+0xb5e>
+    2dcc:	2242           	moveal %d2,%a1
+    2dce:	d3c2           	addal %d2,%a1
+    2dd0:	d3c9           	addal %a1,%a1
+    2dd2:	45f9 0000 0000 	lea 0 <edge_tracer_init>,%a2
+			2dd4: R_68K_32	divisor_inverse
+    2dd8:	2471 a800      	moveal %a1@(0,%a2:l),%a2
+    2ddc:	2e2f 003a      	movel %sp@(58),%d7
+    2de0:	0287 0000 ffff 	andil #65535,%d7
+    2de6:	2847           	moveal %d7,%a4
+    2de8:	2007           	movel %d7,%d0
+    2dea:	3e0a           	movew %a2,%d7
+    2dec:	c0c7           	muluw %d7,%d0
+    2dee:	2a40           	moveal %d0,%a5
+    2df0:	200a           	movel %a2,%d0
+    2df2:	4240           	clrw %d0
+    2df4:	4840           	swap %d0
+    2df6:	2240           	moveal %d0,%a1
+    2df8:	2e0c           	movel %a4,%d7
+    2dfa:	cec0           	muluw %d0,%d7
+    2dfc:	2f47 002e      	movel %d7,%sp@(46)
+    2e00:	202f 003a      	movel %sp@(58),%d0
+    2e04:	4240           	clrw %d0
+    2e06:	4840           	swap %d0
+    2e08:	2c40           	moveal %d0,%fp
+    2e0a:	2e00           	movel %d0,%d7
+    2e0c:	300a           	movew %a2,%d0
+    2e0e:	cec0           	muluw %d0,%d7
+    2e10:	2847           	moveal %d7,%a4
+    2e12:	2e0e           	movel %fp,%d7
+    2e14:	3009           	movew %a1,%d0
+    2e16:	cec0           	muluw %d0,%d7
+    2e18:	2c47           	moveal %d7,%fp
+    2e1a:	2e0d           	movel %a5,%d7
+    2e1c:	4247           	clrw %d7
+    2e1e:	4847           	swap %d7
+    2e20:	2a47           	moveal %d7,%a5
+    2e22:	202f 002e      	movel %sp@(46),%d0
+    2e26:	0280 0000 ffff 	andil #65535,%d0
+    2e2c:	45f5 0800      	lea %a5@(0,%d0:l),%a2
+    2e30:	2e0c           	movel %a4,%d7
+    2e32:	0287 0000 ffff 	andil #65535,%d7
+    2e38:	43f2 7800      	lea %a2@(0,%d7:l),%a1
+    2e3c:	2009           	movel %a1,%d0
+    2e3e:	4240           	clrw %d0
+    2e40:	4840           	swap %d0
+    2e42:	2240           	moveal %d0,%a1
+    2e44:	2e2f 002e      	movel %sp@(46),%d7
+    2e48:	4247           	clrw %d7
+    2e4a:	4847           	swap %d7
+    2e4c:	200c           	movel %a4,%d0
+    2e4e:	4240           	clrw %d0
+    2e50:	4840           	swap %d0
+    2e52:	de80           	addl %d0,%d7
+    2e54:	ddc7           	addal %d7,%fp
+    2e56:	2e09           	movel %a1,%d7
+    2e58:	de8e           	addl %fp,%d7
+    2e5a:	2007           	movel %d7,%d0
+    2e5c:	0280 0000 ffff 	andil #65535,%d0
+    2e62:	c0c2           	muluw %d2,%d0
+    2e64:	2440           	moveal %d0,%a2
+    2e66:	2007           	movel %d7,%d0
+    2e68:	4240           	clrw %d0
+    2e6a:	4840           	swap %d0
+    2e6c:	c0c2           	muluw %d2,%d0
+    2e6e:	286f 003a      	moveal %sp@(58),%a4
+    2e72:	99ca           	subal %a2,%a4
+    2e74:	4840           	swap %d0
+    2e76:	4240           	clrw %d0
+    2e78:	2240           	moveal %d0,%a1
+    2e7a:	200c           	movel %a4,%d0
+    2e7c:	9089           	subl %a1,%d0
+    2e7e:	b082           	cmpl %d2,%d0
+    2e80:	54c0           	scc %d0
+    2e82:	4880           	extw %d0
+    2e84:	3240           	moveaw %d0,%a1
+    2e86:	9e89           	subl %a1,%d7
+    2e88:	b0fc 0000      	cmpaw #0,%a0
+    2e8c:	6c00 f656      	bgew 24e4 <render_options+0x3b2>
+    2e90:	4487           	negl %d7
+    2e92:	6000 f650      	braw 24e4 <render_options+0x3b2>
+    2e96:	2e0e           	movel %fp,%d7
+    2e98:	200e           	movel %fp,%d0
+    2e9a:	6000 f4bc      	braw 2358 <render_options+0x226>
+    2e9e:	4241           	clrw %d1
+    2ea0:	4841           	swap %d1
+    2ea2:	6000 f5e0      	braw 2484 <render_options+0x352>
+    2ea6:	4247           	clrw %d7
+    2ea8:	4847           	swap %d7
+    2eaa:	6000 f638      	braw 24e4 <render_options+0x3b2>
+    2eae:	2e2f 003a      	movel %sp@(58),%d7
+    2eb2:	4247           	clrw %d7
+    2eb4:	4847           	swap %d7
+    2eb6:	4487           	negl %d7
+    2eb8:	6000 f62a      	braw 24e4 <render_options+0x3b2>
+    2ebc:	222f 003a      	movel %sp@(58),%d1
+    2ec0:	4241           	clrw %d1
+    2ec2:	4841           	swap %d1
+    2ec4:	4481           	negl %d1
+    2ec6:	6000 f5bc      	braw 2484 <render_options+0x352>
+
+00002eca <render_mode>:
+    2eca:	4878 0001      	pea 1 <edge_tracer_init+0x1>
+    2ece:	2f2f 000c      	movel %sp@(12),%sp@-
+    2ed2:	2f2f 000c      	movel %sp@(12),%sp@-
+    2ed6:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			2ed8: R_68K_32	render_options
+    2edc:	4fef 000c      	lea %sp@(12),%sp
+    2ee0:	4e75           	rts
+
+00002ee2 <render>:
+    2ee2:	4878 0001      	pea 1 <edge_tracer_init+0x1>
+    2ee6:	4878 0001      	pea 1 <edge_tracer_init+0x1>
+    2eea:	2f2f 000c      	movel %sp@(12),%sp@-
+    2eee:	4eb9 0000 0000 	jsr 0 <edge_tracer_init>
+			2ef0: R_68K_32	render_options
+    2ef4:	4fef 000c      	lea %sp@(12),%sp
+    2ef8:	4e75           	rts

@@ -1,0 +1,190 @@
+{
+  "function": "render",
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=3 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "775014ea2448800e8ced37f1716b0382543a8a8ef7394aa6f7312d035e1f5ce6",
+  "elf_sha256": "ea288ab210ea1bd11a6c5cd3bffea7ce7940b474fb6f956511dc51825d68575f",
+  "samples": [
+    {
+      "start": [
+        32,
+        30336943
+      ],
+      "end": [
+        37,
+        34288709
+      ],
+      "render_master_clocks": 3951766,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        44,
+        41089475
+      ],
+      "end": [
+        49,
+        45041507
+      ],
+      "render_master_clocks": 3952032,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        56,
+        51841881
+      ],
+      "end": [
+        61,
+        55794039
+      ],
+      "render_master_clocks": 3952158,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        68,
+        62594343
+      ],
+      "end": [
+        73,
+        66546473
+      ],
+      "render_master_clocks": 3952130,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        80,
+        73346903
+      ],
+      "end": [
+        85,
+        77298851
+      ],
+      "render_master_clocks": 3951948,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        92,
+        84099323
+      ],
+      "end": [
+        97,
+        88051173
+      ],
+      "render_master_clocks": 3951850,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        104,
+        94851883
+      ],
+      "end": [
+        109,
+        98803873
+      ],
+      "render_master_clocks": 3951990,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        116,
+        105604219
+      ],
+      "end": [
+        121,
+        109556139
+      ],
+      "render_master_clocks": 3951920,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        128,
+        116356835
+      ],
+      "end": [
+        133,
+        120308867
+      ],
+      "render_master_clocks": 3952032,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        140,
+        127109241
+      ],
+      "end": [
+        145,
+        131061399
+      ],
+      "render_master_clocks": 3952158,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        152,
+        137861703
+      ],
+      "end": [
+        157,
+        141813833
+      ],
+      "render_master_clocks": 3952130,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    },
+    {
+      "start": [
+        164,
+        148614263
+      ],
+      "end": [
+        169,
+        152566211
+      ],
+      "render_master_clocks": 3951948,
+      "previous_frame_vblanks": 6,
+      "stair_block_calls": 0,
+      "stair_block_columns": 0,
+      "stair_block_surfaces": 0
+    }
+  ],
+  "max_render_frames": 8,
+  "stage_counter_unit": "vblanks"
+}

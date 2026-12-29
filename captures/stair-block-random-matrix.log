@@ -1,0 +1,8 @@
+RENDER_STEP=1 SHORT_SPANS=0
+Whole-block m68k raster: 12000 guarded randomized multi-surface cases PASS
+RENDER_STEP=1 SHORT_SPANS=1
+Whole-block m68k raster: 12000 guarded randomized multi-surface cases PASS
+RENDER_STEP=2 SHORT_SPANS=0
+Whole-block m68k raster: 12000 guarded randomized multi-surface cases PASS
+RENDER_STEP=2 SHORT_SPANS=1
+Whole-block m68k raster: 12000 guarded randomized multi-surface cases PASS

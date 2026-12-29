@@ -1,0 +1,175 @@
+{
+  "build_config": "-DUSE_PVS=1 -DBENCHMARK_SCENE=2 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DSTAIR_KERNEL=0 -DPROFILE_STAGES=1 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP",
+  "rom_sha256": "481de39a600730e982f418495a98d155d4b65317f73d6a1e871d5f4d9bfdd3e5",
+  "elf_sha256": "024ffe50e3c916b1bc5b24bdbc45e33373c452b761b47b2c36adb16464d867c9",
+  "samples": [
+    {
+      "start": [
+        36,
+        33921055
+      ],
+      "end": [
+        42,
+        38683141
+      ],
+      "render_master_clocks": 4762086,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        50,
+        46465559
+      ],
+      "end": [
+        56,
+        51227491
+      ],
+      "render_master_clocks": 4761932,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        64,
+        59010175
+      ],
+      "end": [
+        70,
+        63772261
+      ],
+      "render_master_clocks": 4762086,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        78,
+        71554679
+      ],
+      "end": [
+        84,
+        76316611
+      ],
+      "render_master_clocks": 4761932,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        92,
+        84099295
+      ],
+      "end": [
+        98,
+        88861381
+      ],
+      "render_master_clocks": 4762086,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        106,
+        96643799
+      ],
+      "end": [
+        112,
+        101405731
+      ],
+      "render_master_clocks": 4761932,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        120,
+        109188415
+      ],
+      "end": [
+        126,
+        113950501
+      ],
+      "render_master_clocks": 4762086,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        134,
+        121732919
+      ],
+      "end": [
+        140,
+        126494851
+      ],
+      "render_master_clocks": 4761932,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        148,
+        134277535
+      ],
+      "end": [
+        154,
+        139039621
+      ],
+      "render_master_clocks": 4762086,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        162,
+        146822039
+      ],
+      "end": [
+        168,
+        151583971
+      ],
+      "render_master_clocks": 4761932,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        176,
+        159366655
+      ],
+      "end": [
+        182,
+        164128741
+      ],
+      "render_master_clocks": 4762086,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    },
+    {
+      "start": [
+        190,
+        171911159
+      ],
+      "end": [
+        196,
+        176673091
+      ],
+      "render_master_clocks": 4761932,
+      "previous_frame_vblanks": 7,
+      "raster_ticks": 3,
+      "geometry_ticks": 2
+    }
+  ]
+}

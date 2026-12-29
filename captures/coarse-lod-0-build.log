@@ -1,0 +1,222 @@
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c profile_clock.c -o profile_clock.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -c stair_block_raster.S -o stair_block_raster.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c stair_block.c -o stair_block.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -c stair_kernel.S -o stair_kernel.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -x assembler-with-cpp -c boot.s -o boot.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c main.c -o main.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c presentation.c -o presentation.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -c presentation_scale2.S -o presentation_scale2.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c timing.c -o timing.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c world.c -o world.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c render.c -o render.o
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c trig_tables.c -o trig_tables.o
+python3 -I compile_map.py --wad map01.wad --map MAP01 --render-distance 1024 --precompiled-lod 0 --offline-occlusion 0 --static-preview --open-movers --output map_data.h --report map_report.json
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c depth_tables.c -o depth_tables.o
+{
+  "stair_block_bytes": 2630,
+  "stair_block_count": 3,
+  "stair_block_max_surfaces": 17,
+  "stair_block_max_vertices": 14,
+  "stair_runs": [
+    {
+      "axis": 0,
+      "sectors": [
+        52,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "planes": [
+        2752,
+        2784,
+        2816,
+        2848,
+        2880
+      ]
+    },
+    {
+      "axis": 0,
+      "sectors": [
+        34,
+        35,
+        36
+      ],
+      "planes": [
+        2176,
+        2208
+      ]
+    },
+    {
+      "axis": 1,
+      "sectors": [
+        56,
+        57,
+        58,
+        59,
+        62
+      ],
+      "planes": [
+        -3872,
+        -3840,
+        -3808,
+        -3776
+      ]
+    },
+    {
+      "axis": 0,
+      "sectors": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "planes": [
+        288,
+        256,
+        224,
+        192,
+        160
+      ]
+    }
+  ],
+  "stair_packet_roots": [
+    65,
+    84,
+    128
+  ],
+  "stair_packet_bytes": 802,
+  "stair_packet_count": 3,
+  "render_recipe_bytes": 10160,
+  "compiled_floor_steps": 52,
+  "compiled_skip_segments": 29,
+  "vertices": 399,
+  "sectors": 82,
+  "segs": 635,
+  "subsectors": 204,
+  "bsp_nodes": 203,
+  "bsp_depth": 17,
+  "linedefs": 431,
+  "rom_map_bytes": 3488159,
+  "rotation_bytes": 2736128,
+  "rotation_points": 1336,
+  "pvs_bytes": 902,
+  "pvs_visible_pairs": 5945,
+  "pvs_possible_pairs": 6724,
+  "spawn": [
+    1088,
+    -3600,
+    90,
+    64
+  ],
+  "warnings": [
+    "STATIC PREVIEW: ignored 19 special/tagged lines, 10 special/tagged sectors, 90 other things and 0 two-sided middle textures; no gameplay simulation",
+    "0 zero-height sectors remain CLOSED; doors/lifts are not animated",
+    "STATIC BYPASS: opened/lowered 6 mover sectors; lift boundary step limits bypassed; no animation"
+  ],
+  "open_movers": true,
+  "mover_changes": [
+    {
+      "sector": 3,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 12,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 19,
+      "kind": "lift",
+      "before": [
+        96,
+        176
+      ],
+      "after": [
+        -48,
+        176
+      ]
+    },
+    {
+      "sector": 28,
+      "kind": "door",
+      "before": [
+        -24,
+        -24
+      ],
+      "after": [
+        -24,
+        48
+      ]
+    },
+    {
+      "sector": 29,
+      "kind": "lift",
+      "before": [
+        104,
+        176
+      ],
+      "after": [
+        -48,
+        176
+      ]
+    },
+    {
+      "sector": 41,
+      "kind": "door",
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        72
+      ]
+    }
+  ],
+  "precompiled_lod": 0,
+  "lod_bytes": 45,
+  "lod_groups": [],
+  "lod_proxies": [],
+  "lod_omitted_segments": 0,
+  "lod_window_segments": 0,
+  "offline_occlusion": 0,
+  "offline_visibility": {
+    "portal_rejected": 0,
+    "occlusion_rejected": 0
+  },
+  "render_list_bytes": 712818,
+  "render_list_regions": 11451,
+  "render_list_locator_nodes": 11450,
+  "render_list_locator_depth": 26,
+  "render_list_chunks": 9499,
+  "render_list_masks": 5849,
+  "render_list_chunk_width": 8,
+  "render_list_distance": 1024
+}
+printf '#include "map_data.h"\n' > map_data.c
+m68k-linux-gnu-gcc -DUSE_PVS=1 -DBENCHMARK_SCENE=4 -DTIMING_HUD=1 -DRENDER_STEP=2 -DRENDER_DISTANCE=1024 -DRENDER_EYE_CULL=1 -DDISPLAY_SCALE=1 -DBOUNDS_RECIPROCAL=0 -DINLINE_FLAT=1 -DASM_SCALER=1 -DSCALE_TIMING=0 -DSHORT_SPANS=1 -DPRECOMPILED_STAIRS=1 -DSTAIR_PACKETS=1 -DSTAIR_EDGES=1 -DWALL_EDGES=0 -DCOMPILED_VIS=1 -DPRECOMPILED_LOD=0 -DSTAIR_BLOCK=0 -DSTAIR_KERNEL=0 -DSOLID_KERNEL=0 -m68000 -O2 -g -fomit-frame-pointer -fno-builtin -ffreestanding -Wall -Wextra -Werror -MMD -MP -c map_data.c -o map_data.o
+m68k-linux-gnu-gcc -m68000 -nostdlib -Wl,--build-id=none,-T,linker.ld,--oformat=elf32-m68k,-Map,pvs.map profile_clock.o stair_block_raster.o stair_block.o stair_kernel.o boot.o runtime.o tile_draw.o main.o presentation.o presentation_scale2.o timing.o world.o render.o trig_tables.o map_data.o depth_tables.o -o pvs.elf
+m68k-linux-gnu-size pvs.elf
+   text	   data	    bss	    dec	    hex	filename
+3892384	      0	   9408	3901792	 3b8960	pvs.elf
+m68k-linux-gnu-objcopy -O binary pvs.elf pvs.md
+python3 -I fix_rom.py pvs.md

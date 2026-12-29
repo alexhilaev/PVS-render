@@ -1,0 +1,430 @@
+width: 640, height: 480
+Window created with size: 640 x 480
+config says: 512
+Initialized audio at frequency 48000 with a 512 sample buffer, 32-bit float format
+Added 14 game controller mappings from gamecontrollerdb.txt
+Min samples buffered before audio start: 800
+Product ID: 00000000
+SHA1: 497bfe81c8610d93d5dec06b3f85da2d26e27921
+Not found in ROM DB, examining header
+
+Min samples buffered before audio start: 800
+IO port 1 connected to gamepad #1 with type '6-button gamepad'
+IO port 2 connected to gamepad #2 with type '6-button gamepad'
+IO port EXT connected to device 'None'
+270: move #$2700, SR
+>b 6560
+68K Breakpoint 0 set at 6560
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p (a7).l
+(a7).l: 9286
+>b 2446
+68K Breakpoint 1 set at 2446
+>p frame
+frame: 8
+>p cycles
+cycles: 8773415
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 14
+>p cycles
+cycles: 14062979
+>p $ff002c.l
+$ff002c.l: 0
+>p $ff0060.l
+$ff0060.l: 1
+>p $ff005c.l
+$ff005c.l: 4
+>p $ff0054.l
+$ff0054.l: 1
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 0
+>p $ff004c.l
+$ff004c.l: 1
+>p $ff0048.l
+$ff0048.l: 0
+>p $ff0044.l
+$ff0044.l: 1
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 2
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 16
+>p cycles
+cycles: 16000187
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 24
+>p cycles
+cycles: 23168607
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 30
+>p cycles
+cycles: 28457079
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 0
+>p $ff005c.l
+$ff005c.l: 5
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 0
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 3
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 32
+>p cycles
+cycles: 30337027
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 40
+>p cycles
+cycles: 37505223
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 46
+>p cycles
+cycles: 42793891
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 1
+>p $ff005c.l
+$ff005c.l: 4
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 1
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 2
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 48
+>p cycles
+cycles: 44673573
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 56
+>p cycles
+cycles: 51841965
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 62
+>p cycles
+cycles: 57130605
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 1
+>p $ff005c.l
+$ff005c.l: 4
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 1
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 2
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 64
+>p cycles
+cycles: 59010203
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 72
+>p cycles
+cycles: 66178511
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 78
+>p cycles
+cycles: 71466843
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 0
+>p $ff005c.l
+$ff005c.l: 5
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 0
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 3
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 80
+>p cycles
+cycles: 73346805
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 88
+>p cycles
+cycles: 80515183
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 94
+>p cycles
+cycles: 85803851
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 1
+>p $ff005c.l
+$ff005c.l: 4
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 1
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 2
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 96
+>p cycles
+cycles: 87683351
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 104
+>p cycles
+cycles: 94851715
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 110
+>p cycles
+cycles: 100140257
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 0
+>p $ff005c.l
+$ff005c.l: 5
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 0
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 3
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 112
+>p cycles
+cycles: 102020051
+>c
+Continuing
+68K Breakpoint 0 hit
+6560: move.l d3, -(a7)
+>p frame
+frame: 120
+>p cycles
+cycles: 109188345
+>c
+Continuing
+68K Breakpoint 1 hit
+2446: move.l $FF003C, a1
+>p frame
+frame: 126
+>p cycles
+cycles: 114477027
+>p $ff002c.l
+$ff002c.l: 8
+>p $ff0060.l
+$ff0060.l: 1
+>p $ff005c.l
+$ff005c.l: 4
+>p $ff0054.l
+$ff0054.l: 0
+>p $ff0058.l
+$ff0058.l: 5
+>p $ff0050.l
+$ff0050.l: 1
+>p $ff004c.l
+$ff004c.l: 0
+>p $ff0048.l
+$ff0048.l: 1
+>p $ff0044.l
+$ff0044.l: 0
+>p $ff0040.l
+$ff0040.l: 1
+>p $ff003c.l
+$ff003c.l: 2
+>p $ff0008.l
+$ff0008.l: 1
+>p $ff0004.l
+$ff0004.l: 120
+>p $ff0000.l
+$ff0000.l: 16
+>

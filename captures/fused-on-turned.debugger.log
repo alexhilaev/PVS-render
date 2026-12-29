@@ -1,0 +1,378 @@
+width: 640, height: 480
+Window created with size: 640 x 480
+config says: 512
+Initialized audio at frequency 48000 with a 512 sample buffer, 32-bit float format
+Added 14 game controller mappings from gamecontrollerdb.txt
+Min samples buffered before audio start: 800
+Product ID: 00000000
+SHA1: 1e772e1d43050e54a29abe5a1ec24067707cb941
+Not found in ROM DB, examining header
+
+Min samples buffered before audio start: 800
+IO port 1 connected to gamepad #1 with type '6-button gamepad'
+IO port 2 connected to gamepad #2 with type '6-button gamepad'
+IO port EXT connected to device 'None'
+270: move #$2700, SR
+>b 4542
+68K Breakpoint 0 set at 4542
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p (a7).l
+(a7).l: 2988
+>b bac
+68K Breakpoint 1 set at BAC
+>p frame
+frame: 8
+>p cycles
+cycles: 8754991
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 13
+>p cycles
+cycles: 12672961
+>p $ff0020.l
+$ff0020.l: 0
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 14
+>p cycles
+cycles: 14208243
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 20
+>p cycles
+cycles: 19584425
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 25
+>p cycles
+cycles: 23503431
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 26
+>p cycles
+cycles: 24960691
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 32
+>p cycles
+cycles: 30337041
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 37
+>p cycles
+cycles: 34256159
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 38
+>p cycles
+cycles: 35713097
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 44
+>p cycles
+cycles: 41089307
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 49
+>p cycles
+cycles: 45008425
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 50
+>p cycles
+cycles: 46465685
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 56
+>p cycles
+cycles: 51841895
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 61
+>p cycles
+cycles: 55760915
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 62
+>p cycles
+cycles: 57218049
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 68
+>p cycles
+cycles: 62594357
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 73
+>p cycles
+cycles: 66513153
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 74
+>p cycles
+cycles: 67970679
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 80
+>p cycles
+cycles: 73346805
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 85
+>p cycles
+cycles: 77265951
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 86
+>p cycles
+cycles: 78723085
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 92
+>p cycles
+cycles: 84099365
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 97
+>p cycles
+cycles: 88018441
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 98
+>p cycles
+cycles: 89475589
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 104
+>p cycles
+cycles: 94851743
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 109
+>p cycles
+cycles: 98770679
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 110
+>p cycles
+cycles: 100228065
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 116
+>p cycles
+cycles: 105604401
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 121
+>p cycles
+cycles: 109523519
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 122
+>p cycles
+cycles: 110980457
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 128
+>p cycles
+cycles: 116356667
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 133
+>p cycles
+cycles: 120275785
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 134
+>p cycles
+cycles: 121733045
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 140
+>p cycles
+cycles: 127109255
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 145
+>p cycles
+cycles: 131028275
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 146
+>p cycles
+cycles: 132485409
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 152
+>p cycles
+cycles: 137861717
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 157
+>p cycles
+cycles: 141780513
+>p $ff0020.l
+$ff0020.l: 6
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 158
+>p cycles
+cycles: 143238039
+>c
+Continuing
+68K Breakpoint 0 hit
+4542: pea.l $1.w
+>p frame
+frame: 164
+>p cycles
+cycles: 148614165
+>c
+Continuing
+68K Breakpoint 1 hit
+BAC: move.l $FF0020, a0
+>p frame
+frame: 169
+>p cycles
+cycles: 152533311
+>p $ff0020.l
+$ff0020.l: 6
+>

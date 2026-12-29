@@ -182,14 +182,18 @@ vdp_setup_tilemap:
 .map_bank:
     lea     0xC00004, %a0       | Control
     lea     0xC00000, %a1       | Data
+#if DISPLAY_SCALE == 1
     move.w  %d5, %d3
     mulu.w  #TILE_COUNT, %d3
     addq.w  #1, %d3             | Each bank owns TILE_COUNT sequential tiles
+#else
+    moveq   #1, %d3             | Both nametables share one expanded image
+#endif
     moveq   #0, %d1             | Y = 0..17 (строки окна)
 .row_loop:
     | Plane A address: bank + ((Y + VIEW_TILE_Y) * 64 + VIEW_TILE_X) * 2
     move.w  %d1, %d0
-    addq.w  #VIEW_TILE_Y, %d0    | Center vertically (56px)
+    addi.w  #VIEW_TILE_Y, %d0    | Presentation viewport tile origin
     lsl.w   #6, %d0             | * 64
     addi.w  #VIEW_TILE_X, %d0    | Center horizontally (80px)
     add.w   %d0, %d0            | * 2 байта на тайл
@@ -237,10 +241,21 @@ vdp_dma_tiles:
     moveq   #0, %d2
 .profile_dma_loop:
     move.l  %d4, %d3
+#if DISPLAY_SCALE == 2
+    | One conservative 4096-byte transfer per fresh VBlank. Keep display on:
+    | the previous image persists while the shared tile image is updated.
+    cmpi.l  #4096, %d3
+    bls.s   .profile_dma_size
+    move.l  #4096, %d3
+#else
     cmpi.l  #1024, %d3
     bls.s   .profile_dma_size
     move.l  #1024, %d3
+#endif
 .profile_dma_size:
+#if DISPLAY_SCALE == 2
+    bsr     vdp_vsync
+#endif
 #if VDP_MARGIN_BLANKING
     bsr     vdp_wait_dma_margin
 #endif
@@ -336,7 +351,7 @@ vdp_dma_chunk:
 #endif
 #endif
     | DMA can extend into active display. Flip only on the NEXT VBlank.
-#if STAGE_WAIT_ENABLED
+#if DISPLAY_SCALE == 1 && STAGE_WAIT_ENABLED
     jsr     vdp_vsync
 #endif
     lea     0xC00004, %a0

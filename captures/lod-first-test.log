@@ -1,0 +1,2 @@
+Compiled stair mismatch x=2944 y=-3658 angle=448 sector=16
+test-host: test.c:43: pose: Assertion `0' failed.
